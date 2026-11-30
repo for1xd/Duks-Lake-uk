@@ -3,7 +3,7 @@
 
 /* ---------- Вода: внесення показників з фото (Claude читає лічильники) ---------- */
 function wImgBlob(img,max,q){return new Promise(res=>{const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>res(b),'image/jpeg',q);});}
-function wPrevVal(per,mid){const r=wRead(per,mid);if(r&&r.s!=null&&r.s!=='')return +r.s;const ks=Object.keys(S.wPerD).filter(k=>k<per).sort().reverse();for(const k of ks){const x=(S.wPerD[k].reads||{})[mid];if(x&&x.e!=null&&x.e!=='')return +x.e;}return null;}
+function wPrevVal(per,mid){const r=wRead(per,mid);if(r&&r.s!=null&&r.s!=='')return +r.s;const ks=Object.keys(S.wPerD).filter(k=>k<per).sort().reverse();for(const k of ks){const x=(S.wPerD[k].reads||{})[mid];if(x&&x.e!=null&&x.e!=='')return +x.e;if(x&&x.s!=null&&x.s!=='')return +x.s;}return null;}
 function wMeterLabel(m){const o=S.wObj.find(x=>x.id===m.obj);return [o?o.name:'',m.tenant||(m.kind==='main'?'Загальнобудинковий':''),m.serial?'№ '+m.serial:''].filter(Boolean).join(' · ');}
 function wNormSer(s){return String(s||'').toUpperCase().replace(/[^0-9A-Z]/g,'');}
 function wMatchSerial(ser){const n=wNormSer(ser);if(n.length<4)return null;const ms=S.wMet.filter(m=>m.serial);let best=null,bs=0;
@@ -51,7 +51,7 @@ async function wPhotoRun(per,files,sample,caps){const items=files.map((f,i)=>({i
   saveBtn.onclick=async()=>{const sel=items.filter(x=>x.on&&x.mid&&x.val!=null);if(!sel.length)return;const dup=used();if(Object.values(dup).some(v=>v>1)){toast('Один лічильник вибрано кілька разів — виправте');return;}
     saveBtn.disabled=true;saveBtn.textContent='Зберігаю…';const reads={};
     try{for(const it of sel){let ph=null;if(it.full){const ref=await S.db.collection('photos').add({img:it.full,kind:'water',per,meter:it.mid,by:S.myId,at:Date.now()});ph={id:ref.id,thumb:it.thumb};}
-        const cur=wRead(per,it.mid)||{};const prev=wPrevVal(per,it.mid);reads[it.mid]={e:it.val,ph,src:'photo',at:Date.now(),d:bpDay('water'),...(cur.s==null&&prev!=null?{s:prev}:{})};}
+        reads[it.mid]={e:it.val,ph,src:'photo',at:Date.now(),d:bpDay('water')};}
       await S.db.doc('wPeriods/'+per).update({reads,updatedAt:Date.now(),updatedBy:S.myId});
       S.wPerD[per].reads=S.wPerD[per].reads||{};for(const k in reads)S.wPerD[per].reads[k]={...(S.wPerD[per].reads[k]||{}),...reads[k]};
       if(typeof devLog==='function')devLog('Вода: внесено з фото '+sel.length+' показників');closeSheet();toast('Збережено '+sel.length+' '+plural(sel.length,'показник','показники','показників'));render();}

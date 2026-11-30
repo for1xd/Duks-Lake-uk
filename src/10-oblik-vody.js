@@ -52,7 +52,7 @@ function bpEdit(){if(!canW()){toast('Змінювати правило можу�
 /* кінець: період споживання */
 function wCurPer(){return S.wPer||billingPeriod(bpDay('water'),'water');}
 function wRead(per,mid){const d=S.wPerD[per];return d&&d.reads&&d.reads[mid]||null;}
-function wCons(per,mid){const r=wRead(per,mid);if(!r||r.s==null||r.e==null||r.s===''||r.e==='')return null;return Math.round((+r.e-+r.s)*1000)/1000;}
+function wCons(per,mid){const r=wRead(per,mid);if(!r||r.e==null||r.e==='')return null;const s=wPrevVal(per,mid);if(s==null)return null;return Math.round((+r.e-s)*1000)/1000;}
 function fm3(v){if(v==null)return '—';const r=Math.round(v*100)/100;return r.toLocaleString('uk-UA',{maximumFractionDigits:2});}
 function wStats(per,oid){const ms=S.wMet.filter(m=>m.obj===oid);const sum=a=>a.reduce((t,m)=>t+(wCons(per,m.id)||0),0);
   const main=ms.filter(m=>m.kind==='main'&&m.active!==false),res=ms.filter(m=>m.kind==='res');const withSerial=ms.filter(m=>m.serial);
@@ -61,11 +61,10 @@ function wStats(per,oid){const ms=S.wMet.filter(m=>m.obj===oid);const sum=a=>a.r
   const M=sum(main),R=sum(res);return {main:M,res:R,dev:res.length?M-R:null,actual:res.length?R:M,filled,total:withSerial.length,bad,n:ms.length,hasRes:res.length>0};}
 function canW(){return isUK();}
 function wSetRead(per,mid,field,val){const v=val===''?null:Math.round(parseFloat(String(val).replace(',','.'))*1000)/1000;if(val!==''&&isNaN(v)){toast('Введіть число');return;}
-  if(field==='e'){const old=(wRead(per,mid)||{}).e;const nx=perShift(per,1);const nd=S.wPerD[nx];if(nd){const nr=(nd.reads||{})[mid]||{};if(nr.s==null||nr.s===''||(old!=null&&+nr.s===+old)){nd.reads=nd.reads||{};nd.reads[mid]={...nr,s:v};write(()=>S.db.doc('wPeriods/'+nx).update({reads:{[mid]:{s:v}}}));}}}
+  if(field==='e'){const old=(wRead(per,mid)||{}).e;const nx=perShift(per,1);const nd=S.wPerD[nx];if(nd){const nr=(nd.reads||{})[mid]||{};if(nr.s!=null&&nr.s!==''&&old!=null&&+nr.s===+old){nd.reads=nd.reads||{};nd.reads[mid]={...nr,s:v};write(()=>S.db.doc('wPeriods/'+nx).update({reads:{[mid]:{s:v}}}));}}}
   S.wPerD[per]=S.wPerD[per]||{reads:{}};S.wPerD[per].reads=S.wPerD[per].reads||{};const rec={[field]:v,...(field==='e'?{d:bpDay('water')}:{})};S.wPerD[per].reads[mid]={...(S.wPerD[per].reads[mid]||{}),...rec};
   write(()=>S.db.doc('wPeriods/'+per).update({reads:{[mid]:rec},updatedAt:Date.now(),updatedBy:S.myId}));}
-function wNewPeriod(per){const ks=Object.keys(S.wPerD).filter(k=>k<per).sort();const prev=ks[ks.length-1];const reads={};
-  if(prev){const pr=S.wPerD[prev].reads||{};for(const m of S.wMet){const r=pr[m.id];if(r&&r.e!=null)reads[m.id]={s:r.e,e:null};}}
+function wNewPeriod(per){const reads={};// початок не копіюємо: wPrevVal бере його з попереднього місяця й показує сірою підказкою
   write(()=>S.db.doc('wPeriods/'+per).set({reads,bill:null,at:Date.now(),by:S.myId}),'Період «'+perLabel(per)+'» створено');}
 function wPerBar(per){return bpBar('water',per,!!S.wPerD[per],p=>{S.wPer=p;});}
 /* Зведення та баланс: скільки води з рахунку Водоканалу перевиставлено резидентам, а скільки — нестача УК */
@@ -125,7 +124,7 @@ function waterHome(){const per=wCurPer();const out=[wPerBar(per)];
       x.hasRes?el('span',{class:x.dev<0?'neg':x.dev>0?'warn':''},el('small',{text:'Відхилення'}),el('b',{text:(x.dev>0?'+':'')+fm3(x.dev)+' м³'})):null),
     el('div',{class:'w-prog'},el('i',{style:'width:'+(x.total?Math.round(x.filled/x.total*100):0)+'%'})),el('span',{class:'muted small',text:'внесено '+x.filled+' з '+x.total+' лічильників'})))));
   return out;}
-function wNumIn(per,m,field,ro){const r=wRead(per,m.id)||{};const v=r[field];const i=el('input',{type:'text',inputmode:'decimal',class:'w-in','data-k':m.id+'.'+field,'aria-label':(field==='s'?'Початок':'Кінець')+' '+(m.tenant||m.serial),value:v==null?'':String(v).replace('.',','),placeholder:'—',disabled:ro?true:null});
+function wNumIn(per,m,field,ro){const r=wRead(per,m.id)||{};const v=r[field];const i=el('input',{type:'text',inputmode:'decimal',class:'w-in','data-k':m.id+'.'+field,'aria-label':(field==='s'?'Початок':'Кінець')+' '+(m.tenant||m.serial),value:v==null?'':String(v).replace('.',','),placeholder:(()=>{if(field!=='s'||v!=null)return '—';const pv=wPrevVal(per,m.id);return pv==null?'—':String(pv).replace('.',',');})(),title:field==='s'&&v==null&&wPrevVal(per,m.id)!=null?'Показник з попереднього місяця — береться автоматично':null,disabled:ro?true:null});
   i.addEventListener('focus',()=>i.select());i.addEventListener('change',()=>wSetRead(per,m.id,field,i.value.trim()));i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const all=[...document.querySelectorAll('.w-in:not([disabled])')];const k=all.indexOf(i);if(all[k+1])all[k+1].focus();else i.blur();}});return el('label',{class:'w-cell '+field},el('small',{text:field==='s'?'Початок':'Кінець'}),i);}
 function waterObject(oid){const o=S.wObj.find(x=>x.id===oid);if(!o)return [el('div',{class:'card empty'},el('p',{text:'Об’єкт не знайдено'}))];const per=wCurPer();const ro=!canW()||!S.wPerD[per];
   const ms=S.wMet.filter(m=>m.obj===oid);const x=wStats(per,oid);const q=(S.wQ||'').toLowerCase();
@@ -152,7 +151,7 @@ function waterObject(oid){const o=S.wObj.find(x=>x.id===oid);if(!o)return [el('d
     let i=0;while(i<vis.length){const t=vis[i].tenant;let j=i;while(j<vis.length&&vis[j].tenant===t&&t)j++;if(j-i>1){vis.slice(i,j).forEach(m=>tbl.append(row(m)));const sub=vis.slice(i,j).reduce((a,m)=>a+(wCons(per,m.id)||0),0);tbl.append(el('div',{class:'w-sub'},el('span',{text:'Разом '+t}),el('b',{text:fm3(sub)+' м³'})));i=j;}else{tbl.append(row(vis[i]));i++;}}
     if(sec)tbl.append(el('div',{class:'w-tot'},el('span',{text:'Всього по '+sec.toLowerCase()}),el('b',{text:fm3(rs.reduce((a,m)=>a+(wCons(per,m.id)||0),0))+' м³'})));}
   tbl.append(el('div',{class:'w-tot big'},el('span',{text:'Всього по резидентах'}),el('b',{text:fm3(x.res)+' м³'})));
-  if(x.hasRes){const miss=S.wMet.filter(m=>m.obj===oid&&m.kind==='res'&&m.serial&&!(m.note||'').match(/закрит|нема/i)).filter(m=>{const r=wRead(per,m.id)||{};return r.e==null||r.e===''||r.s==null||r.s==='';});
+  if(x.hasRes){const miss=S.wMet.filter(m=>m.obj===oid&&m.kind==='res'&&m.serial&&!(m.note||'').match(/закрит|нема/i)).filter(m=>{const r=wRead(per,m.id)||{};return r.e==null||r.e===''||wPrevVal(per,m.id)==null;});
     const expl=x.dev>0.004?'Загальнобудинковий лічильник показав на '+fm3(x.dev)+' м³ більше, ніж сума резидентів: це вода, яку не розподілено між резидентами (немає показника, немає лічильника, загальні потреби або втрати).':x.dev<-0.004?'Резиденти разом спожили на '+fm3(-x.dev)+' м³ більше, ніж показав загальнобудинковий: найчастіше це помилка в показнику або лічильник іншого будинку.':'Загальнобудинковий і сума резидентів збігаються.';
     tbl.append(el('div',{class:'w-tot dev '+(x.dev<0?'neg':x.dev>0?'warn':'')},el('span',{},el('span',{text:'Відхилення загальнобудинкового від резидентів'}),el('small',{class:'w-dexp',text:expl}),
       miss.length?el('small',{class:'w-dmiss',text:'⚠ Не внесено показники: '+[...new Set(miss.map(m=>m.tenant||m.serial))].join(', ')+' — відхилення поки неточне.'}):null),el('b',{text:(x.dev>0?'+':'')+fm3(x.dev)+' м³'})));}
