@@ -183,9 +183,9 @@ function pkView(){const out=[];const can=canW();const d=pkDoc();const rows=pkRow
   // table
   const vis=rows.filter(r=>{const s=pkSt(r);const q=lc(S.pkQ);return (!q||lc([r.id,r.tenant,r.tp,r.card,r.note].join(' ')).includes(q))&&(!S.pkHl||(S.pkHl==='__free'?s==='free':(S.pkMode==='st'?s===S.pkHl:r.tenant===S.pkHl)))&&(!S.pkBld||r.bld===S.pkBld);});
   out.push(el('div',{class:'dz-tbl-wrap'},el('div',{class:'row between'},el('h2',{text:'Паркомісця'}),el('span',{class:'muted small',text:vis.length+' з '+rows.length})),
-    el('div',{class:'dz-tbl pk-tbl'},el('div',{class:'pk-r pk-h'},['Місце','Техпаспорт','Буд.','Орендар','Початок','Статус','Картка','Видано'].map(x=>el('span',{text:x}))),
+    el('div',{class:'dz-tbl pk-tbl'},el('div',{class:'pk-r pk-h'},['Місце','Техпаспорт','Буд.','Орендар','Статус','Початок','Картка','Видано'].map(x=>el('span',{text:x}))),
       vis.map(r=>{const s=pkSt(r);return el('button',{type:'button',class:'pk-r',onclick:()=>{S.pkSel=r.id;pkSpot(r.id);}},el('span',{class:'pk-c-id'},el('i',{style:'background:'+(s==='free'?'transparent':(S.pkMode==='st'?pkStCol(s):(tCol[r.tenant]||pkStCol(s))))+(s==='free'?';box-shadow:inset 0 0 0 1.5px var(--line)':'')}),el('b',{text:r.id}),PK_A11Y.has(r.id)?el('small',{text:'♿'}):null),
-        el('span',{class:'pk-c-tp',text:r.tp||''}),el('span',{class:'pk-c-b',text:r.bld||''}),el('span',{class:'pk-c-t'},el('b',{text:r.tenant||'—'})),el('span',{class:'pk-c-st',text:r.start?dm(r.start)+'.'+r.start.slice(2,4):''}),el('span',{class:'pk-c-s'},el('span',{class:'pill t-'+({busy:'info',free:'ok',res:'warn',uk:'mute'}[s])},el('i'),PK_ST[s])),
+        el('span',{class:'pk-c-tp',text:r.tp||''}),el('span',{class:'pk-c-b',text:r.bld||''}),el('span',{class:'pk-c-t'},el('b',{text:r.tenant||'—'})),el('span',{class:'pk-c-s'},el('span',{class:'pill t-'+({busy:'info',free:'ok',res:'warn',uk:'mute'}[s])},el('i'),PK_ST[s])),el('span',{class:'pk-c-st',text:r.start?dm(r.start)+'.'+r.start.slice(2,4):''}),
         el('span',{class:'pk-c-c',text:r.card?'№ '+r.card:''}),el('span',{class:'pk-c-d',text:r.cardDate?dm(r.cardDate)+'.'+r.cardDate.slice(2,4):''}));}))));
   return out;}
 function pkSpot(id){dzTipOff();const rows=pkRows();const r=rows.find(x=>x.id===id)||{id};const can=canW();const s=pkSt(r);render();
