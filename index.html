@@ -1489,6 +1489,8 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 .dt-head{display:flex;align-items:center;gap:4px;padding:0 4px}
 .dt-head b{font-size:17px;font-weight:800}
 .dt-head .grow{flex:1}
+.dt-type{font:inherit;font-size:16px;font-weight:700;letter-spacing:.02em;color:inherit;background:var(--mp-hi);border:0;border-radius:14px;padding:10px 14px;min-height:0;box-shadow:inset 0 0 0 .5px var(--mp-brd);outline:none}.dt-type:focus{box-shadow:inset 0 0 0 2px var(--accent)}.dt-type.bad{box-shadow:inset 0 0 0 2px var(--danger,#e34948)}
+input[type="date"][value=""]:not(:focus)::-webkit-datetime-edit,input[type="date"]:not([value]):not(:focus)::-webkit-datetime-edit{color:transparent}
 .dt-arr{border:0;background:transparent;color:var(--accent);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
 .dt-arr:hover{background:var(--mp-hi)}.dt-arr svg{width:20px;height:20px;stroke-width:2.4}
 .dt-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;justify-items:center}
@@ -2246,12 +2248,12 @@ button.inv-r:hover{background:var(--surface-2)}
 .pk-lg{border:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:var(--surface-2);font-size:12.5px;font-weight:700}
 .pk-lg i{width:10px;height:10px;border-radius:3px}.pk-lg i.free{box-shadow:inset 0 0 0 1.5px var(--muted)}.pk-lg b{color:var(--muted);font-variant-numeric:tabular-nums}
 .pk-lg[aria-pressed="true"]{background:var(--fg);color:var(--bg)}.pk-lg[aria-pressed="true"] b{color:inherit;opacity:.7}
-.pk-r{border:0;border-top:1px solid var(--line);background:transparent;font:inherit;color:inherit;text-align:left;width:100%;display:grid;grid-template-columns:96px 100px 54px minmax(140px,1.4fr) 140px 100px 84px;gap:8px;align-items:center;padding:9px 14px;font-size:13px}
+.pk-r{border:0;border-top:1px solid var(--line);background:transparent;font:inherit;color:inherit;text-align:left;width:100%;display:grid;grid-template-columns:96px 100px 54px minmax(140px,1.4fr) 130px 120px 90px 110px;gap:8px;align-items:center;padding:9px 14px;font-size:13px}
 button.pk-r:hover{background:var(--surface-2)}
 .pk-h{background:var(--surface-2);font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-top:0}
 .pk-c-id{display:flex;align-items:center;gap:7px}.pk-c-id i{width:10px;height:10px;border-radius:3px;flex:none}.pk-c-id b{font-size:14px}.pk-c-tp,.pk-c-b,.pk-c-d{color:var(--muted)}.pk-c-c{font-variant-numeric:tabular-nums}
 @media (max-width:899px){.pk-h{display:none}.pk-r{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"id t s" "id tp c";row-gap:2px;padding:11px 14px}
-  .pk-c-id{grid-area:id;min-width:60px}.pk-c-t{grid-area:t;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-c-s{grid-area:s;justify-self:end}.pk-c-tp{grid-area:tp;font-size:12px}.pk-c-c{grid-area:c;justify-self:end;font-size:12px;color:var(--muted)}.pk-c-b,.pk-c-d{display:none}}
+  .pk-c-id{grid-area:id;min-width:60px}.pk-c-t{grid-area:t;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-c-s{grid-area:s;justify-self:end}.pk-c-tp{grid-area:tp;font-size:12px}.pk-c-c{grid-area:c;justify-self:end;font-size:12px;color:var(--muted)}.pk-c-b,.pk-c-d,.pk-c-st{display:none}}
 .pk-sh{display:flex;align-items:center;gap:12px}.pk-badge{flex:none;min-width:54px;height:54px;padding:0 8px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;background:var(--sc);box-shadow:0 10px 20px -10px var(--sc)}
 /* вирівнювання полів на ПК */
 @media (min-width:900px){nav.tabs{left:16px!important;top:16px!important;bottom:16px!important}#scroller{left:252px!important}.wrap{padding-left:16px!important;padding-right:16px!important;max-width:1240px!important}body.chatmode .wrap{max-width:1240px!important}header.top{top:16px!important}}
@@ -6960,16 +6962,18 @@ function pkView(){const out=[];const can=canW();const d=pkDoc();const rows=pkRow
   // table
   const vis=rows.filter(r=>{const s=pkSt(r);const q=lc(S.pkQ);return (!q||lc([r.id,r.tenant,r.tp,r.card,r.note].join(' ')).includes(q))&&(!S.pkHl||(S.pkHl==='__free'?s==='free':(S.pkMode==='st'?s===S.pkHl:r.tenant===S.pkHl)))&&(!S.pkBld||r.bld===S.pkBld);});
   out.push(el('div',{class:'dz-tbl-wrap'},el('div',{class:'row between'},el('h2',{text:'Паркомісця'}),el('span',{class:'muted small',text:vis.length+' з '+rows.length})),
-    el('div',{class:'dz-tbl pk-tbl'},el('div',{class:'pk-r pk-h'},['Місце','Техпаспорт','Буд.','Орендар','Статус','Картка','Видано'].map(x=>el('span',{text:x}))),
+    el('div',{class:'dz-tbl pk-tbl'},el('div',{class:'pk-r pk-h'},['Місце','Техпаспорт','Буд.','Орендар','Статус','Початок оренди','Картка','Карту видано'].map(x=>el('span',{text:x}))),
       vis.map(r=>{const s=pkSt(r);return el('button',{type:'button',class:'pk-r',onclick:()=>{S.pkSel=r.id;pkSpot(r.id);}},el('span',{class:'pk-c-id'},el('i',{style:'background:'+(s==='free'?'transparent':(S.pkMode==='st'?pkStCol(s):(tCol[r.tenant]||pkStCol(s))))+(s==='free'?';box-shadow:inset 0 0 0 1.5px var(--line)':'')}),el('b',{text:r.id}),PK_A11Y.has(r.id)?el('small',{text:'♿'}):null),
-        el('span',{class:'pk-c-tp',text:r.tp||''}),el('span',{class:'pk-c-b',text:r.bld||''}),el('span',{class:'pk-c-t'},el('b',{text:r.tenant||'—'})),el('span',{class:'pk-c-s'},el('span',{class:'pill t-'+({busy:'info',free:'ok',res:'warn',uk:'mute'}[s])},el('i'),PK_ST[s])),
+        el('span',{class:'pk-c-tp',text:r.tp||''}),el('span',{class:'pk-c-b',text:r.bld||''}),el('span',{class:'pk-c-t'},el('b',{text:r.tenant||'—'})),el('span',{class:'pk-c-s'},el('span',{class:'pill t-'+({busy:'info',free:'ok',res:'warn',uk:'mute'}[s])},el('i'),PK_ST[s])),el('span',{class:'pk-c-st',text:r.start?dm(r.start)+'.'+r.start.slice(2,4):''}),
         el('span',{class:'pk-c-c',text:r.card?'№ '+r.card:''}),el('span',{class:'pk-c-d',text:r.cardDate?dm(r.cardDate)+'.'+r.cardDate.slice(2,4):''}));}))));
   return out;}
 function pkSpot(id){dzTipOff();const rows=pkRows();const r=rows.find(x=>x.id===id)||{id};const can=canW();const s=pkSt(r);render();
-  if(!can){openSheet(el('h2',{text:'Місце '+id}),el('p',{class:'muted',style:'margin:0',text:(r.tp||'')+(r.bld?' · Буд. '+r.bld:'')}),el('div',{class:'dz-info'},[['Орендар',r.tenant||'—'],['Статус',PK_ST[s]],['Картка',r.card?'№ '+r.card:'—'],['Видано',r.cardDate?dm(r.cardDate)+'.'+r.cardDate.slice(0,4):'—'],['Початок оренди',r.start?dm(r.start)+'.'+r.start.slice(0,4):'—'],['Акт п-п',r.act||'—']].map(([a,b])=>el('div',{},el('small',{text:a}),el('b',{text:b})))),r.note?el('p',{style:'margin:0',text:r.note}):null,el('button',{class:'btn ghost',type:'button',onclick:()=>{S.pkSel=null;closeSheet();render();}},'Закрити'));return;}
+  if(!can){openSheet(el('h2',{text:'Місце '+id}),el('p',{class:'muted',style:'margin:0',text:(r.tp||'')+(r.bld?' · Буд. '+r.bld:'')}),el('div',{class:'dz-info'},[['Орендар',r.tenant||'—'],['Статус',PK_ST[s]],['Картка',r.card?'№ '+r.card:'—'],['Карту видано',r.cardDate?dm(r.cardDate)+'.'+r.cardDate.slice(0,4):'—'],['Початок оренди',r.start?dm(r.start)+'.'+r.start.slice(0,4):'—'],['Акт п-п',r.act||'—']].map(([a,b])=>el('div',{},el('small',{text:a}),el('b',{text:b})))),r.note?el('p',{style:'margin:0',text:r.note}):null,el('button',{class:'btn ghost',type:'button',onclick:()=>{S.pkSel=null;closeSheet();render();}},'Закрити'));return;}
   const inp=(i,lbl,val,o)=>{const x=el('input',{id:i,value:val==null?'':String(val),...(o||{})});return [x,el('label',{for:i},lbl,x)];};
   const [tn,tnL]=inp('pkT','Орендар (ПІБ / організація)',r.tenant,{list:'pkTl',placeholder:'порожньо = вільне'});const [tp,tpL]=inp('pkTp','№ за техпаспортом',r.tp);const [bl,blL]=inp('pkB','Будинок',r.bld,{list:'pkBl'});
   const [sd,sdL]=inp('pkSd','Дата початку оренди',r.start,{type:'date'});const [cd,cdL]=inp('pkC','№ картки',r.card,{inputmode:'numeric'});const [cdd,cddL]=inp('pkCd','Дата отримання картки',r.cardDate,{type:'date'});
+  // дата видачі картки за замовчуванням = початок оренди; поки її не змінили вручну, йде слідом
+  let sd0=sd.value;const cdFill=()=>{if(sd.value&&cd.value.trim()&&(!cdd.value||cdd.value===sd0))dtSet(cdd,sd.value);sd0=sd.value;};sd.addEventListener('change',cdFill);cd.addEventListener('change',cdFill);
   const [ac,acL]=inp('pkA','Акт приймання-передачі',r.act);const [nt,ntL]=inp('pkN','Контакти / примітки',r.note);
   const ss=el('select',{id:'pkS'},[['','Авто (за орендарем)'],['Зайнято','Зайнято'],['Бронь','Бронь'],['Вільне','Вільне']].map(([v,t])=>el('option',{value:v,text:t})));ss.value=/брон/i.test(r.status||'')?'Бронь':'';
   openSheet(el('div',{class:'pk-sh'},el('span',{class:'pk-badge',style:'--sc:'+(s==='free'?pkStCol('free'):(pkCol(rows)[r.tenant]||pkStCol(s)))},id),el('div',{},el('h2',{style:'margin:0',text:r.tenant||'Вільне місце'}),el('span',{class:'muted small',text:[r.tp,r.bld?'Буд. '+r.bld:'',PK_A11Y.has(id)?'♿ для людей з інвалідністю':''].filter(Boolean).join(' · ')}))),
@@ -11157,12 +11161,17 @@ function datePop(inp){const today=ymd(new Date());let sel=inp.value||'';const ba
       el('button',{type:'button',class:'dt-arr','aria-label':'Наступний місяць',onclick:()=>{M++;if(M>11){M=0;Y++;}draw();}},svg('<path d="m9 5 7 7-7 7"/>')));
     const first=new Date(Y,M,1);const off=(first.getDay()+6)%7;const n=new Date(Y,M+1,0).getDate();
     grid.replaceChildren(...DS.map(d=>el('span',{class:'dt-dn',text:d})),...Array.from({length:off},()=>el('span')),
-      ...Array.from({length:n},(_,i)=>{const v=Y+'-'+pad(M+1)+'-'+pad(i+1);return el('button',{type:'button',class:'dt-d'+(v===today?' today':'')+(v===sel?' sel':''),onclick:()=>{sel=v;draw();},ondblclick:()=>{dtSet(inp,v);dtClose();}},String(i+1));}));};
+      ...Array.from({length:n},(_,i)=>{const v=Y+'-'+pad(M+1)+'-'+pad(i+1);return el('button',{type:'button',class:'dt-d'+(v===today?' today':'')+(v===sel?' sel':''),onclick:()=>{sel=v;draw();},ondblclick:()=>{dtSet(inp,v);dtClose();}},String(i+1));}));if(!typing)typed.value=fmt(sel);typing=false;};
+  const fmt=v=>v?dm(v)+'.'+v.slice(0,4):'';let typing=false;
+  const typed=el('input',{class:'dt-type',type:'text',inputmode:'numeric',placeholder:'дд.мм.рррр','aria-label':'Ввести дату вручну',value:fmt(sel)});
+  const parse=()=>{const m=typed.value.trim().match(/^(\d{1,2})\D(\d{1,2})\D(\d{2}|\d{4})$/);if(!m)return null;const y=m[3].length===2?2000+ +m[3]:+m[3];const d=new Date(y,+m[2]-1,+m[1]);return d.getMonth()===+m[2]-1&&d.getDate()===+m[1]?ymd(d):null;};
+  typed.addEventListener('input',()=>{const v=parse();typed.classList.toggle('bad',!!typed.value.trim()&&!v);if(v){sel=v;Y=+v.slice(0,4);M=+v.slice(5,7)-1;typing=true;draw();}});
+  typed.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=parse();if(v){dtSet(inp,v);dtClose();}else typed.classList.add('bad');}});
   draw();
-  const card=el('div',{class:'dt-card',role:'dialog','aria-label':'Вибір дати'},head,grid,el('div',{class:'dt-foot'},
+  const card=el('div',{class:'dt-card',role:'dialog','aria-label':'Вибір дати'},head,typed,grid,el('div',{class:'dt-foot'},
     el('button',{type:'button',class:'dt-reset',onclick:()=>{dtSet(inp,inp.required?today:'');dtClose();}},'Скинути'),
-    el('button',{type:'button',class:'dt-ok','aria-label':'Готово',onclick:()=>{if(sel)dtSet(inp,sel);dtClose();}},svg('<path d="m5 12.5 4.5 4.5L19 7"/>'))));
-  dtOpen(inp,card);}
+    el('button',{type:'button',class:'dt-ok','aria-label':'Готово',onclick:()=>{if(typed.classList.contains('bad'))return;if(sel)dtSet(inp,sel);dtClose();}},svg('<path d="m5 12.5 4.5 4.5L19 7"/>'))));
+  dtOpen(inp,card);typed.focus();typed.select();}
 function timePop(inp){const st=Math.max(1,Math.round((+inp.step||60)/60));const now=new Date();const cur=(inp.value||pad(now.getHours())+':'+pad(Math.round(now.getMinutes()/st)*st%60)).split(':').map(Number);
   const IH=38;const col=(n,step,val)=>{const c=el('div',{class:'dt-col'},el('div',{class:'dt-pad'}),...Array.from({length:Math.ceil(n/step)},(_,i)=>el('div',{class:'dt-it','data-v':String(i*step),text:pad(i*step)})),el('div',{class:'dt-pad'}));
     let t;c.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(c.scrollTop/IH);c.scrollTo({top:i*IH,behavior:'smooth'});mark(c);},90);mark(c);},{passive:true});
@@ -11175,6 +11184,9 @@ function timePop(inp){const st=Math.max(1,Math.round((+inp.step||60)/60));const 
     el('div',{class:'dt-foot'},el('button',{type:'button',class:'dt-reset',onclick:()=>{dtSet(inp,'');dtClose();}},'Скинути'),
       el('button',{type:'button',class:'dt-ok','aria-label':'Готово',onclick:()=>{dtSet(inp,pad(+val(ch))+':'+pad(+val(cm)));dtClose();}},svg('<path d="m5 12.5 4.5 4.5L19 7"/>'))));
   dtOpen(inp,card);ch._init();cm._init();}
+// значення в атрибуті — щоб CSS бачив порожню дату
+{const vd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');Object.defineProperty(HTMLInputElement.prototype,'value',{...vd,set(v){vd.set.call(this,v);if(this.type==='date')this.setAttribute('value',vd.get.call(this));}});}
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&t.type==='date')t.setAttribute('value',t.value);},true));
 if(!IS_TOUCH){
   document.addEventListener('mousedown',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&(t.type==='date'||t.type==='time')&&!t.disabled){e.preventDefault();if(document.activeElement===t)t.blur();(t.type==='date'?datePop:timePop)(t);}},true);
   document.addEventListener('keydown',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&(t.type==='date'||t.type==='time')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();(t.type==='date'?datePop:timePop)(t);}},true);}
