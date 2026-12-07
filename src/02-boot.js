@@ -35,6 +35,7 @@ async function boot(){
   db.collection('consHist').onSnapshot(q=>{S.consH=q.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==='uk'&&S.consTab==='hist')render();},()=>{});
   db.collection('inv').onSnapshot(q=>{S.inv={};q.docs.forEach(d=>{S.inv[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('parking').onSnapshot(q=>{S.pk={};q.docs.forEach(d=>{S.pk[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
+  db.collection('season').onSnapshot(q=>{S.sz={};q.docs.forEach(d=>{S.sz[d.id]=d.data()||{};});if(S.tab==='map'&&S.mzMode==='season')render();},e=>fail(e));
   db.collection('waste').onSnapshot(q=>{S.ws={};q.docs.forEach(d=>{S.ws[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('dzSnap').onSnapshot(q=>{S.dzSnap={};q.docs.forEach(d=>{S.dzSnap[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},()=>{});
   db.collection('dz').onSnapshot(q=>{S.dz={};S.dzLoaded=true;q.docs.forEach(d=>{S.dz[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
