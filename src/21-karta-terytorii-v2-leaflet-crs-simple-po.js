@@ -436,27 +436,27 @@ function mzToggleEdit(){S.mzEdit=!S.mzEdit;S.mzMulti=null;S.mzSel=null;mzEditOff
 function mapClosed(){return [el('div',{class:'card empty mz-closed'},svg('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'),el('h2',{text:'Карта на доопрацюванні'}),el('p',{class:'muted',text:'Скоро буде доступна. Задачі, прив’язані до зон, працюють як звичайно — їх видно в розділі «Задачі».'}),
   el('button',{class:'btn',type:'button',onclick:()=>go('today')},'На головну'))];}
 function mapView(){if(!mapOpen()){document.body.classList.remove('mz-lock');return mapClosed();}
-  const out=[];const me=myStaff();const worker=!!(me&&earns(me)&&!canPlan());S.mzWorker=worker;const L0=S.mzL||(S.mzL={zones:1,bld:1,park:1,poi:1,only:0});const list=S.mzMode==='list';
+  const out=[];const me=myStaff();const worker=!!(me&&earns(me)&&!canPlan());S.mzWorker=worker;const L0=S.mzL||(S.mzL={zones:1,bld:1,park:1,poi:1,only:0});if(S.mzMode==='season'&&!canSeason())S.mzMode='map';const list=S.mzMode==='list'||S.mzMode==='season';
   document.body.classList.toggle('mz-lock',!list);
   const lay=[['zones','Зони'],['bld','Будівлі'],['park','Паркінги'],['poi','Підписи закладів'],['only','Лише з задачами']];
   const narrow=!WIDE.matches;
-  out.push(el('div',{class:'mz-top'},el('div',{class:'seg mz-seg'},[['map','Карта'],['list','Список']].map(([k,l])=>el('button',{type:'button','aria-pressed':String((S.mzMode||'map')===k),onclick:()=>{S.mzMode=k;render();}},l))),
+  out.push(el('div',{class:'mz-top'},el('div',{class:'seg mz-seg'},[['map','Карта'],['list','Список'],...(canSeason()?[['season','Сезонні роботи']]:[])].map(([k,l])=>el('button',{type:'button','aria-pressed':String((S.mzMode||'map')===k),onclick:()=>{S.mzMode=k;render();}},l))),
     !list?el('div',{class:'mz-lays',role:'group','aria-label':'Шари карти'},lay.map(([k,l])=>el('button',{type:'button',class:'mz-chip','aria-pressed':String(!!L0[k]),onclick:()=>{L0[k]=L0[k]?0:1;mzSync();render();}},l))):el('span',{class:'mz-sp'}),
-    el('div',{class:'mz-tools'},narrow?mzIBtn('Дії з картою',MZI.more,e=>mzMoreMenu(e.currentTarget)):[
+    S.mzMode==='season'?null:el('div',{class:'mz-tools'},narrow?mzIBtn('Дії з картою',MZI.more,e=>mzMoreMenu(e.currentTarget)):[
       canPlan()&&!S.mzEdit?mzIBtn(S.mzMulti?'Завершити вибір кількох':'Вибрати кілька зон',MZI.multi,()=>{S.mzMulti=S.mzMulti?null:new Set();S.mzSel=null;render();},!!S.mzMulti):null,
       canZoneEdit()?mzIBtn(S.mzEdit?'Вийти з редагування':'Редагувати зони',MZI.edit,mzToggleEdit,!!S.mzEdit):null])));
-  if(S.mzEdit){const noDb=!(S.mzDb&&S.mzDb.length);out.push(el('div',{class:'mz-edbar'},el('span',{class:'mz-devtag',text:'DEV'}),el('b',{text:S.mzDraw?'Малювання пером':'Редагування зон'}),
+  if(S.mzEdit&&S.mzMode!=='season'){const noDb=!(S.mzDb&&S.mzDb.length);out.push(el('div',{class:'mz-edbar'},el('span',{class:'mz-devtag',text:'DEV'}),el('b',{text:S.mzDraw?'Малювання пером':'Редагування зон'}),
     el('div',{class:'mz-edbtns'},noDb?el('button',{class:'btn sm',type:'button',onclick:mzSeed},'Записати зони в базу'):null,
       !noDb?(S.mzDraw?null:el('button',{class:'btn sm',type:'button',onclick:()=>penStart()},svg('<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>'),'Перо — нова зона')):null,
       el('button',{class:'btn ghost sm',type:'button',onclick:mzReplaceImg},'Замінити фото'))));}
-  if(list){out.push(el('div',{class:'mz-wrap'},mzListView()));return out;}
+  if(list){out.push(el('div',{class:'mz-wrap'},S.mzMode==='season'?szView():mzListView()));return out;}
   const box=el('div',{class:'mz-stagebox'},el('div',{class:'mz-loading',role:'status',text:'Завантажую карту…'}));
   const side=WIDE.matches&&(S.mzSel||S.mzMulti)?(S.mzMulti?mzMultiPanel():mzPanel(S.mzSel)):null;
   out.push(el('div',{class:'mz-wrap'+(side?' side':'')},box,side));
   if(!WIDE.matches&&S.mzMulti)out.push(el('div',{class:'mz-float'},mzMultiPanel()));
   /* редагування на телефоні — панель інструментів на карті (penTb) */
   if(worker)out.push(mzWorkerList());
-  mzLeaflet().then(()=>{if(S.tab!=='map'||S.mzMode==='list')return;const M=mzInit();if(!box.isConnected)return;
+  mzLeaflet().then(()=>{if(S.tab!=='map'||S.mzMode==='list'||S.mzMode==='season')return;const M=mzInit();if(!box.isConnected)return;
     const ctr=el('div',{class:'mz-ctl'},mzIBtn('Наблизити',MZI.plus,()=>M.map.zoomIn()),mzIBtn('Віддалити',MZI.minus,()=>M.map.zoomOut()),mzIBtn('Вмістити все',MZI.fit,()=>M.map.fitBounds(M.B)));
     const legOpen=!!S.mzLeg;const leg=el('div',{class:'mz-legw'},legOpen?el('div',{class:'mz-leg',id:'mzLeg',role:'region','aria-label':'Легенда'},MZ_TYLEG.map(k=>el('span',{},el('i',{class:'sw t-'+k}),MZ_TY[k].n)),
         el('span',{class:'mz-ls'},el('i',{class:'s-open'}),'є задача'),el('span',{class:'mz-ls'},el('i',{class:'s-over'}),'прострочено'),el('span',{class:'mz-ls'},el('i',{class:'s-done'}),'виконано сьогодні')):null,
@@ -465,4 +465,60 @@ function mapView(){if(!mapOpen()){document.body.classList.remove('mz-lock');retu
       if(S.mzFocus){const f=S.mzFocus;S.mzFocus=null;if(!WIDE.matches&&!S.mzEdit)mzPanelSheet(f);else mzFocusOn(f);}});})
     .catch(()=>box.replaceChildren(el('div',{class:'mz-loading'},el('p',{text:'Не вдалося завантажити карту. Перевірте інтернет.'}),el('button',{class:'btn sm',type:'button',onclick:()=>render()},'Спробувати ще раз'))));
   return out;}
+
+/* ---------- Сезонні роботи (вкладка в «Карті») ---------- */
+/* shortcut: доступ лише Ігор Г. і Богдан К. за id працівника; винести в налаштування, якщо коло зміниться */
+const SZ_IDS=['s-igor','s-bohdan'];function canSeason(){const m=myStaff();return !!(m&&SZ_IDS.includes(m.id));}
+const SZ_G={spring:['Весна — літо','#2F8F9D'],land:['Благоустрій і водойма','#1E9E6A'],prep:['Підготовка до зими','#B8741A'],winter:['Зимовий режим','#5A8FC4']};
+const SZ_M=['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+/* план зі сторінки 7 річного звіту 2026; m0..m1 — місяці (0 = січень) */
+const SZ_PLAN=[['snow','winter','Сніг, ожеледь, ополонки',0,1],['insp1','spring','Весняний технічний огляд',2,3],['filt1','spring','Заміна фільтрів вентиляції',2,2],
+  ['aer','land','Аерація газонів',2,2],['fount','land','Фонтан, будиночки для качок',3,3],['vrf','spring','Підготовка VRF до літа',3,3],
+  ['poliv','land','Автополив, біостабілізація водойми',4,4],['pokis','land','Покіс газонів кожні 7–10 днів, полив кожен 4-й день',4,7],
+  ['lake','land','Щоп’ятниці — очищення озера з човна, миття інфраструктури',3,8],['green','land','Догляд за зеленими зонами і водоймою',5,7],
+  ['opres','prep','Опресування системи опалення до 15.09',7,7],['insp2','prep','Осінній технічний огляд',8,9],['zaz','prep','Заміри заземлення',8,8],
+  ['filt2','prep','Заміна фільтрів',8,8],['leaves','land','Збір листя, підсів газонів',8,8],['roof','prep','Очищення покрівель',9,9],
+  ['ocheret','prep','Обрізка очерету',9,9],['kons','land','Консервація поливу і фонтану',9,10],['wtech','winter','Зимова техніка, інструктаж',10,11],['zym','winter','Зимовий режим',11,11]];
+function szYear(){return S.szY||new Date().getFullYear();}
+function szItems(Y){const d=(S.sz||{})[Y]||{};const ex=Object.entries(d.extra||{}).filter(([,x])=>x).map(([id,x])=>({id,g:x.g,name:x.name,m0:+x.m0,m1:+x.m1,extra:true}));
+  return SZ_PLAN.map(([id,g,name,m0,m1])=>({id,g,name,m0,m1})).concat(ex).sort((a,b)=>a.m0-b.m0||a.m1-b.m1);}
+function szMark(Y,id){const d=(S.sz||{})[Y];return d&&d.marks&&d.marks[id]||null;}
+function szMonths(x){return x.m0===x.m1?SZ_M[x.m0]:SZ_M[x.m0]+'–'+SZ_M[x.m1];}
+// спершу update; set лише коли документа року справді немає — щоб не затерти чужі відмітки
+function szSave(Y,patch,msg){const ref=S.db.doc('season/'+Y);write(async()=>{try{await ref.update(patch);}catch(e){const d=await ref.get();if(d&&d.exists)throw e;await ref.set({year:Y,...patch});}},msg);}
+function szView(){const Y=szYear();const items=szItems(Y);const done=items.filter(x=>szMark(Y,x.id)).length;const cm=new Date().getFullYear()===Y?new Date().getMonth():-1;
+  const out=[];
+  out.push(el('div',{class:'card sz-bar'},el('button',{type:'button',class:'iconbtn sm','aria-label':'Попередній рік',onclick:()=>{S.szY=Y-1;render();}},svg('<path d="M15 5l-7 7 7 7"/>')),
+    el('div',{class:'sz-bt'},el('b',{text:'Сезонні роботи '+Y}),el('span',{class:'muted small',text:'Виконано '+done+' з '+items.length})),
+    el('button',{type:'button',class:'iconbtn sm','aria-label':'Наступний рік',onclick:()=>{S.szY=Y+1;render();}},svg('<path d="m9 5 7 7-7 7"/>'))));
+  out.push(el('div',{class:'w-prog sz-prog'},el('i',{style:'width:'+(items.length?Math.round(done/items.length*100):0)+'%'})));
+  out.push(el('div',{class:'row sz-leg'},Object.values(SZ_G).map(([n,c])=>el('span',{},el('i',{style:'background:'+c}),n)),el('span',{class:'grow'}),
+    el('button',{class:'btn sm',type:'button',onclick:()=>szAdd(Y)},'+ Додати роботу')));
+  const row=x=>{const m=szMark(Y,x.id);const c=SZ_G[x.g][1];return el('button',{type:'button',class:'sz-r'+(m?' done':''),onclick:()=>szSheet(Y,x)},
+    el('span',{class:'sz-n'},el('i',{class:'sz-ck',style:'--c:'+c},m?svg('<path d="m5 12.5 4.5 4.5L19 7"/>'):null),el('span',{class:'sz-nt'},el('b',{text:x.name}),el('small',{class:'muted',text:szMonths(x)+(m?' · виконано '+dm(m.d):'')+(m&&m.ph&&m.ph.length?' · фото '+m.ph.length:'')}))),
+    el('span',{class:'sz-tl'},SZ_M.map((_,i)=>el('i',{class:(i===cm?'now':'')+(i>=x.m0&&i<=x.m1?' on':''),style:i>=x.m0&&i<=x.m1?'--c:'+c:''}))));};
+  out.push(el('div',{class:'card sz-card'},el('div',{class:'sz-r sz-h'},el('span',{text:'Робота'}),el('span',{class:'sz-tl'},SZ_M.map((m,i)=>el('em',{class:i===cm?'now':'',text:m})))),items.map(row)));
+  out.push(el('p',{class:'muted small',style:'margin:4px 2px',text:'Натисніть на роботу, щоб відмітити виконання, додати примітку й фото. План щороку однаковий; відмітки окремі для кожного року.'}));
+  return out;}
+function szSheet(Y,x){const m=szMark(Y,x.id)||{};const ph=(m.ph||[]).slice();let busy=false;
+  const d=el('input',{id:'szD',type:'date',value:m.d||(new Date().getFullYear()===Y?ymd(new Date()):'')});const nt=el('textarea',{id:'szN',rows:'3',placeholder:'Що зроблено, хто виконав, нюанси'});nt.value=m.note||'';
+  const box=el('div',{class:'thumbs'});const draw=()=>box.replaceChildren(...ph.map((p,i)=>el('span',{class:'thumb rm'},el('button',{type:'button',class:'thumb','aria-label':'Відкрити фото',onclick:()=>viewPhoto(p.id)},el('img',{src:p.thumb,alt:''})),
+      el('button',{type:'button',class:'x','aria-label':'Прибрати фото',onclick:()=>{ph.splice(i,1);draw();}},'×'))),
+    ph.length<6?el('button',{type:'button',class:'thumb sz-add','aria-label':'Додати фото',onclick:async()=>{if(busy)return;const f=await pickPhoto();if(!f||busy||ph.length>=6)return;busy=true;try{const img=await loadImg(f);
+      const r=await S.db.collection('photos').add({season:Y+'/'+x.id,img:shrinkFit(img),by:S.myId,at:Date.now()});ph.push({id:r.id,thumb:shrink(img,160,.55)});}catch(e){toast('Не вдалося додати фото');}busy=false;draw();}},svg(I_CAM)):null);draw();
+  openSheet(el('div',{class:'row',style:'gap:8px'},el('i',{class:'sz-dot',style:'background:'+SZ_G[x.g][1]}),el('span',{class:'muted small',text:SZ_G[x.g][0]+' · '+szMonths(x)+' '+Y})),el('h2',{text:x.name}),
+    el('label',{for:'szD'},'Дата виконання',d),el('label',{for:'szN'},'Примітка',nt),el('div',{class:'flabel',text:'Фото'}),box,
+    el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{if(!d.value){toast('Вкажіть дату виконання');return;}closeSheet();
+        szSave(Y,{marks:{[x.id]:{d:d.value,note:nt.value.trim(),ph,by:S.myId,at:Date.now()}}},m.d?'Збережено':'Відмічено виконаним');}},m.d?'Зберегти':'Відмітити виконаним'),
+      m.d?el('button',{class:'btn ghost',type:'button',onclick:()=>confirmSheet('Зняти відмітку «виконано»?','Зняти',()=>szSave(Y,{marks:{[x.id]:null}},'Відмітку знято'))},'Зняти відмітку'):null),
+    x.extra?el('button',{class:'btn danger',type:'button',onclick:()=>confirmSheet('Видалити роботу «'+x.name+'» з '+Y+' року?','Видалити',()=>szSave(Y,{extra:{[x.id]:null},marks:{[x.id]:null}},'Роботу видалено'))},'Видалити роботу'):null,
+    el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));}
+function szAdd(Y){const nm=el('input',{id:'szAn',placeholder:'Наприклад, фарбування лавок'});const g=el('select',{id:'szAg'},Object.entries(SZ_G).map(([k,[n]])=>el('option',{value:k,text:n})));
+  const mo=i=>{const x=el('select',{id:'szAm'+i},SZ_M.map((m,j)=>el('option',{value:String(j),text:MONTHS[j]})));x.value=String(new Date().getMonth());return x;};const a=mo(0),b=mo(1);
+  openSheet(el('h2',{text:'Нова сезонна робота · '+Y}),el('label',{for:'szAn'},'Назва',nm),el('label',{for:'szAg'},'Група',g),
+    el('div',{class:'grid2'},el('label',{for:'szAm0'},'З місяця',a),el('label',{for:'szAm1'},'По місяць',b)),
+    el('p',{class:'muted small',style:'margin:0',text:'Додається лише в '+Y+' рік.'}),
+    el('button',{class:'btn',type:'button',onclick:()=>{const n=nm.value.trim();if(!n){toast('Вкажіть назву');return;}const m0=Math.min(+a.value,+b.value),m1=Math.max(+a.value,+b.value);closeSheet();
+      szSave(Y,{extra:{['x'+Date.now().toString(36)]:{g:g.value,name:n,m0,m1,by:S.myId,at:Date.now()}}},'Роботу додано');}},'Додати'),
+    el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));}
 /* MZ3:END */
