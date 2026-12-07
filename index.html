@@ -989,6 +989,22 @@ body.mz-lock .wrap{padding-bottom:0!important}
 .mz-edbar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:8px;padding:8px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:inset 3px 0 0 var(--amber)}
 .mz-edbtns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .mz-devtag,.devtag{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 6px;border-radius:6px;background:var(--amber);color:#1b1305;line-height:1.4}
+.sz-bar{display:flex;align-items:center;gap:10px;padding:10px 12px}.sz-bt{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}.sz-bt b{font-family:var(--display);font-size:17px}
+.sz-prog{margin:8px 2px 4px}.sz-prog i{background:linear-gradient(90deg,var(--accent),var(--ok))}
+.sz-leg{gap:8px 14px;margin:6px 2px 10px;font-size:13px;font-weight:700;color:var(--muted)}.sz-leg span{display:inline-flex;align-items:center;gap:6px}.sz-leg i{width:10px;height:10px;border-radius:3px}.sz-leg .grow{flex:1}
+.sz-card{padding:0;overflow:hidden}
+.sz-r{border:0;border-top:1px solid var(--line);background:transparent;font:inherit;color:inherit;text-align:left;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:center;padding:10px 14px;min-height:56px}
+button.sz-r:hover{background:var(--surface-2)}button.sz-r:active{background:var(--accent-soft)}.sz-r:focus-visible{outline-offset:-3px}
+.sz-h{border-top:0;background:var(--surface-2);min-height:0;padding:8px 14px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.sz-n{display:flex;align-items:center;gap:10px;min-width:0}.sz-nt{display:flex;flex-direction:column;min-width:0}.sz-nt b{font-size:14px;line-height:1.3}.sz-nt small{font-size:12px}
+.sz-ck{flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--c);display:flex;align-items:center;justify-content:center;color:#fff}.sz-ck svg{width:14px;height:14px;stroke-width:3}
+.sz-r.done .sz-ck{background:var(--c)}.sz-r.done .sz-nt b{color:var(--muted)}
+.sz-tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;align-items:center}
+.sz-tl i{height:12px;border-radius:3px;background:var(--surface-2)}.sz-tl i.on{background:var(--c)}.sz-r.done .sz-tl i.on{opacity:.45}.sz-tl i.now{box-shadow:0 0 0 1.5px var(--accent)}
+.sz-tl em{font-style:normal;text-align:center;font-size:11px;font-weight:700}.sz-tl em.now{color:var(--accent)}
+.sz-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.sz-add{display:flex;align-items:center;justify-content:center;color:var(--muted);border:1.5px dashed var(--line);background:transparent}.sz-add svg{width:24px;height:24px}
+@media (max-width:640px){.sz-r{grid-template-columns:minmax(0,1fr);gap:6px}.sz-h{display:none}.sz-tl i{height:8px}}
 .mz-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:8px}
 .mz-wrap.side{grid-template-columns:minmax(0,1fr) 380px;align-items:start}
 .mz-stagebox{position:relative;z-index:0;isolation:isolate;height:calc(100vh - 230px);height:calc(100dvh - 230px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:120px;border-radius:16px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);touch-action:none;overscroll-behavior:contain}
@@ -4389,6 +4405,7 @@ async function boot(){
   db.collection('consHist').onSnapshot(q=>{S.consH=q.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==='uk'&&S.consTab==='hist')render();},()=>{});
   db.collection('inv').onSnapshot(q=>{S.inv={};q.docs.forEach(d=>{S.inv[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('parking').onSnapshot(q=>{S.pk={};q.docs.forEach(d=>{S.pk[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
+  db.collection('season').onSnapshot(q=>{S.sz={};q.docs.forEach(d=>{S.sz[d.id]=d.data()||{};});if(S.tab==='map'&&S.mzMode==='season')render();},e=>fail(e));
   db.collection('waste').onSnapshot(q=>{S.ws={};q.docs.forEach(d=>{S.ws[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('dzSnap').onSnapshot(q=>{S.dzSnap={};q.docs.forEach(d=>{S.dzSnap[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},()=>{});
   db.collection('dz').onSnapshot(q=>{S.dz={};S.dzLoaded=true;q.docs.forEach(d=>{S.dz[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
@@ -7439,27 +7456,27 @@ function mzToggleEdit(){S.mzEdit=!S.mzEdit;S.mzMulti=null;S.mzSel=null;mzEditOff
 function mapClosed(){return [el('div',{class:'card empty mz-closed'},svg('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'),el('h2',{text:'Карта на доопрацюванні'}),el('p',{class:'muted',text:'Скоро буде доступна. Задачі, прив’язані до зон, працюють як звичайно — їх видно в розділі «Задачі».'}),
   el('button',{class:'btn',type:'button',onclick:()=>go('today')},'На головну'))];}
 function mapView(){if(!mapOpen()){document.body.classList.remove('mz-lock');return mapClosed();}
-  const out=[];const me=myStaff();const worker=!!(me&&earns(me)&&!canPlan());S.mzWorker=worker;const L0=S.mzL||(S.mzL={zones:1,bld:1,park:1,poi:1,only:0});const list=S.mzMode==='list';
+  const out=[];const me=myStaff();const worker=!!(me&&earns(me)&&!canPlan());S.mzWorker=worker;const L0=S.mzL||(S.mzL={zones:1,bld:1,park:1,poi:1,only:0});if(S.mzMode==='season'&&!canSeason())S.mzMode='map';const list=S.mzMode==='list'||S.mzMode==='season';
   document.body.classList.toggle('mz-lock',!list);
   const lay=[['zones','Зони'],['bld','Будівлі'],['park','Паркінги'],['poi','Підписи закладів'],['only','Лише з задачами']];
   const narrow=!WIDE.matches;
-  out.push(el('div',{class:'mz-top'},el('div',{class:'seg mz-seg'},[['map','Карта'],['list','Список']].map(([k,l])=>el('button',{type:'button','aria-pressed':String((S.mzMode||'map')===k),onclick:()=>{S.mzMode=k;render();}},l))),
+  out.push(el('div',{class:'mz-top'},el('div',{class:'seg mz-seg'},[['map','Карта'],['list','Список'],...(canSeason()?[['season','Сезонні роботи']]:[])].map(([k,l])=>el('button',{type:'button','aria-pressed':String((S.mzMode||'map')===k),onclick:()=>{S.mzMode=k;render();}},l))),
     !list?el('div',{class:'mz-lays',role:'group','aria-label':'Шари карти'},lay.map(([k,l])=>el('button',{type:'button',class:'mz-chip','aria-pressed':String(!!L0[k]),onclick:()=>{L0[k]=L0[k]?0:1;mzSync();render();}},l))):el('span',{class:'mz-sp'}),
-    el('div',{class:'mz-tools'},narrow?mzIBtn('Дії з картою',MZI.more,e=>mzMoreMenu(e.currentTarget)):[
+    S.mzMode==='season'?null:el('div',{class:'mz-tools'},narrow?mzIBtn('Дії з картою',MZI.more,e=>mzMoreMenu(e.currentTarget)):[
       canPlan()&&!S.mzEdit?mzIBtn(S.mzMulti?'Завершити вибір кількох':'Вибрати кілька зон',MZI.multi,()=>{S.mzMulti=S.mzMulti?null:new Set();S.mzSel=null;render();},!!S.mzMulti):null,
       canZoneEdit()?mzIBtn(S.mzEdit?'Вийти з редагування':'Редагувати зони',MZI.edit,mzToggleEdit,!!S.mzEdit):null])));
-  if(S.mzEdit){const noDb=!(S.mzDb&&S.mzDb.length);out.push(el('div',{class:'mz-edbar'},el('span',{class:'mz-devtag',text:'DEV'}),el('b',{text:S.mzDraw?'Малювання пером':'Редагування зон'}),
+  if(S.mzEdit&&S.mzMode!=='season'){const noDb=!(S.mzDb&&S.mzDb.length);out.push(el('div',{class:'mz-edbar'},el('span',{class:'mz-devtag',text:'DEV'}),el('b',{text:S.mzDraw?'Малювання пером':'Редагування зон'}),
     el('div',{class:'mz-edbtns'},noDb?el('button',{class:'btn sm',type:'button',onclick:mzSeed},'Записати зони в базу'):null,
       !noDb?(S.mzDraw?null:el('button',{class:'btn sm',type:'button',onclick:()=>penStart()},svg('<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>'),'Перо — нова зона')):null,
       el('button',{class:'btn ghost sm',type:'button',onclick:mzReplaceImg},'Замінити фото'))));}
-  if(list){out.push(el('div',{class:'mz-wrap'},mzListView()));return out;}
+  if(list){out.push(el('div',{class:'mz-wrap'},S.mzMode==='season'?szView():mzListView()));return out;}
   const box=el('div',{class:'mz-stagebox'},el('div',{class:'mz-loading',role:'status',text:'Завантажую карту…'}));
   const side=WIDE.matches&&(S.mzSel||S.mzMulti)?(S.mzMulti?mzMultiPanel():mzPanel(S.mzSel)):null;
   out.push(el('div',{class:'mz-wrap'+(side?' side':'')},box,side));
   if(!WIDE.matches&&S.mzMulti)out.push(el('div',{class:'mz-float'},mzMultiPanel()));
   /* редагування на телефоні — панель інструментів на карті (penTb) */
   if(worker)out.push(mzWorkerList());
-  mzLeaflet().then(()=>{if(S.tab!=='map'||S.mzMode==='list')return;const M=mzInit();if(!box.isConnected)return;
+  mzLeaflet().then(()=>{if(S.tab!=='map'||S.mzMode==='list'||S.mzMode==='season')return;const M=mzInit();if(!box.isConnected)return;
     const ctr=el('div',{class:'mz-ctl'},mzIBtn('Наблизити',MZI.plus,()=>M.map.zoomIn()),mzIBtn('Віддалити',MZI.minus,()=>M.map.zoomOut()),mzIBtn('Вмістити все',MZI.fit,()=>M.map.fitBounds(M.B)));
     const legOpen=!!S.mzLeg;const leg=el('div',{class:'mz-legw'},legOpen?el('div',{class:'mz-leg',id:'mzLeg',role:'region','aria-label':'Легенда'},MZ_TYLEG.map(k=>el('span',{},el('i',{class:'sw t-'+k}),MZ_TY[k].n)),
         el('span',{class:'mz-ls'},el('i',{class:'s-open'}),'є задача'),el('span',{class:'mz-ls'},el('i',{class:'s-over'}),'прострочено'),el('span',{class:'mz-ls'},el('i',{class:'s-done'}),'виконано сьогодні')):null,
@@ -7468,6 +7485,62 @@ function mapView(){if(!mapOpen()){document.body.classList.remove('mz-lock');retu
       if(S.mzFocus){const f=S.mzFocus;S.mzFocus=null;if(!WIDE.matches&&!S.mzEdit)mzPanelSheet(f);else mzFocusOn(f);}});})
     .catch(()=>box.replaceChildren(el('div',{class:'mz-loading'},el('p',{text:'Не вдалося завантажити карту. Перевірте інтернет.'}),el('button',{class:'btn sm',type:'button',onclick:()=>render()},'Спробувати ще раз'))));
   return out;}
+
+/* ---------- Сезонні роботи (вкладка в «Карті») ---------- */
+/* shortcut: доступ лише Ігор Г. і Богдан К. за id працівника; винести в налаштування, якщо коло зміниться */
+const SZ_IDS=['s-igor','s-bohdan'];function canSeason(){const m=myStaff();return !!(m&&SZ_IDS.includes(m.id));}
+const SZ_G={spring:['Весна — літо','#2F8F9D'],land:['Благоустрій і водойма','#1E9E6A'],prep:['Підготовка до зими','#B8741A'],winter:['Зимовий режим','#5A8FC4']};
+const SZ_M=['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+/* план зі сторінки 7 річного звіту 2026; m0..m1 — місяці (0 = січень) */
+const SZ_PLAN=[['snow','winter','Сніг, ожеледь, ополонки',0,1],['insp1','spring','Весняний технічний огляд',2,3],['filt1','spring','Заміна фільтрів вентиляції',2,2],
+  ['aer','land','Аерація газонів',2,2],['fount','land','Фонтан, будиночки для качок',3,3],['vrf','spring','Підготовка VRF до літа',3,3],
+  ['poliv','land','Автополив, біостабілізація водойми',4,4],['pokis','land','Покіс газонів кожні 7–10 днів, полив кожен 4-й день',4,7],
+  ['lake','land','Щоп’ятниці — очищення озера з човна, миття інфраструктури',3,8],['green','land','Догляд за зеленими зонами і водоймою',5,7],
+  ['opres','prep','Опресування системи опалення до 15.09',7,7],['insp2','prep','Осінній технічний огляд',8,9],['zaz','prep','Заміри заземлення',8,8],
+  ['filt2','prep','Заміна фільтрів',8,8],['leaves','land','Збір листя, підсів газонів',8,8],['roof','prep','Очищення покрівель',9,9],
+  ['ocheret','prep','Обрізка очерету',9,9],['kons','land','Консервація поливу і фонтану',9,10],['wtech','winter','Зимова техніка, інструктаж',10,11],['zym','winter','Зимовий режим',11,11]];
+function szYear(){return S.szY||new Date().getFullYear();}
+function szItems(Y){const d=(S.sz||{})[Y]||{};const ex=Object.entries(d.extra||{}).filter(([,x])=>x).map(([id,x])=>({id,g:x.g,name:x.name,m0:+x.m0,m1:+x.m1,extra:true}));
+  return SZ_PLAN.map(([id,g,name,m0,m1])=>({id,g,name,m0,m1})).concat(ex).sort((a,b)=>a.m0-b.m0||a.m1-b.m1);}
+function szMark(Y,id){const d=(S.sz||{})[Y];return d&&d.marks&&d.marks[id]||null;}
+function szMonths(x){return x.m0===x.m1?SZ_M[x.m0]:SZ_M[x.m0]+'–'+SZ_M[x.m1];}
+// спершу update; set лише коли документа року справді немає — щоб не затерти чужі відмітки
+function szSave(Y,patch,msg){const ref=S.db.doc('season/'+Y);write(async()=>{try{await ref.update(patch);}catch(e){const d=await ref.get();if(d&&d.exists)throw e;await ref.set({year:Y,...patch});}},msg);}
+function szView(){const Y=szYear();const items=szItems(Y);const done=items.filter(x=>szMark(Y,x.id)).length;const cm=new Date().getFullYear()===Y?new Date().getMonth():-1;
+  const out=[];
+  out.push(el('div',{class:'card sz-bar'},el('button',{type:'button',class:'iconbtn sm','aria-label':'Попередній рік',onclick:()=>{S.szY=Y-1;render();}},svg('<path d="M15 5l-7 7 7 7"/>')),
+    el('div',{class:'sz-bt'},el('b',{text:'Сезонні роботи '+Y}),el('span',{class:'muted small',text:'Виконано '+done+' з '+items.length})),
+    el('button',{type:'button',class:'iconbtn sm','aria-label':'Наступний рік',onclick:()=>{S.szY=Y+1;render();}},svg('<path d="m9 5 7 7-7 7"/>'))));
+  out.push(el('div',{class:'w-prog sz-prog'},el('i',{style:'width:'+(items.length?Math.round(done/items.length*100):0)+'%'})));
+  out.push(el('div',{class:'row sz-leg'},Object.values(SZ_G).map(([n,c])=>el('span',{},el('i',{style:'background:'+c}),n)),el('span',{class:'grow'}),
+    el('button',{class:'btn sm',type:'button',onclick:()=>szAdd(Y)},'+ Додати роботу')));
+  const row=x=>{const m=szMark(Y,x.id);const c=SZ_G[x.g][1];return el('button',{type:'button',class:'sz-r'+(m?' done':''),onclick:()=>szSheet(Y,x)},
+    el('span',{class:'sz-n'},el('i',{class:'sz-ck',style:'--c:'+c},m?svg('<path d="m5 12.5 4.5 4.5L19 7"/>'):null),el('span',{class:'sz-nt'},el('b',{text:x.name}),el('small',{class:'muted',text:szMonths(x)+(m?' · виконано '+dm(m.d):'')+(m&&m.ph&&m.ph.length?' · фото '+m.ph.length:'')}))),
+    el('span',{class:'sz-tl'},SZ_M.map((_,i)=>el('i',{class:(i===cm?'now':'')+(i>=x.m0&&i<=x.m1?' on':''),style:i>=x.m0&&i<=x.m1?'--c:'+c:''}))));};
+  out.push(el('div',{class:'card sz-card'},el('div',{class:'sz-r sz-h'},el('span',{text:'Робота'}),el('span',{class:'sz-tl'},SZ_M.map((m,i)=>el('em',{class:i===cm?'now':'',text:m})))),items.map(row)));
+  out.push(el('p',{class:'muted small',style:'margin:4px 2px',text:'Натисніть на роботу, щоб відмітити виконання, додати примітку й фото. План щороку однаковий; відмітки окремі для кожного року.'}));
+  return out;}
+function szSheet(Y,x){const m=szMark(Y,x.id)||{};const ph=(m.ph||[]).slice();let busy=false;
+  const d=el('input',{id:'szD',type:'date',value:m.d||(new Date().getFullYear()===Y?ymd(new Date()):'')});const nt=el('textarea',{id:'szN',rows:'3',placeholder:'Що зроблено, хто виконав, нюанси'});nt.value=m.note||'';
+  const box=el('div',{class:'thumbs'});const draw=()=>box.replaceChildren(...ph.map((p,i)=>el('span',{class:'thumb rm'},el('button',{type:'button',class:'thumb','aria-label':'Відкрити фото',onclick:()=>viewPhoto(p.id)},el('img',{src:p.thumb,alt:''})),
+      el('button',{type:'button',class:'x','aria-label':'Прибрати фото',onclick:()=>{ph.splice(i,1);draw();}},'×'))),
+    ph.length<6?el('button',{type:'button',class:'thumb sz-add','aria-label':'Додати фото',onclick:async()=>{if(busy)return;const f=await pickPhoto();if(!f||busy||ph.length>=6)return;busy=true;try{const img=await loadImg(f);
+      const r=await S.db.collection('photos').add({season:Y+'/'+x.id,img:shrinkFit(img),by:S.myId,at:Date.now()});ph.push({id:r.id,thumb:shrink(img,160,.55)});}catch(e){toast('Не вдалося додати фото');}busy=false;draw();}},svg(I_CAM)):null);draw();
+  openSheet(el('div',{class:'row',style:'gap:8px'},el('i',{class:'sz-dot',style:'background:'+SZ_G[x.g][1]}),el('span',{class:'muted small',text:SZ_G[x.g][0]+' · '+szMonths(x)+' '+Y})),el('h2',{text:x.name}),
+    el('label',{for:'szD'},'Дата виконання',d),el('label',{for:'szN'},'Примітка',nt),el('div',{class:'flabel',text:'Фото'}),box,
+    el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{if(!d.value){toast('Вкажіть дату виконання');return;}closeSheet();
+        szSave(Y,{marks:{[x.id]:{d:d.value,note:nt.value.trim(),ph,by:S.myId,at:Date.now()}}},m.d?'Збережено':'Відмічено виконаним');}},m.d?'Зберегти':'Відмітити виконаним'),
+      m.d?el('button',{class:'btn ghost',type:'button',onclick:()=>confirmSheet('Зняти відмітку «виконано»?','Зняти',()=>szSave(Y,{marks:{[x.id]:null}},'Відмітку знято'))},'Зняти відмітку'):null),
+    x.extra?el('button',{class:'btn danger',type:'button',onclick:()=>confirmSheet('Видалити роботу «'+x.name+'» з '+Y+' року?','Видалити',()=>szSave(Y,{extra:{[x.id]:null},marks:{[x.id]:null}},'Роботу видалено'))},'Видалити роботу'):null,
+    el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));}
+function szAdd(Y){const nm=el('input',{id:'szAn',placeholder:'Наприклад, фарбування лавок'});const g=el('select',{id:'szAg'},Object.entries(SZ_G).map(([k,[n]])=>el('option',{value:k,text:n})));
+  const mo=i=>{const x=el('select',{id:'szAm'+i},SZ_M.map((m,j)=>el('option',{value:String(j),text:MONTHS[j]})));x.value=String(new Date().getMonth());return x;};const a=mo(0),b=mo(1);
+  openSheet(el('h2',{text:'Нова сезонна робота · '+Y}),el('label',{for:'szAn'},'Назва',nm),el('label',{for:'szAg'},'Група',g),
+    el('div',{class:'grid2'},el('label',{for:'szAm0'},'З місяця',a),el('label',{for:'szAm1'},'По місяць',b)),
+    el('p',{class:'muted small',style:'margin:0',text:'Додається лише в '+Y+' рік.'}),
+    el('button',{class:'btn',type:'button',onclick:()=>{const n=nm.value.trim();if(!n){toast('Вкажіть назву');return;}const m0=Math.min(+a.value,+b.value),m1=Math.max(+a.value,+b.value);closeSheet();
+      szSave(Y,{extra:{['x'+Date.now().toString(36)]:{g:g.value,name:n,m0,m1,by:S.myId,at:Date.now()}}},'Роботу додано');}},'Додати'),
+    el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));}
 /* MZ3:END */
 
 
@@ -7549,7 +7622,7 @@ function bpmSheet(mod){mod=mod||'all';const mods=mod==='all'?['water','waste']:[
     el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));}
 /* кінець bpm */
 /* ---------- Повний експорт (ZIP): усі розділи бази з ID і зв'язками, оригінали файлів, зведення для звірки ---------- */
-const EXP_COLS=[['staff','Працівники: користувачі, ролі'],['tasks','Задачі'],['chat','Повідомлення чатів'],['photos','Фото до задач, змін і чату'],['rooms','Чати: групи та налаштування'],['reads','Чати: позначки прочитання'],['tickets','Звернення в підтримку з відповідями'],['requests','Запити'],['shifts','Відмітки змін'],['weeks','Графіки по тижнях'],['wlog','Облік роботи за день'],['wl_rem','Облік роботи: надіслані нагадування'],['incidents','Екстрені ситуації'],['maint','Планове ТО'],['inspections','Обходи будівель'],['inspection_photos','Обходи: фото'],['inspection_exports','Обходи: сформовані звіти'],['buildings_assignments','Обходи: призначення будівель'],['cl_objects','Клінінг: об’єкти'],['cl_locs','Клінінг: локації'],['cl_cleaners','Клінінг: прибиральники'],['cl_exc','Клінінг: винятки графіка'],['cl_revisions','Клінінг: ревізії'],['cl_rev_photos','Клінінг: фото ревізій'],['docs','Документи УК'],['dz','Дебіторка'],['dzSnap','Дебіторка: знімки'],['waste','Сміття'],['parking','Паркінг'],['inv','Інвентар'],['consItems','Розхідники: позиції'],['consOps','Розхідники: операції'],['consHist','Розхідники: історія'],['wObjects','Вода: об’єкти'],['wMeters','Вода: лічильники'],['wPeriods','Вода: періоди'],['map_zones','Карта: зони'],['map_zones_hist','Карта: історія змін зон'],['log','Журнал дій (історія змін)'],['settings','Налаштування'],['resolve','Службове'],['presence','Службове: хто в мережі'],['games','Ігри'],['poker','Ігри: покер'],['wallets','Ігри: гаманці']];
+const EXP_COLS=[['season','Сезонні роботи: відмітки по роках'],['staff','Працівники: користувачі, ролі'],['tasks','Задачі'],['chat','Повідомлення чатів'],['photos','Фото до задач, змін і чату'],['rooms','Чати: групи та налаштування'],['reads','Чати: позначки прочитання'],['tickets','Звернення в підтримку з відповідями'],['requests','Запити'],['shifts','Відмітки змін'],['weeks','Графіки по тижнях'],['wlog','Облік роботи за день'],['wl_rem','Облік роботи: надіслані нагадування'],['incidents','Екстрені ситуації'],['maint','Планове ТО'],['inspections','Обходи будівель'],['inspection_photos','Обходи: фото'],['inspection_exports','Обходи: сформовані звіти'],['buildings_assignments','Обходи: призначення будівель'],['cl_objects','Клінінг: об’єкти'],['cl_locs','Клінінг: локації'],['cl_cleaners','Клінінг: прибиральники'],['cl_exc','Клінінг: винятки графіка'],['cl_revisions','Клінінг: ревізії'],['cl_rev_photos','Клінінг: фото ревізій'],['docs','Документи УК'],['dz','Дебіторка'],['dzSnap','Дебіторка: знімки'],['waste','Сміття'],['parking','Паркінг'],['inv','Інвентар'],['consItems','Розхідники: позиції'],['consOps','Розхідники: операції'],['consHist','Розхідники: історія'],['wObjects','Вода: об’єкти'],['wMeters','Вода: лічильники'],['wPeriods','Вода: періоди'],['map_zones','Карта: зони'],['map_zones_hist','Карта: історія змін зон'],['log','Журнал дій (історія змін)'],['settings','Налаштування'],['resolve','Службове'],['presence','Службове: хто в мережі'],['games','Ігри'],['poker','Ігри: покер'],['wallets','Ігри: гаманці']];
 let _zipP=null;function loadZip(){if(window.JSZip)return Promise.resolve(window.JSZip);if(!_zipP){const ld=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>window.JSZip?res(window.JSZip):rej(new Error('zip'));sc.onerror=()=>{sc.remove();rej(new Error(src));};document.head.append(sc);});
   _zipP=ld('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js').catch(()=>ld('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js')).catch(e=>{_zipP=null;throw e;});}return _zipP;}
 function expSheet(){let dm=true,busy=false;const st=el('p',{class:'muted small',role:'status','aria-live':'polite',style:'margin:0;min-height:1.4em'});
