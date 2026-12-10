@@ -16,6 +16,7 @@ const ROLES=[
   {id:'director',name:'Директор'},
   {id:'ceo',name:'CEO Asgard'},
   {id:'accountant',name:'Бухгалтер'},   // бачить лише дебіторку і завантажує ОСВ з 1С/BAS
+  {id:'finance',name:'Фінансист'},      // права як у бухгалтера
   {id:'dev',name:'Dev'},
   {id:'test',name:'Тест'}   // тестовий доступ: права як у менеджера (див. hasAny)
 ];
@@ -46,7 +47,9 @@ const BAR=['today','schedule','tasks','map','chat'];
 const NAV_GROUPS=[['Робота',['today','shift','schedule','tasks','map']],['Facility',['uk','meet','sos','pm']],['Спілкування',['chat','team','fun']],['Допомога',['support']]];
 function updBar(){const arr=earns(myStaff())?['today','shift','schedule','tasks','chat']:['today','schedule','tasks','chat'];if(isDev())arr.splice(arr.length-1,0,'map');if(arr.length>5)arr.splice(arr.indexOf('schedule'),1);BAR.splice(0,BAR.length,...arr);}
 function isUK(){return hasAny(['manager','senior','engineer','director','ceo','dev']);}
-function isAcc(){return hasAny(['accountant'])&&!isUK();}
+function isAcc(){return hasAny(['accountant','finance'])&&!isUK();}
+/* «Колектив» ділиться на два блоки: офіс Asgard і УК */
+const ASG_ROLES=['ceo','accountant','finance'];
 function tabVisible(id){if(id==='map')return mapOpen();if(id==='shift')return !!myStaff();if(id==='pm')return pmCan();if(id==='uk')return isUK()||inspIsWalker()||isAcc();if(id==='sos')return isUK();if(id==='meet')return canMeet();return true;}
 function tabName(t){return t.id==='shift'?(earns(myStaff())?'Моя зміна':'Зміни колективу'):t.name;}
 function isCur(id){return S.tab===id||(S.tab==='person'&&id==='team')||(S.tab==='ticket'&&id==='support');}
