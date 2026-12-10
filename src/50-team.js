@@ -19,13 +19,14 @@ function viewTeam(){
           el('button',{class:'btn danger sm',type:'button',onclick:()=>write(()=>S.db.doc('requests/'+r.id).delete(),'Запит відхилено')},'Відхилити')));
     })));
   }
-  const GROUPS=[['all','Усі',null],['lead','Керівництво',['dev','director','engineer','senior']],['mgr','Менеджери',['manager']],['crew','Бригада',['master','gardener','cleaner']]];
+  const GROUPS=[['all','Усі',null],['lead','Керівництво',['dev','director','engineer','senior']],['mgr','Менеджери',['manager']],['crew','Бригада',['master','gardener','cleaner']],['asg','Офіс Asgard',ASG_ROLES]];
   const rank=x=>{const i=ROLES.findIndex(r=>r.id===x.role);return -i;};
   const ppl=sortedStaff().sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name,'uk'));
   const g=GROUPS.find(x=>x[0]===(S.teamF||'all'))||GROUPS[0];
   const shown=ppl.filter(x=>!g[2]||g[2].includes(x.role)||g[2].includes(x.extraRole));
   const q=el('input',{id:'teamQ',type:'search',placeholder:'Пошук за ім’ям',value:S.teamQ||'',autocomplete:'off','aria-label':'Пошук'});
-  const grid=el('div',{class:'pgrid'},shown.map(x=>pcard(x)));
+  const isAsg=x=>ASG_ROLES.includes(x.role);const blk=[['УК',shown.filter(x=>!isAsg(x))],['Офіс Asgard',shown.filter(isAsg)]].filter(b=>b[1].length);
+  const grid=el('div',{},blk.flatMap(([n,l])=>[blk.length>1?el('h2',{class:'team-h'},n,el('small',{text:String(l.length)})):null,el('div',{class:'pgrid'},l.map(x=>pcard(x)))]));
   const filt=()=>{const v=(q.value||'').trim().toLowerCase();S.teamQ=q.value;grid.querySelectorAll('.pcard').forEach(c=>{c.hidden=!!v&&!c.dataset.n.includes(v);});};
   q.addEventListener('input',filt);
   out.push(el('div',{class:'teambar'},
@@ -54,7 +55,9 @@ const PERM_TXT=[
     ['engineer',['Ставить задачі та оцінює','Дивиться графік'],'Не змінює графік і колектив'],
     ['master',['Дивиться графік','Закриває свої задачі з фото'],'Нічого не змінює в графіку'],
     ['gardener',['Дивиться графік','Закриває свої задачі з фото'],'Нічого не змінює в графіку'],
-    ['cleaner',['Дивиться графік','Закриває свої задачі з фото'],'Нічого не змінює в графіку']
+    ['cleaner',['Дивиться графік','Закриває свої задачі з фото'],'Нічого не змінює в графіку'],
+    ['accountant',['Бачить дебіторку','Завантажує ОСВ з 1С/BAS','Створює новий місяць'],'Не бачить інших розділів Facility'],
+    ['finance',['Бачить дебіторку','Завантажує ОСВ з 1С/BAS','Створює новий місяць'],'Не бачить інших розділів Facility']
   ];
 function permCard(){
   const R=PERM_TXT;
