@@ -3196,11 +3196,11 @@ html.gg .pm-qbb{border-radius:12px;background:var(--gg-hi),color-mix(in srgb,var
 .sos-tm em{min-height:20px}
 .sos-tadd{position:relative;align-self:flex-start;margin:0 14px 14px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:999px;font:inherit;font-size:13px;font-weight:800;color:var(--fg);cursor:pointer;background:color-mix(in srgb,var(--cc) 20%,var(--surface-2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cc) 40%,transparent);transition:transform .12s ease,background-color .15s,box-shadow .15s}
 .sos-tadd svg{width:16px;height:16px}
-.pm-t.empty .sos-tadd{background:var(--cc);color:#fff;box-shadow:0 6px 14px -8px var(--cc)}
+.pm-t.pm-none .sos-tadd{background:var(--cc);color:#fff;box-shadow:0 6px 14px -8px var(--cc)}
 .sos-tadd:active{transform:scale(.95)}
 html.ios .pm-t.on{box-shadow:inset 0 0 0 1.5px var(--cc)!important}html.ios .pm-t.cr{box-shadow:inset 0 0 0 1.5px #d03b3b!important}
 html.gg .sos-tadd{background:var(--gg-hi),color-mix(in srgb,var(--cc) 22%,var(--surface-2));box-shadow:inset 0 1px 0 var(--gg-rim-soft),0 0 0 1px var(--gg-rimd),var(--gg-lift)}
-html.gg .pm-t.empty .sos-tadd{background:var(--gg-btn-hi),var(--cc);color:#fff}
+html.gg .pm-t.pm-none .sos-tadd{background:var(--gg-btn-hi),var(--cc);color:#fff}
 .pm-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:28px 18px}.pm-empty b{font-size:16px}.pm-empty p{margin:0;max-width:360px}.pm-empty .pm-qb{max-width:100%}
 .pm-fab{display:none}
 @media (max-width:639px){.pm-fab{display:inline-flex;align-items:center;gap:6px;position:fixed;right:16px;bottom:calc(84px + var(--sab,0px));z-index:20;min-height:52px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:800;box-shadow:0 10px 24px -8px rgba(0,0,0,.55)}.pm-fab.pm-in{animation:fabIn .28s ease-out}body:has(.pm-fab) .wrap{padding-bottom:calc(170px + var(--sab,0px))}.pm-fab svg{width:18px;height:18px}}
@@ -8967,7 +8967,7 @@ function viewPm(){if(!pmCan())return [el('div',{class:'card empty'},el('p',{clas
   out.push(el('div',{class:'pm-sh'},el('h2',{text:'Системи'}),el('small',{class:'muted',text:'Натисніть плитку, щоб побачити графік. Кнопка «+» — записати ТО.'})));
   out.push(el('div',{class:'sos-grid'},PM_CAT.map((c,i)=>{const its=L.filter(x=>x.cat===c.id).sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999'));const u=its.filter(x=>{const d=pmDays(x.next);return d!=null&&d<=3;}).length;const nx=its.find(x=>x.next);
     const cr=its.some(x=>{const d=pmDays(x.next);return d!=null&&d<0;});const t0=ani(Math.min(i+2,10));
-    return el('div',{class:'sos-t pm-t'+(sel===c.id?' on':'')+(cr?' cr':'')+(its.length?'':' empty')+t0.cls,style:'--cc:'+c.c+(t0.st?';'+t0.st:'')},
+    return el('div',{class:'sos-t pm-t'+(sel===c.id?' on':'')+(cr?' cr':'')+(its.length?'':' pm-none')+t0.cls,style:'--cc:'+c.c+(t0.st?';'+t0.st:'')},
       el('button',{type:'button',class:'sos-tm','aria-pressed':String(sel===c.id),onclick:()=>{S.pmCat=sel===c.id?'':c.id;render();setTimeout(()=>{const t=document.querySelector('.sos-list-h');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},50);}},
         el('span',{class:'sos-ti'},svg(c.ic)),u?el('span',{class:'sos-tb',text:String(u)}):null,el('b',{text:c.n}),el('small',{text:c.d}),
         el('em',{text:its.length?its.length+' '+plural(its.length,'об’єкт','об’єкти','об’єктів')+(nx?' · наступне '+dm(nx.next):''):'Записів ще немає'})),
