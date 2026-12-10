@@ -24,6 +24,7 @@ function dzCalc(r){const start=+r.start||0;const total=start+(+r.charge||0);cons
   if(debt>0.004)b=old?'b3':days==null||days<0?'ok':days<=5?'b0':days<=15?'b1':days<=30?'b2':'b3';return {total,debt,days,b,old};}
 function uah(v,short){if(v==null||isNaN(v))return '—';if(short&&Math.abs(v)<0.005)return '0';const a=Math.abs(v);if(short&&a>=1e6)return (v/1e6).toLocaleString('uk-UA',{maximumFractionDigits:2})+' млн';if(short&&a>=1e4)return Math.round(v/1e3).toLocaleString('uk-UA')+' тис';return v.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function canDz(){return isDev();}
+function canOsv(){return canDz()||isAcc();}
 const DZ_NOREC=['Паркомісце не орендоване','Під господарські потреби'];
 const DZ_ACTS=['Нагадування в месенджері','Телефонний дзвінок','Офіційний лист-повідомлення','Претензія юриста','Графік погашення погоджено','Часткова оплата, контроль залишку','Підготовка позову','Позов подано до суду','Обмеження доступу / послуг'];
 function dzAll(per){const out=[];for(const sh of DZ_SHEETS){if(S.dzCat!=='all'&&S.dzCat!==sh.id)continue;dzRows(per,sh.id).forEach(r=>{if(S.dzBld&&r.bld!==S.dzBld)return;

@@ -90,7 +90,7 @@ function osvSheetUi(){const o=S.osv;const P=o.P;const rows=osvTargets();const ms
   const list=el('div',{class:'osv-list'},ms.map(({x,m})=>{const sel=el('select',{class:'osv-sel','aria-label':'Резидент для '+x.name,onchange:e=>{o.pick[x.row]=e.target.value||undefined;osvSheetUi();}},
       el('option',{value:'',text:m.r?(m.st==='ok'?'✓ ':'? ')+m.r.tenant+(m.r.room?' · '+m.r.room:''):'— оберіть резидента —'}),
       rows.map(r=>el('option',{value:r.id,selected:o.pick[x.row]===r.id?true:null,text:r.tenant+' · буд. '+dzBld(r.bld)+(r.room?' / '+r.room:'')})),
-      el('option',{value:'__new',selected:o.pick[x.row]==='__new'?true:null,text:'+ Додати новим рядком'}),el('option',{value:'__skip',selected:o.pick[x.row]==='__skip'?true:null,text:'— Не розносити'}));
+      canDz()?el('option',{value:'__new',selected:o.pick[x.row]==='__new'?true:null,text:'+ Додати новим рядком'}):null,el('option',{value:'__skip',selected:o.pick[x.row]==='__skip'?true:null,text:'— Не розносити'}));
     const st=m.st==='review'&&!o.pick[x.row]?'review':m.st;
     return el('div',{class:'osv-it osv-'+st},
       el('div',{class:'osv-top'},el('span',{class:'osv-nm'},el('b',{text:x.name}),el('small',{class:'muted',text:x.contracts.length?x.contracts.map(c=>c.name).join(' · '):'без договорів'})),
@@ -106,7 +106,7 @@ function osvSheetUi(){const o=S.osv;const P=o.P;const rows=osvTargets();const ms
     el('div',{class:'osv-sum'},[['ok','Зіставлено'],['review','Перевірити'],['none','Не знайдено'],['new','Нові'],['skip','Пропущено']].map(([k,l])=>el('span',{class:'osv-c osv-'+k},el('b',{text:String(cnt[k])}),l))),
     el('p',{class:'muted small',style:'margin:0',text:'Сальдо = Дебет − Кредит (передоплата зменшує борг). Дедлайн: 10-те число місяця; зі старим боргом — дата не відсувається; ручні дати менеджера не перезаписуються.'}),
     list,el('div',{class:'row'},go,el('button',{class:'btn ghost',type:'button',onclick:()=>{S.osv=null;closeSheet();}},'Скасувати')));}
-async function osvApply(){const o=S.osv;if(!o)return;const P=o.P;const rows=osvTargets();const acc={};const neu={};const al={...o.al};const now=Date.now();
+async function osvApply(){const o=S.osv;if(!o)return;const P=o.P;if(!canDz()&&P.period&&P.period!==o.per){toast('ОСВ за '+perLabel(P.period)+', а відкрито '+perLabel(o.per)+'. Створіть або відкрийте потрібний місяць.');return;}const rows=osvTargets();const acc={};const neu={};const al={...o.al};const now=Date.now();
   P.items.forEach(x=>{const m=osvMatch(x);const pk=o.pick[x.row];
     if(m.st==='ok'){const a=acc[m.r.id]=acc[m.r.id]||{r:m.r,start:0,charge:0,paid:0,end:0,names:[],contracts:[]};['start','charge','paid','end'].forEach(k=>a[k]+=x[k]);a.names.push(x.name);a.contracts.push(...x.contracts.map(c=>c.name));
       if(pk&&pk!=='__new'&&pk!=='__skip')al[NM.key(x.name)]={id:m.r.id,tk:NM.key(m.r.tenant),bld:dzBld(m.r.bld),name:x.name,at:now,sheet:o.sheet};}

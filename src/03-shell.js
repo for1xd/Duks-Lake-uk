@@ -55,6 +55,7 @@ setInterval(()=>{if(WIDE.matches)renderHdrInfo();},30000);
 function render(){{const fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe&&fe.classList&&fe.classList.contains('pk-3d')){S._pendRender=true;return;}}if(typeof dzTipOff==='function')dzTipOff();hwDeco();setTimeout(()=>{renderHdrInfo();tgHead();fitTitle();fancySel(document.getElementById('app'));},0);document.body.dataset.tab=S.tab;if(S.tab!=='map')document.body.classList.remove('mz-lock');setTimeout(fitPad,0);setTimeout(chatFade,0);setTimeout(chatFade,300);requestAnimationFrame(fitTitle);setTimeout(fitTitle,250);updBar();
   asBar();if(!S.db)return;
   renderTabs();renderMe();if(S.loaded&&S.loaded.staff)welcomeMaybe();
+  if(S.tab==='uk'&&isAcc())S.ukSec='debt';
   const td=TABS.find(t=>t.id===S.tab);document.getElementById('pageTitle').textContent=(S.tab==='uk'&&S.wObjSel&&S.ukSec==='water')?((S.wObj.find(o=>o.id===S.wObjSel)||{}).name||'Об’єкт'):(S.tab==='uk'&&S.ukSec)?(WIDE.matches?UKS[S.ukSec].name:UKS[S.ukSec].short):(S.tab==='uk'&&S.fg==='arch'&&S.arB)?arTitle():(S.tab==='uk'&&S.fg)?(FG.find(g=>g.id===S.fg)||{}).name:(S.tab==='chat'&&S.room&&!WIDE2.matches)?roomMeta(S.room).name:td?tabName(td):(S.tab==='ticket'?'Запит':((staffById(S.viewSid)||{}).name||'Профіль'));
   const app=document.getElementById('app');
   if(!S.loaded.staff){return;}
@@ -65,7 +66,7 @@ function render(){{const fe=document.fullscreenElement||document.webkitFullscree
   const ae=document.activeElement;const fk=ae&&ae.dataset&&ae.dataset.k;const fv=fk?ae.value:null;
   app.replaceChildren(...arr);
   if(fk){const n=app.querySelector('[data-k="'+fk+'"]');if(n){n.value=fv;n.focus({preventScroll:true});}}
-  const bb=document.getElementById('backBtn');bb.hidden=WIDE.matches?!(S.tab==='person'||S.tab==='ticket'||(S.tab==='uk'&&(S.ukSec||S.fg))||(S.tab==='chat'&&S.room&&!WIDE2.matches)):!(canBack()&&(S.hist.length>0||!BAR.includes(S.tab)||(S.tab==='chat'&&S.room)));bb.onclick=back;document.body.classList.toggle('hasback',!bb.hidden);
+  const bb=document.getElementById('backBtn');bb.hidden=WIDE.matches?!(S.tab==='person'||S.tab==='ticket'||(S.tab==='uk'&&(S.ukSec||S.fg)&&!isAcc())||(S.tab==='chat'&&S.room&&!WIDE2.matches)):!(canBack()&&(S.hist.length>0||!BAR.includes(S.tab)||(S.tab==='chat'&&S.room)));bb.onclick=back;document.body.classList.toggle('hasback',!bb.hidden);
   const chatOn=S.tab==='chat'&&(!!S.room||WIDE2.matches);document.body.classList.toggle('chatmode',chatOn);
   document.getElementById('composer').hidden=!(chatOn&&myStaff());
   if(chatOn){markChatSeen();if(S.chatStick){const sm=!!S.chatShown&&S.shownRoom===curRoom();if(sm)requestAnimationFrame(()=>{const e=SC();e.scrollTo({top:e.scrollHeight,behavior:'smooth'});});else stickBottom();}S.chatShown=true;S.shownRoom=curRoom();}else{S.chatShown=false;S.knownMsgs=null;}
