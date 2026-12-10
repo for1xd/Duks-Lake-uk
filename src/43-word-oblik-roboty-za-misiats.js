@@ -62,7 +62,7 @@ async function wlDocx(D,mon,sids){const {Document,Packer,Paragraph,TextRun,Table
 
 function openFg(id){S.hist.push(snap());S.fg=id;S.arB=null;S.arHi=null;SC().scrollTop=0;render();animIn(1);}
 function openUk(id){S.hist.push(snap());S.ukSec=id;S.fg='obl';SC().scrollTop=0;render();animIn(1);}
-function viewUK(){if(!isUK()&&inspIsWalker()){S.fg='insp';S.ukSec=null;return inspView();}if(!isUK())return [el('div',{class:'card empty'},el('p',{class:'muted',text:'Цей розділ доступний лише для управлінської компанії.'}))];
+function viewUK(){if(isAcc()){S.ukSec='debt';return debtView();}if(!isUK()&&inspIsWalker()){S.fg='insp';S.ukSec=null;return inspView();}if(!isUK())return [el('div',{class:'card empty'},el('p',{class:'muted',text:'Цей розділ доступний лише для управлінської компанії.'}))];
   if(S.ukSec==='water')return S.wObjSel?waterObject(S.wObjSel):waterHome();
   if(S.ukSec==='debt')return debtView();
   if(S.ukSec==='waste')return wasteView();
