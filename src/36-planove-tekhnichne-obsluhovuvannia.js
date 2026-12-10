@@ -57,7 +57,9 @@ function pmFilters(){const L=S.pm||[];const resp=[...new Set(L.map(x=>x.resp).fi
     mk('pmFR','Усі відповідальні',S.pmR,resp.map(s=>[s.id,s.name]),v=>S.pmR=v),
     any?el('button',{class:'btn ghost sm',type:'button',onclick:()=>{S.pmCat='';S.pmB='';S.pmR='';render();}},'✕ Скинути'):null);}
 function viewPm(){if(!pmCan())return [el('div',{class:'card empty'},el('p',{class:'muted',text:'Розділ доступний директору, менеджерам і головному інженеру.'}))];
-  const L=(S.pm||[]).slice();const out=[];
+  const L=(S.pm||[]).slice();const out=[];const pv=S.pmView==='eq'?'eq':'plan';
+  out.push(el('div',{class:'seg full eq-seg'},[['plan','Графік ТО'],['eq','Обладнання']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(pv===k),onclick:()=>{S.pmView=k;render();}},l))));
+  if(pv==='eq'){out.push(...eqView());return out;}
   const over=L.filter(x=>{const d=pmDays(x.next);return d!=null&&d<0;});const today=L.filter(x=>pmDays(x.next)===0);const soon=L.filter(x=>{const d=pmDays(x.next);return d!=null&&d>0&&d<=10;});
   const mo=ymd(new Date()).slice(0,7);const doneMo=L.reduce((a,x)=>a+(x.hist||[]).filter(h=>(h.date||'').slice(0,7)===mo).length,0);
   const fails=L.filter(x=>{const l=pmLast(x);return l&&l.ok===false;});
@@ -82,108 +84,3 @@ function viewPm(){if(!pmCan())return [el('div',{class:'card empty'},el('p',{clas
   out.push(pmFilters());
   out.push(vis.length?el('div',{class:'sos-list'},vis.map(pmCard)):el('div',{class:'card empty'},el('p',{class:'muted',text:L.length?'За цими фільтрами нічого не знайдено.':'Записів про ТО поки немає.'}),L.length?null:el('button',{class:'btn ghost',type:'button',onclick:()=>pmEdit(null,sel||null)},'+ Записати ТО')));
   return out;}
-function pmUkStaff(){const UKR=['manager','senior','engineer','director','dev'];return S.staff.filter(s=>UKR.includes(s.role)||UKR.includes(s.extraRole));}
-function pmRespSel(id,cur){const uk=pmUkStaff();const rest=sortedStaff().filter(s=>!uk.includes(s));
-  const s=el('select',{id},el('option',{value:'',text:'— не призначено —'}),el('optgroup',{label:'Facility'},uk.map(x=>el('option',{value:x.id,text:x.name}))),rest.length?el('optgroup',{label:'Інші працівники'},rest.map(x=>el('option',{value:x.id,text:x.name+' · '+(ROLE_NAME[x.role]||'')}))):null);s.value=cur||'';return s;}
-function pmRemBox(rem){return el('div',{class:'pm-rems'},PM_REM.map(d=>el('button',{type:'button',class:'pm-rem','aria-pressed':String(rem.includes(d)),onclick:e=>{const i=rem.indexOf(d);if(i>=0)rem.splice(i,1);else rem.push(d);e.currentTarget.setAttribute('aria-pressed',String(i<0));}},d?'за '+d+' '+plural(d,'день','дні','днів'):'у день ТО')));}
-function pmWhoBox(ids){return el('div',{class:'pm-who'},pmUkStaff().map(s=>el('button',{type:'button',class:'pm-wb','aria-pressed':String(ids.includes(s.id)),title:s.email?s.email:'пошту не вказано — тільки в застосунку',onclick:e=>{const i=ids.indexOf(s.id);if(i>=0)ids.splice(i,1);else ids.push(s.id);e.currentTarget.setAttribute('aria-pressed',String(i<0));}},avatar(s),el('span',{text:s.name.split(' ')[0]}),s.email?null:el('small',{text:'без пошти'}))));}
-function pmResBox(state){const box=el('div',{class:'sos-sevs'},[[true,'Успішно','#1baf7a','обладнання працює штатно'],[false,'Неуспішно','#d03b3b','виявлено несправність / не завершено']].map(([v,l,c,s])=>el('button',{type:'button',class:'sos-sb','aria-pressed':String(state.ok===v),style:'--sc:'+c,onclick:e=>{state.ok=v;box.querySelectorAll('.sos-sb').forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));}},el('b',{},el('i'),l),el('small',{text:s}))));return box;}
-/* Періодичність: при виборі сама рахує наступну дату від дати ТО */
-function pmPerBox(state,onPick){const box=el('div',{class:'pm-rems'},PM_PER.map(([n,l])=>el('button',{type:'button',class:'pm-rem','aria-pressed':String(state.per===n),onclick:e=>{state.per=n;box.querySelectorAll('.pm-rem').forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));onPick(n);}},l)));return box;}
-/* Нове ТО або редагування картки */
-function pmEdit(x,cat){if(!pmCan())return;const isNew=!x;const m=myStaff();x=x||{cat:cat||'',rem:PM_REM.slice(),notify:m?[m.id]:[],per:null};const rem=(x.rem||PM_REM).slice();const who=(x.notify||[]).slice();const st={ok:true,per:x.per==null?null:+x.per};
-  const catBox=el('div',{class:'sos-pick'},PM_CAT.map(c=>el('button',{type:'button',class:'sos-pc','aria-pressed':String(x.cat===c.id),style:'--cc:'+c.c,onclick:e=>{x.cat=c.id;catBox.querySelectorAll('.sos-pc').forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));otherHint.hidden=c.id!=='other';}},el('span',{class:'sos-ti sm'},svg(c.ic)),el('span',{text:c.n}))));
-  const otherHint=el('p',{class:'muted small',style:'margin:-4px 0 0',text:'Для «Інше» обов’язково вкажіть, що саме обслуговували, і за потреби — критерії в коментарі.'});otherHint.hidden=x.cat!=='other';
-  const ti=el('input',{id:'pmT',value:x.title||'',placeholder:'Напр.: Ліфт №2, Буд. 3 / Чилер на даху / Вогнегасники 2 поверх',maxlength:'120'});
-  const bl=el('select',{id:'pmB'},el('option',{value:'',text:'— не вказано —'}),PM_BLD.map(b=>el('option',{value:b,text:/^\d/.test(b)?'Будинок '+b:b})));bl.value=x.bld||'';
-  const pl=el('input',{id:'pmP',value:x.place||'',placeholder:'Поверх, приміщення'});
-  const orgs=[...new Set((S.pm||[]).flatMap(i=>[i.org,...(i.hist||[]).map(h=>h.org)]).filter(Boolean))];
-  const og=el('input',{id:'pmO',value:x.org||'',placeholder:'Підрядник або «власними силами»',list:'pmOrgs'});const ogl=el('datalist',{id:'pmOrgs'},orgs.map(o=>el('option',{value:o})));
-  const rs=pmRespSel('pmR',x.resp);
-  const today=ymd(new Date());
-  const dd=el('input',{id:'pmD',type:'date',max:today});dd.value=isNew?today:'';
-  const nt=el('textarea',{id:'pmN',rows:'3',placeholder:'Що зроблено, замінені деталі, показники, інші критерії…'});
-  const nx=el('input',{id:'pmX',type:'date'});nx.value=x.next||'';
-  const perBox=pmPerBox(st,n=>{if(n)nx.value=pmAddM(dd.value||today,n);});
-  const doneBlock=isNew?[el('span',{class:'flabel',text:'Проведене обслуговування'}),el('label',{for:'pmD'},'Дата ТО (порожньо — лише запланувати)',dd),el('span',{class:'flabel',text:'Результат'}),pmResBox(st),el('label',{for:'pmN'},'Коментар',nt)]:[];
-  openSheet(el('h2',{text:isNew?'Записати ТО':'Редагувати картку ТО'}),el('span',{class:'flabel',text:'Інженерна система'}),catBox,otherHint,
-    el('label',{for:'pmT'},'Що обслуговували',ti),
-    el('div',{class:'grid2'},el('label',{for:'pmB'},'Будинок / зона',bl),el('label',{for:'pmP'},'Точне місце',pl)),
-    el('div',{class:'grid2'},el('label',{for:'pmR'},'Відповідальний',rs),el('label',{for:'pmO'},'Організація',og,ogl)),
-    ...doneBlock,
-    el('span',{class:'flabel',text:'Як часто проводиться ТО'}),perBox,
-    el('label',{for:'pmX'},'Наступне ТО',nx),
-    el('span',{class:'flabel',text:'Нагадування'}),pmRemBox(rem),
-    el('span',{class:'flabel',text:'Кому нагадати (у застосунку та на пошту)'}),pmWhoBox(who),
-    el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{const t=ti.value.trim();
-      if(!x.cat){toast('Оберіть інженерну систему');return;}if(!t){toast(x.cat==='other'?'Вкажіть, що саме обслуговували':'Вкажіть, що обслуговували');ti.focus();return;}
-      if(isNew&&!dd.value&&!nx.value){toast('Вкажіть дату проведеного або наступного ТО');return;}
-      if(isNew&&dd.value&&dd.value>today){toast('Дата проведеного ТО не може бути в майбутньому');return;}
-      if(rs.value&&!who.includes(rs.value))who.push(rs.value);
-      const d={cat:x.cat,title:t,bld:bl.value,place:pl.value.trim(),org:og.value.trim(),resp:rs.value||null,per:st.per,next:nx.value||'',rem:rem.slice().sort((a,b)=>b-a),notify:who};closeSheet();
-      if(isNew){const hist=dd.value?[{date:dd.value,ok:st.ok,note:nt.value.trim(),resp:d.resp,org:d.org,by:m?m.id:null,at:Date.now(),prevNext:'',nextSet:d.next}]:[];
-        write(()=>S.db.collection('maint').add({...d,hist,sent:[],at:Date.now(),by:S.myId,sid:m?m.id:null}),dd.value?'ТО записано':'ТО заплановано');}
-      else write(()=>S.db.doc('maint/'+x.id).update({...d,sent:d.next===x.next?(x.sent||[]):[],editedAt:Date.now()}),'Збережено');}},isNew?'Зберегти':'Зберегти зміни'),
-      !isNew?el('button',{class:'btn danger',type:'button',onclick:()=>confirmSheet('Видалити картку «'+x.title+'» разом з усією історією ТО?','Видалити',()=>write(()=>S.db.doc('maint/'+x.id).delete(),'Видалено'))},'Видалити'):null),
-    el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));}
-/* Записати проведене ТО (idx == null) або редагувати запис історії (idx — його номер) */
-function pmDone(x,idx){if(!pmCan())return;const m=myStaff();const today=ymd(new Date());const hist=(x.hist||[]).slice();const E=idx!=null?hist[idx]:null;const st={ok:E?E.ok!==false:true,per:x.per==null?null:+x.per};
-  const dd=el('input',{id:'pmD2',type:'date',max:today});dd.value=E?E.date:today;
-  const rs=pmRespSel('pmR2',E?E.resp:x.resp);
-  const og=el('input',{id:'pmO2',value:E?(E.org||''):(x.org||''),placeholder:'Підрядник або «власними силами»'});
-  const nt=el('textarea',{id:'pmN2',rows:'3',placeholder:'Що зроблено, замінені деталі, показники, інші критерії…'});nt.value=E?(E.note||''):'';
-  const nx=el('input',{id:'pmX2',type:'date'});
-  const prevGap=(()=>{if(x.next&&hist.length){const a=parseYmd(hist[hist.length-1].date),b=parseYmd(x.next);return Math.round((b-a)/864e5);}return null;})();
-  if(E)nx.value=x.next||'';else if(st.per)nx.value=pmAddM(today,st.per);else if(prevGap&&prevGap>0)nx.value=addDays(today,prevGap);
-  dd.addEventListener('change',()=>{if(!E&&st.per)nx.value=pmAddM(dd.value||today,st.per);});
-  const perBox=pmPerBox(st,n=>{if(n)nx.value=pmAddM(dd.value||today,n);});
-  openSheet(el('h2',{text:E?'Редагувати запис ТО':'Проведене ТО'}),el('p',{class:'muted',style:'margin:-6px 0 4px',text:x.title+(pmWhere(x)?' · '+pmWhere(x):'')}),
-    el('div',{class:'grid2'},el('label',{for:'pmD2'},'Дата ТО',dd),el('label',{for:'pmR2'},'Відповідальний',rs)),
-    el('label',{for:'pmO2'},'Організація',og),el('span',{class:'flabel',text:'Результат'}),pmResBox(st),el('label',{for:'pmN2'},'Коментар',nt),
-    el('span',{class:'flabel',text:'Як часто проводиться ТО'}),perBox,
-    el('label',{for:'pmX2'},'Наступне ТО'+(!E&&!st.per&&prevGap?' (підставлено той самий інтервал — '+prevGap+' дн.)':''),nx),
-    el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{if(!dd.value){toast('Вкажіть дату ТО');return;}if(dd.value>today){toast('Дата ТО не може бути в майбутньому');return;}
-      const h={...(E||{}),date:dd.value,ok:st.ok,note:nt.value.trim(),resp:rs.value||null,org:og.value.trim()};
-      if(E){h.editedAt=Date.now();h.editedBy=m?m.id:null;hist[idx]=h;}else{h.by=m?m.id:null;h.at=Date.now();h.prevNext=x.next||'';h.nextSet=nx.value||'';hist.push(h);}
-      hist.sort((a,b)=>a.date.localeCompare(b.date)||(a.at||0)-(b.at||0));
-      const notify=(x.notify||[]).slice();if(h.resp&&!notify.includes(h.resp))notify.push(h.resp);
-      const upd={hist,per:st.per,next:nx.value||'',notify,editedAt:Date.now()};if(nx.value!==x.next)upd.sent=[];
-      if(!E){upd.resp=h.resp||x.resp||null;upd.org=h.org||x.org||'';}
-      closeSheet();write(()=>S.db.doc('maint/'+x.id).update(upd),E?'Запис оновлено':(st.ok?'ТО записано':'Записано: ТО неуспішне'));}},'Зберегти'),
-      el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати')));}
-/* Деталізація одного проведеного ТО */
-function pmHistDetail(x,idx){const h=(x.hist||[])[idx];if(!h)return;const c=pmCat(x.cat);const w=staffById(h.resp);const by=staffById(h.by);const eb=h.editedBy&&staffById(h.editedBy);const can=pmCan();
-  const ontime=h.prevNext?(h.date<=h.prevNext?'вчасно (план '+pmFull(h.prevNext)+')':'із запізненням на '+Math.round((parseYmd(h.date)-parseYmd(h.prevNext))/864e5)+' дн. (план '+pmFull(h.prevNext)+')'):null;
-  openSheet(el('div',{class:'sos-dh',style:'--cc:'+c.c+';--sc:'+(h.ok===false?'#d03b3b':'#1baf7a')},el('span',{class:'sos-ti big'},svg(c.ic)),el('div',{class:'grow'},el('span',{class:'muted small',text:x.title+(pmWhere(x)?' · '+pmWhere(x):'')}),
-      el('h2',{style:'margin:2px 0 6px',text:'ТО '+pmFull(h.date)}),el('span',{class:'pill t-'+(h.ok===false?'law':'ok')},el('i'),h.ok===false?'Неуспішно':'Успішно'))),
-    el('div',{class:'dz-info'},[['Система',pmCN(x.cat)],['Відповідальний',w?w.name:'не вказано'],['Організація',h.org||'—'],['Місце',pmWhere(x)||'—'],
-      ontime?['Строк',ontime]:null,h.nextSet?['Наступне ТО призначено на',pmFull(h.nextSet)]:null,
-      (by||h.at>1e12)?['Запис вніс',[by?by.name:'',h.at>1e12?dm(ymd(new Date(h.at)))+' '+hm(h.at):''].filter(Boolean).join(' · ')]:null,eb?['Змінено',eb.name+' · '+dm(ymd(new Date(h.editedAt)))+' '+hm(h.editedAt)]:null].filter(Boolean).map(([a,b])=>el('div',{},el('small',{text:a}),el('b',{text:b})))),
-    el('span',{class:'flabel',text:'Коментар'}),h.note?el('p',{class:'sos-desc',text:h.note}):el('p',{class:'muted',style:'margin:0',text:'Коментар не залишили.'}),
-    can?el('div',{class:'row'},el('button',{class:'btn ghost',type:'button',style:'flex:1',onclick:()=>{closeSheet();setTimeout(()=>pmDone(x,idx),220);}},'Редагувати запис'),
-      el('button',{class:'btn danger',type:'button',onclick:()=>pmHistDel(x,idx)},'Видалити запис')):null,
-    el('button',{class:'btn ghost',type:'button',onclick:()=>{closeSheet();setTimeout(()=>pmDetail(x.id),220);}},'← До картки'));}
-function pmHistDel(x,idx){const hist=(x.hist||[]).slice();const h=hist[idx];if(!h)return;const last=idx===hist.length-1;const revert=last&&h.nextSet!=null&&h.prevNext!=null&&x.next===h.nextSet&&h.prevNext;
-  confirmSheet('Видалити запис ТО від '+pmFull(h.date)+'?'+(revert?' Дата наступного ТО повернеться на '+pmFull(h.prevNext)+'.':''),'Видалити',()=>{hist.splice(idx,1);const upd={hist,editedAt:Date.now()};if(revert){upd.next=h.prevNext;upd.sent=[];}
-    write(()=>S.db.doc('maint/'+x.id).update(upd),'Запис ТО видалено');});}
-function pmDetail(id){const x=(S.pm||[]).find(i=>i.id===id);if(!x)return;const c=pmCat(x.cat);const st=pmStatus(x);const r=x.resp&&staffById(x.resp);const can=pmCan();
-  const hist=(x.hist||[]).map((h,i)=>[h,i]).reverse();
-  openSheet(el('div',{class:'sos-dh',style:'--cc:'+c.c+';--sc:'+st[2]},el('span',{class:'sos-ti big'},svg(c.ic)),el('div',{class:'grow'},el('span',{class:'muted small',text:[pmCN(x.cat),pmWhere(x)].filter(Boolean).join(' · ')}),el('h2',{style:'margin:2px 0 6px',text:x.title}),
-      el('div',{class:'row',style:'gap:6px;flex-wrap:wrap'},el('span',{class:'pill t-'+st[1]},el('i'),x.next?'Наступне '+pmFull(x.next)+' · '+st[0]:'Наступне не призначено')))),
-    el('div',{class:'dz-info'},[['Відповідальний',r?r.name:'не призначено'],['Організація',x.org||'—'],['Періодичність',pmPerN(x.per)||'не вказано'],['Нагадування',(x.rem||[]).length?(x.rem||[]).map(d=>d?d+' дн.':'в день ТО').join(', '):'вимкнено'],['Кому нагадувати',(x.notify||[]).map(i=>(staffById(i)||{}).name).filter(Boolean).join(', ')||'—']].map(([a,b])=>el('div',{},el('small',{text:a}),el('b',{text:b})))),
-    el('div',{class:'sos-tl'},el('span',{class:'flabel',text:'Історія обслуговування · '+hist.length}),
-      hist.length?hist.map(([h,i])=>{const w=staffById(h.resp);return el('button',{type:'button',class:'sos-ti-r pm-hr '+(h.ok===false?'s-open':'s-done'),onclick:()=>{closeSheet();setTimeout(()=>pmHistDetail(x,i),220);}},el('i'),el('span',{},el('b',{text:pmFull(h.date)+' · '+(h.ok===false?'неуспішно':'успішно')}),
-        el('small',{text:[w?w.name:'',h.org].filter(Boolean).join(' · ')||'—'}),h.note?el('span',{class:'pm-note',text:h.note}):null),el('span',{class:'pm-hgo','aria-hidden':'true',text:'›'}));}):el('p',{class:'muted small',style:'margin:4px 0',text:'Проведених ТО ще не записано.'})),
-    can?el('div',{class:'row',style:'flex-wrap:wrap'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{closeSheet();setTimeout(()=>pmDone(x),220);}},'✓ Записати проведене ТО')):null,
-    el('div',{class:'row'},can?el('button',{class:'btn ghost',type:'button',style:'flex:1',onclick:()=>{closeSheet();setTimeout(()=>pmEdit(x),220);}},'Редагувати'):null,el('button',{class:'btn ghost',type:'button',style:can?null:'flex:1',onclick:closeSheet},'Закрити')));}
-/* ТО конкретного працівника — у профілі та задачах */
-function pmPersonCard(sid,title){const L=pmMine(sid);if(!L.length)return null;
-  return el('div',{class:'card pf-card pm-mine'},el('div',{class:'pf-ch'},el('b',{text:title||'Планове ТО'}),el('span',{class:'pf-cnt',text:String(L.length)})),
-    el('div',{class:'stack',style:'gap:6px'},L.map(x=>{const c=pmCat(x.cat);const st=pmStatus(x);return el('button',{type:'button',class:'pm-mr',style:'--cc:'+c.c+';--sc:'+st[2],onclick:()=>pmDetail(x.id)},
-      el('span',{class:'sos-ti sm'},svg(c.ic)),el('span',{class:'pm-mm'},el('b',{text:x.title}),el('small',{text:[pmCN(x.cat),pmWhere(x)].filter(Boolean).join(' · ')})),
-      el('span',{class:'pm-md'},el('b',{text:dm(x.next)}),el('small',{style:'color:'+st[2],text:st[0]})));})));}
-/* Картка на «Сьогодні» */
-function pmTodayCard(){const m=myStaff();if(!pmCan()){return m?pmPersonCard(m.id,'🛠 Моє планове ТО'):null;}
-  const L=pmSoon().sort((a,b)=>a.next.localeCompare(b.next));if(!L.length)return null;
-  return el('div',{class:'card pm-today'},el('div',{class:'row between'},el('b',{text:'🛠 Планове ТО найближчим часом'}),el('button',{class:'btn ghost sm',type:'button',onclick:()=>go('pm')},'Усі ТО')),
-    el('div',{class:'sos-list'},L.slice(0,4).map(pmCard)));}

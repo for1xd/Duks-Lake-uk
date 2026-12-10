@@ -504,11 +504,11 @@ function szSheet(Y,x){const m=szMark(Y,x.id)||{};const ph=(m.ph||[]).slice();let
   const d=el('input',{id:'szD',type:'date',value:m.d||(new Date().getFullYear()===Y?ymd(new Date()):'')});const nt=el('textarea',{id:'szN',rows:'3',placeholder:'Що зроблено, хто виконав, нюанси'});nt.value=m.note||'';
   const box=el('div',{class:'thumbs'});const draw=()=>box.replaceChildren(...ph.map((p,i)=>el('span',{class:'thumb rm'},el('button',{type:'button',class:'thumb','aria-label':'Відкрити фото',onclick:()=>viewPhoto(p.id)},el('img',{src:p.thumb,alt:''})),
       el('button',{type:'button',class:'x','aria-label':'Прибрати фото',onclick:()=>{ph.splice(i,1);draw();}},'×'))),
-    ph.length<6?el('button',{type:'button',class:'thumb sz-add','aria-label':'Додати фото',onclick:async()=>{if(busy)return;const f=await pickPhoto();if(!f||busy||ph.length>=6)return;busy=true;try{const img=await loadImg(f);
-      const r=await S.db.collection('photos').add({season:Y+'/'+x.id,img:shrinkFit(img),by:S.myId,at:Date.now()});ph.push({id:r.id,thumb:shrink(img,160,.55)});}catch(e){toast('Не вдалося додати фото');}busy=false;draw();}},svg(I_CAM)):null);draw();
+    ...(ph.length<6?[el('button',{type:'button',class:'thumb sz-add','aria-label':'Додати фото',onclick:async()=>{if(busy)return;const f=await pickPhoto();if(!f||busy||ph.length>=6)return;busy=true;try{const img=await loadImg(f);
+      const r=await S.db.collection('photos').add({season:Y+'/'+x.id,img:shrinkFit(img),by:S.myId,at:Date.now()});ph.push({id:r.id,thumb:shrink(img,160,.55)});}catch(e){toast('Не вдалося додати фото');}busy=false;draw();}},svg(I_CAM))]:[]));draw();
   openSheet(el('div',{class:'row',style:'gap:8px'},el('i',{class:'sz-dot',style:'background:'+SZ_G[x.g][1]}),el('span',{class:'muted small',text:SZ_G[x.g][0]+' · '+szMonths(x)+' '+Y})),el('h2',{text:x.name}),
     el('label',{for:'szD'},'Дата виконання',d),el('label',{for:'szN'},'Примітка',nt),el('div',{class:'flabel',text:'Фото'}),box,
-    el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{if(!d.value){toast('Вкажіть дату виконання');return;}closeSheet();
+    el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{if(busy){toast('Зачекайте, фото ще завантажується');return;}if(!d.value){toast('Вкажіть дату виконання');return;}closeSheet();
         szSave(Y,{marks:{[x.id]:{d:d.value,note:nt.value.trim(),ph,by:S.myId,at:Date.now()}}},m.d?'Збережено':'Відмічено виконаним');}},m.d?'Зберегти':'Відмітити виконаним'),
       m.d?el('button',{class:'btn ghost',type:'button',onclick:()=>confirmSheet('Зняти відмітку «виконано»?','Зняти',()=>szSave(Y,{marks:{[x.id]:null}},'Відмітку знято'))},'Зняти відмітку'):null),
     x.extra?el('button',{class:'btn danger',type:'button',onclick:()=>confirmSheet('Видалити роботу «'+x.name+'» з '+Y+' року?','Видалити',()=>szSave(Y,{extra:{[x.id]:null},marks:{[x.id]:null}},'Роботу видалено'))},'Видалити роботу'):null,

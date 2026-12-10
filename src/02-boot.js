@@ -19,6 +19,7 @@ async function boot(){
   db.collection('inspection_exports').onSnapshot(q=>{S.inspEx=q.docs.map(d=>({id:d.id,...d.data()}));},()=>{});
   inspLoadDrafts().then(()=>{if(S.tab==='uk')render();setTimeout(inspSync,1500);});
   db.collection('log').orderBy('at','desc').limit(400).onSnapshot(q=>{S.log=q.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==='uk'&&S.fg==='dev')render();},()=>{});
+  db.collection('equip').onSnapshot(q=>{S.eq=q.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==='pm')render();},()=>{});
   db.collection('maint').onSnapshot(q=>{S.pm=q.docs.map(d=>({id:d.id,...d.data()}));const first=!S._pmLoaded;S._pmLoaded=true;if(S.tab==='pm'||S.tab==='today')render();renderTabs();if(first){setTimeout(pmCheck,4000);setInterval(pmCheck,36e5);}},()=>{});
   db.collection('incidents').onSnapshot(q=>{S.sos=q.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==='sos'||S.tab==='meet')render();if(S.db)renderTabs();},()=>{});
   db.doc('settings/main').onSnapshot(d=>{S.cfg=d.exists?(d.data()||{}):{};if(S.tab==='meet'||(S.tab==='uk'&&S.fg==='dev'))render();},()=>{});
