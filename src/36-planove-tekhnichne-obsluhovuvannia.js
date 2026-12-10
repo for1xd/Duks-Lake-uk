@@ -56,31 +56,55 @@ function pmFilters(){const L=S.pm||[];const resp=[...new Set(L.map(x=>x.resp).fi
     mk('pmFC','Усі системи',S.pmCat,PM_CAT.map(c=>[c.id,pmCN(c.id)]),v=>S.pmCat=v),
     mk('pmFR','Усі відповідальні',S.pmR,resp.map(s=>[s.id,s.name]),v=>S.pmR=v),
     any?el('button',{class:'btn ghost sm',type:'button',onclick:()=>{S.pmCat='';S.pmB='';S.pmR='';render();}},'✕ Скинути'):null);}
+const PM_PLUS='<path d="M12 5v14M5 12h14"/>';
+/* перемикач вкладок: спершу ковзає «бігунок» в наявному DOM, потім перемальовуємо */
+function pmTab(k,i,e){if((S.pmView==='eq'?'eq':'plan')===k)return;const t=e.currentTarget.parentNode;t.style.setProperty('--i',i);
+  t.querySelectorAll('.pm-tab').forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));S.pmView=k;S._pmDir=i?1:-1;S._pmAnim=1;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{render();S._pmAnim=0;},rm?0:190);}
+function pmQB(){return el('div',{class:'pm-qb'},el('span',{class:'muted small',text:'Записати ТО для:'}),
+  PM_BLD.map(b=>el('button',{type:'button',class:'pm-qbb',onclick:()=>pmEdit(null,null,{bld:b})},el('b',{text:b}),EQ_BN[b]?el('small',{text:EQ_BN[b]}):null)));}
 function viewPm(){if(!pmCan())return [el('div',{class:'card empty'},el('p',{class:'muted',text:'Розділ доступний директору, менеджерам і головному інженеру.'}))];
   const L=(S.pm||[]).slice();const out=[];const pv=S.pmView==='eq'?'eq':'plan';
-  out.push(el('div',{class:'seg full eq-seg'},[['plan','Графік ТО'],['eq','Обладнання']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(pv===k),onclick:()=>{S.pmView=k;render();}},l))));
-  if(pv==='eq'){out.push(...eqView());return out;}
+  if(S._pmSeen!==S.tab+pv){S._pmSeen=S.tab+pv;if(S._pmAnim!==1)S._pmAnim=2;}
+  const A=S._pmAnim;const dir=A===1?(S._pmDir>0?' pm-in dir-r':' pm-in dir-l'):'';const ani=d=>A===2?{cls:' pm-in',st:'--d:'+d}:{cls:'',st:''};
+  if(A===2)setTimeout(()=>{if(S._pmAnim===2)S._pmAnim=0;},0);
   const over=L.filter(x=>{const d=pmDays(x.next);return d!=null&&d<0;});const today=L.filter(x=>pmDays(x.next)===0);const soon=L.filter(x=>{const d=pmDays(x.next);return d!=null&&d>0&&d<=10;});
+  const TABS=[['plan','Графік ТО','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',over.length+today.length],
+    ['eq','Обладнання','<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',0]];
+  out.push(el('div',{class:'pm-tabs',role:'tablist','aria-label':'Розділ ТО',style:'--i:'+(pv==='eq'?1:0)},el('span',{class:'pm-tab-th','aria-hidden':'true'}),
+    ...TABS.map(([k,l,ic,n],i)=>el('button',{type:'button',role:'tab',class:'pm-tab','aria-selected':String(pv===k),onclick:e=>pmTab(k,i,e)},svg(ic),el('span',{text:l}),n?el('b',{class:'pm-tab-n'+(A===2?' pm-in':''),text:String(n)}):null))));
+  if(pv==='eq'){const v=eqView();if(dir&&v[0]&&v[0].classList)v.forEach((n,i)=>{if(i<3&&n.classList)n.classList.add(...dir.trim().split(' '));});out.push(...v);return out;}
   const mo=ymd(new Date()).slice(0,7);const doneMo=L.reduce((a,x)=>a+(x.hist||[]).filter(h=>(h.date||'').slice(0,7)===mo).length,0);
-  const fails=L.filter(x=>{const l=pmLast(x);return l&&l.ok===false;});
-  out.push(el('section',{class:'sos-hero pm-hero'+(over.length||today.length?' alarm':'')},el('div',{class:'sos-hl'},el('span',{class:'eyebrow',text:'Facility · планове ТО'}),
-      el('h2',{text:over.length?over.length+' '+plural(over.length,'прострочене ТО','прострочені ТО','прострочених ТО'):today.length?today.length+' ТО на сьогодні':soon.length?soon.length+' ТО найближчі 10 днів':L.length?'Графік ТО під контролем':'Плануйте обслуговування систем'}),
-      el('p',{text:'Записуйте проведене обслуговування й наступну дату — застосунок нагадає за 10, 5, 3 дні та в день ТО.'})),
-    el('div',{class:'pm-hb'},el('button',{class:'btn sos-new',type:'button',onclick:()=>pmEdit(null,S.pmCat||null)},svg('<path d="M12 5v14M5 12h14"/>'),' Записати ТО'),
-      el('button',{class:'btn pm-rep',type:'button',onclick:()=>pmReport()},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),' Звіт по ТО'))));
-  out.push(el('div',{class:'dz-kpi sos-kpi'},
+  const fails=L.filter(x=>{const l=pmLast(x);return l&&l.ok===false;});const sel=S.pmCat||'';
+  const h0=ani(0);
+  out.push(el('section',{class:'sos-hero pm-hero'+(over.length||today.length?' alarm':'')+dir+h0.cls,style:h0.st},el('div',{class:'sos-hl'},el('span',{class:'eyebrow',text:'Планове ТО'}),
+      el('h2',{text:over.length?over.length+' '+plural(over.length,'прострочене ТО','прострочені ТО','прострочених ТО'):today.length?today.length+' ТО на сьогодні':soon.length?soon.length+' ТО найближчі 10 днів':L.length?'Графік ТО під контролем':'Запишіть перше ТО'}),
+      el('p',{text:'Провели обслуговування? Натисніть «Записати ТО», оберіть будинок і обладнання — решта заповниться сама.'}),
+      el('small',{class:'pm-hsub',text:'Нагадування прийде за 10, 5, 3 дні та в день ТО.'})),
+    el('div',{class:'pm-hb'},el('button',{class:'btn sos-new',type:'button',onclick:()=>pmEdit(null,sel||null)},svg(PM_PLUS),el('span',{text:'Записати ТО'})),
+      el('button',{class:'btn pm-rep',type:'button','aria-label':'Звіт по ТО',onclick:()=>pmReport()},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),el('span',{text:'Звіт по ТО'})))));
+  const q0=ani(1);const qb=pmQB();if(dir)qb.classList.add(...dir.trim().split(' '));if(q0.cls){qb.classList.add('pm-in');qb.style.cssText=q0.st;}out.push(qb);
+  if(L.length){const k0=ani(1);out.push(el('div',{class:'dz-kpi sos-kpi'+k0.cls,style:k0.st},
     el('div',{class:'card dz-k'},el('span',{class:'muted small',text:'Прострочено'}),el('b',{class:over.length?'crit':'',text:String(over.length)}),el('small',{class:'muted',text:'дата ТО вже минула'})),
     el('div',{class:'card dz-k'},el('span',{class:'muted small',text:'Найближчі 10 днів'}),el('b',{text:String(today.length+soon.length)}),el('small',{class:'muted',text:today.length?today.length+' сьогодні':'включно з сьогодні'})),
     el('div',{class:'card dz-k'},el('span',{class:'muted small',text:'Проведено цього місяця'}),el('b',{text:String(doneMo)}),el('small',{class:'muted',text:'записів про ТО'})),
-    el('div',{class:'card dz-k'},el('span',{class:'muted small',text:'Останнє ТО неуспішне'}),el('b',{class:fails.length?'crit':'',text:String(fails.length)}),el('small',{class:'muted',text:'потребують повторного ТО'}))));
-  const sel=S.pmCat||'';
-  out.push(el('div',{class:'sos-grid'},PM_CAT.map(c=>{const its=L.filter(x=>x.cat===c.id).sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999'));const u=its.filter(x=>{const d=pmDays(x.next);return d!=null&&d<=3;}).length;const nx=its.find(x=>x.next);
-    return el('button',{type:'button',class:'sos-t'+(sel===c.id?' on':'')+(its.some(x=>{const d=pmDays(x.next);return d!=null&&d<0;})?' cr':''),style:'--cc:'+c.c,onclick:()=>{S.pmCat=sel===c.id?'':c.id;render();setTimeout(()=>{const t=document.querySelector('.sos-list-h');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},50);}},
-      el('span',{class:'sos-ti'},svg(c.ic)),u?el('span',{class:'sos-tb',text:String(u)}):null,el('b',{text:c.n}),el('small',{text:c.d}),
-      el('em',{text:its.length?its.length+' '+plural(its.length,'об’єкт','об’єкти','об’єктів')+(nx?' · наступне '+dm(nx.next):''):'ТО ще не записано'}));})));
+    el('div',{class:'card dz-k'},el('span',{class:'muted small',text:'Останнє ТО неуспішне'}),el('b',{class:fails.length?'crit':'',text:String(fails.length)}),el('small',{class:'muted',text:'потребують повторного ТО'}))));}
+  out.push(el('div',{class:'pm-sh'},el('h2',{text:'Системи'}),el('small',{class:'muted',text:'Натисніть плитку, щоб побачити графік. Кнопка «+» — записати ТО.'})));
+  out.push(el('div',{class:'sos-grid'},PM_CAT.map((c,i)=>{const its=L.filter(x=>x.cat===c.id).sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999'));const u=its.filter(x=>{const d=pmDays(x.next);return d!=null&&d<=3;}).length;const nx=its.find(x=>x.next);
+    const cr=its.some(x=>{const d=pmDays(x.next);return d!=null&&d<0;});const t0=ani(Math.min(i+2,10));
+    return el('div',{class:'sos-t pm-t'+(sel===c.id?' on':'')+(cr?' cr':'')+(its.length?'':' empty')+t0.cls,style:'--cc:'+c.c+(t0.st?';'+t0.st:'')},
+      el('button',{type:'button',class:'sos-tm','aria-pressed':String(sel===c.id),onclick:()=>{S.pmCat=sel===c.id?'':c.id;render();setTimeout(()=>{const t=document.querySelector('.sos-list-h');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},50);}},
+        el('span',{class:'sos-ti'},svg(c.ic)),u?el('span',{class:'sos-tb',text:String(u)}):null,el('b',{text:c.n}),el('small',{text:c.d}),
+        el('em',{text:its.length?its.length+' '+plural(its.length,'об’єкт','об’єкти','об’єктів')+(nx?' · наступне '+dm(nx.next):''):'Записів ще немає'})),
+      el('button',{type:'button',class:'sos-tadd','aria-label':'Записати ТО: '+pmCN(c.id),onclick:()=>pmEdit(null,c.id)},svg(PM_PLUS),el('span',{text:'Записати'})));})));
   const f=S.pmF||'all';const vis=pmFiltered();
   out.push(el('div',{class:'row between sos-list-h'},el('h2',{text:'Графік обслуговування'}),
     el('div',{class:'sg sm'},[['all','Усі'],['soon','≤ 10 днів'],['fail','Неуспішні']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(f===k),onclick:()=>{S.pmF=k;render();}},l)))));
-  out.push(pmFilters());
-  out.push(vis.length?el('div',{class:'sos-list'},vis.map(pmCard)):el('div',{class:'card empty'},el('p',{class:'muted',text:L.length?'За цими фільтрами нічого не знайдено.':'Записів про ТО поки немає.'}),L.length?null:el('button',{class:'btn ghost',type:'button',onclick:()=>pmEdit(null,sel||null)},'+ Записати ТО')));
+  if(L.length)out.push(pmFilters());
+  out.push(vis.length?el('div',{class:'sos-list'},vis.map((x,i)=>{const n=pmCard(x);const a=ani(Math.min(i,8)+4);if(a.cls){n.classList.add('pm-in');n.style.setProperty('--d',String(Math.min(i,8)+4));}return n;}))
+    :L.length?el('div',{class:'card empty'},el('p',{class:'muted',text:'За цими фільтрами нічого не знайдено.'}))
+    :el('div',{class:'card pm-empty'},el('span',{class:'sos-ti big',style:'--cc:var(--accent)'},svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>')),
+      el('b',{text:'ТО ще не записано'}),el('p',{class:'muted',text:'Оберіть будинок і обладнання — система, назва, місце й підрядник заповняться самі.'}),
+      el('button',{class:'btn',type:'button',onclick:()=>pmEdit(null,sel||null)},'+ Записати ТО')));
+  out.push(el('button',{class:'btn pm-fab'+(A===2?' pm-in':''),type:'button',onclick:()=>pmEdit(null,sel||null)},svg(PM_PLUS),el('span',{text:'Записати ТО'})));
   return out;}

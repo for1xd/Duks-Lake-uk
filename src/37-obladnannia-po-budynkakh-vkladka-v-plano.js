@@ -90,6 +90,15 @@ function pmEdit(x,cat,pre){if(!pmCan())return;const isNew=!x;const m=myStaff();x
   const ti=el('input',{id:'pmT',value:x.title||'',placeholder:'Напр.: Ліфт №2, Буд. 3 / Чилер на даху / Вогнегасники 2 поверх',maxlength:'120'});
   const bl=el('select',{id:'pmB'},el('option',{value:'',text:'— не вказано —'}),PM_BLD.map(b=>el('option',{value:b,text:/^\d/.test(b)?'Будинок '+b:b})));bl.value=x.bld||'';
   const pl=el('input',{id:'pmP',value:x.place||'',placeholder:'Поверх, приміщення'});
+  /* вибір обладнання будинку: підставляє систему, назву, місце й організацію */
+  let eqId=x.equipId||null;const auto={t:null,p:null,o:null};const eqs=el('select',{id:'pmE'});const eqFill=()=>{const L=(S.eq||[]).filter(e=>e.bld===bl.value).sort((a,b)=>pmCN(a.cat).localeCompare(pmCN(b.cat))||(a.name||'').localeCompare(b.name||''));
+    eqs.replaceChildren(el('option',{value:'',text:bl.value?(L.length?'— оберіть обладнання ('+L.length+') —':'— у цьому будинку обладнання не внесено —'):'— спершу оберіть будинок —'}),...L.map(e=>el('option',{value:e.id,text:pmCN(e.cat)+' · '+e.name+((+e.qty||1)>1?' ×'+e.qty:'')})));eqs.value=eqId||'';eqs.disabled=!L.length;};
+  bl.addEventListener('change',()=>{const e=(S.eq||[]).find(i=>i.id===eqId);if(e&&e.bld!==bl.value)eqId=null;eqFill();});
+  /* підставляємо лише в порожні поля або ті, що вже заповнила попередня підстановка */
+  const put=(inp,k,v)=>{if(v&&(!inp.value.trim()||inp.value===auto[k])){inp.value=v;auto[k]=v;}};
+  eqs.addEventListener('change',()=>{const e=(S.eq||[]).find(i=>i.id===eqs.value);eqId=e?e.id:null;if(!e)return;
+    x.cat=e.cat;catBox.querySelectorAll('.sos-pc').forEach((b,i)=>b.setAttribute('aria-pressed',String(PM_CAT[i].id===e.cat)));otherHint.hidden=e.cat!=='other';
+    put(ti,'t',e.name);put(pl,'p',e.place);put(og,'o',e.org);toast('Підставлено дані обладнання');});
   const orgs=[...new Set((S.pm||[]).flatMap(i=>[i.org,...(i.hist||[]).map(h=>h.org)]).filter(Boolean))];
   const og=el('input',{id:'pmO',value:x.org||'',placeholder:'Підрядник або «власними силами»',list:'pmOrgs'});const ogl=el('datalist',{id:'pmOrgs'},orgs.map(o=>el('option',{value:o})));
   const rs=pmRespSel('pmR',x.resp);
@@ -99,9 +108,11 @@ function pmEdit(x,cat,pre){if(!pmCan())return;const isNew=!x;const m=myStaff();x
   const nx=el('input',{id:'pmX',type:'date'});nx.value=x.next||'';
   const perBox=pmPerBox(st,n=>{if(n)nx.value=pmAddM(dd.value||today,n);});
   const doneBlock=isNew?[el('span',{class:'flabel',text:'Проведене обслуговування'}),el('label',{for:'pmD'},'Дата ТО (порожньо — лише запланувати)',dd),el('span',{class:'flabel',text:'Результат'}),pmResBox(st),el('label',{for:'pmN'},'Коментар',nt)]:[];
-  openSheet(el('h2',{text:isNew?'Записати ТО':'Редагувати картку ТО'}),el('span',{class:'flabel',text:'Інженерна система'}),catBox,otherHint,
-    el('label',{for:'pmT'},'Що обслуговували',ti),
-    el('div',{class:'grid2'},el('label',{for:'pmB'},'Будинок / зона',bl),el('label',{for:'pmP'},'Точне місце',pl)),
+  eqFill();
+  openSheet(el('h2',{text:isNew?'Записати ТО':'Редагувати картку ТО'}),
+    el('div',{class:'grid2 pm-eqrow'},el('label',{for:'pmB'},'1. Будинок / зона',bl),el('label',{for:'pmE'},'2. Обладнання (заповнить решту)',eqs)),
+    el('span',{class:'flabel',text:'Інженерна система'}),catBox,otherHint,
+    el('div',{class:'grid2'},el('label',{for:'pmT'},'Що обслуговували',ti),el('label',{for:'pmP'},'Точне місце',pl)),
     el('div',{class:'grid2'},el('label',{for:'pmR'},'Відповідальний',rs),el('label',{for:'pmO'},'Організація',og,ogl)),
     ...doneBlock,
     el('span',{class:'flabel',text:'Як часто проводиться ТО'}),perBox,
@@ -113,7 +124,7 @@ function pmEdit(x,cat,pre){if(!pmCan())return;const isNew=!x;const m=myStaff();x
       if(isNew&&!dd.value&&!nx.value){toast('Вкажіть дату проведеного або наступного ТО');return;}
       if(isNew&&dd.value&&dd.value>today){toast('Дата проведеного ТО не може бути в майбутньому');return;}
       if(rs.value&&!who.includes(rs.value))who.push(rs.value);
-      const d={cat:x.cat,title:t,bld:bl.value,place:pl.value.trim(),org:og.value.trim(),resp:rs.value||null,per:st.per,next:nx.value||'',rem:rem.slice().sort((a,b)=>b-a),notify:who,...(x.equipId?{equipId:x.equipId}:{})};closeSheet();
+      const d={cat:x.cat,title:t,bld:bl.value,place:pl.value.trim(),org:og.value.trim(),resp:rs.value||null,per:st.per,next:nx.value||'',rem:rem.slice().sort((a,b)=>b-a),notify:who,equipId:eqId||null};closeSheet();
       if(isNew){const hist=dd.value?[{date:dd.value,ok:st.ok,note:nt.value.trim(),resp:d.resp,org:d.org,by:m?m.id:null,at:Date.now(),prevNext:'',nextSet:d.next}]:[];
         write(()=>S.db.collection('maint').add({...d,hist,sent:[],at:Date.now(),by:S.myId,sid:m?m.id:null}),dd.value?'ТО записано':'ТО заплановано');}
       else write(()=>S.db.doc('maint/'+x.id).update({...d,sent:d.next===x.next?(x.sent||[]):[],editedAt:Date.now()}),'Збережено');}},isNew?'Зберегти':'Зберегти зміни'),
