@@ -96,7 +96,7 @@ function viewPm(){if(!pmCan())return [el('div',{class:'card empty'},el('p',{clas
       el('button',{type:'button',class:'sos-tm','aria-pressed':String(sel===c.id),onclick:()=>{S.pmCat=sel===c.id?'':c.id;render();setTimeout(()=>{const t=document.querySelector('.sos-list-h');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},50);}},
         el('span',{class:'sos-ti'},svg(c.ic)),u?el('span',{class:'sos-tb',text:String(u)}):null,el('b',{text:c.n}),el('small',{text:c.d}),
         el('em',{text:its.length?its.length+' '+plural(its.length,'об’єкт','об’єкти','об’єктів')+(nx?' · наступне '+dm(nx.next):''):'Записів ще немає'})),
-      el('button',{type:'button',class:'sos-tadd','aria-label':'Записати ТО: '+pmCN(c.id),onclick:()=>pmEdit(null,c.id)},svg(PM_PLUS),el('span',{text:'Записати'})));})));
+      el('button',{type:'button',class:'sos-tadd','aria-label':'Записати ТО: '+pmCN(c.id),onclick:()=>pmEdit(null,c.id)},svg(PM_PLUS),el('span',{text:'Записати ТО'})));})));
   const f=S.pmF||'all';const vis=pmFiltered();
   out.push(el('div',{class:'row between sos-list-h'},el('h2',{text:'Графік обслуговування'}),
     el('div',{class:'sg sm'},[['all','Усі'],['soon','≤ 10 днів'],['fail','Неуспішні']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(f===k),onclick:()=>{S.pmF=k;render();}},l)))));
