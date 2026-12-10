@@ -8,26 +8,35 @@ function eqBL(b){return /^\d/.test(b)?'Будинок '+b:b;}
 function eqFeeds(b){return (S.eq||[]).filter(x=>x.bld!==b&&(x.feeds||[]).includes(b));}
 /* ТО, прив'язане до цього обладнання; старі картки без прив'язки — за системою й будинком */
 function eqTo(x){return (S.pm||[]).filter(t=>t.equipId?t.equipId===x.id:t.cat===x.cat&&t.bld===x.bld).sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999'));}
-function eqView(){const L=S.eq||[];const B=PM_BLD.includes(S.eqB)?S.eqB:'1.1';const out=[];
-  out.push(el('div',{class:'eq-bs',role:'group','aria-label':'Будинок'},PM_BLD.map(b=>{const n=L.filter(x=>x.bld===b).length;
-    return el('button',{type:'button',class:'eq-b','aria-pressed':String(B===b),onclick:()=>{S.eqB=b;render();}},el('b',{text:b}),el('small',{text:n?String(n):'—'}));})));
-  const its=L.filter(x=>x.bld===B);const fd=eqFeeds(B);
-  out.push(el('section',{class:'card eq-hd'},el('div',{class:'eq-hl'},el('span',{class:'eyebrow',text:'Обладнання'}),el('h2',{text:eqBL(B)+(EQ_BN[B]?' · '+EQ_BN[B]:'')}),
-      el('p',{class:'muted small',style:'margin:0',text:its.length?its.length+' '+plural(its.length,'позиція','позиції','позицій')+' · '+[...new Set(its.map(x=>x.cat))].length+' '+plural([...new Set(its.map(x=>x.cat))].length,'система','системи','систем'):'Ще нічого не внесено'}),
+function eqView(){const L=S.eq||[];const B=PM_BLD.includes(S.eqB)?S.eqB:'1.1';const out=[];const PLUS='<path d="M12 5v14M5 12h14"/>';
+  const cnt=g=>g.reduce((a,x)=>a+(+x.qty||1),0);const catC=id=>pmCat(id).c;
+  out.push(el('div',{class:'eq-bs',role:'group','aria-label':'Будинок'},PM_BLD.map(b=>{const bi=L.filter(x=>x.bld===b);const bc=[...new Set(bi.map(x=>x.cat))];
+    return el('button',{type:'button',class:'eq-b','aria-pressed':String(B===b),onclick:()=>{S.eqB=b;S.eqC='all';render();}},
+      el('span',{class:'eq-bn',text:b}),el('span',{class:'eq-bt',text:EQ_BN[b]||(/^\d/.test(b)?'Будинок':'Зона')}),
+      el('span',{class:'eq-bf'},el('small',{text:bi.length?cnt(bi)+' од.':'порожньо'}),el('span',{class:'eq-dots'},bc.slice(0,5).map(id=>el('i',{style:'--cc:'+catC(id)})))));})));
+  const its=L.filter(x=>x.bld===B);const cats=PM_CAT.filter(c=>its.some(x=>x.cat===c.id));const C=S.eqC&&cats.some(c=>c.id===S.eqC)?S.eqC:'all';const fd=eqFeeds(B);
+  out.push(el('section',{class:'sos-hero eq-hero'},el('div',{class:'eq-hl'},el('span',{class:'eyebrow',text:'Обладнання'}),el('h2',{text:eqBL(B)}),EQ_BN[B]?el('p',{class:'eq-hn',text:EQ_BN[B]}):null,
+      el('div',{class:'eq-kpi'},[[cnt(its),'одиниць'],[cats.length,'систем'],[its.filter(x=>eqTo(x).some(t=>t.next)).length,'з ТО']].map(([n,l])=>el('span',{},el('b',{text:String(n)}),el('small',{text:l})))),
       fd.length?el('p',{class:'eq-pw'},svg('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),'Живлення: ',...fd.map((g,i)=>el('button',{type:'button',class:'plink inl',onclick:()=>eqSheet(g)},i?', ':'',el('span',{text:g.name+' ('+eqBL(g.bld)+')'})))):null),
-    el('button',{class:'btn',type:'button',onclick:()=>eqSheet(null,{bld:B})},svg('<path d="M12 5v14M5 12h14"/>'),' Додати')));
-  if(!its.length){out.push(el('div',{class:'card empty'},el('p',{class:'muted',text:'Додайте обладнання: вентустановки, блоки на даху, насосну, щитові, генератори.'})));return out;}
-  PM_CAT.forEach(c=>{const g=its.filter(x=>x.cat===c.id).sort((a,b)=>(a.name||'').localeCompare(b.name||''));if(!g.length)return;
+    el('button',{class:'btn eq-add',type:'button',onclick:()=>eqSheet(null,{bld:B,cat:C!=='all'?C:''})},svg(PLUS),' Додати')));
+  if(!its.length){out.push(el('div',{class:'card eq-empty'},el('span',{class:'sos-ti',style:'--cc:var(--accent)'},svg('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>')),
+    el('b',{text:'У '+(/^\d/.test(B)?'будинку '+B:B)+' ще немає обладнання'}),el('p',{class:'muted',text:'Вентустановки, блоки на даху, насосна, щитові, генератори.'}),
+    el('button',{class:'btn',type:'button',onclick:()=>eqSheet(null,{bld:B})},'+ Додати перше')));return out;}
+  if(cats.length>1)out.push(el('div',{class:'eq-cs',role:'group','aria-label':'Система'},
+    el('button',{type:'button',class:'eq-c','aria-pressed':String(C==='all'),onclick:()=>{S.eqC='all';render();}},el('span',{text:'Усі'}),el('b',{class:'eq-cn',text:String(cnt(its))})),
+    cats.map(c=>el('button',{type:'button',class:'eq-c','aria-pressed':String(C===c.id),style:'--cc:'+c.c,onclick:()=>{S.eqC=C===c.id?'all':c.id;render();}},
+      el('span',{class:'sos-ti xs'},svg(c.ic)),el('span',{text:pmCN(c.id)}),el('b',{class:'eq-cn',text:String(cnt(its.filter(x=>x.cat===c.id)))})))));
+  cats.filter(c=>C==='all'||c.id===C).forEach(c=>{const g=its.filter(x=>x.cat===c.id).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
     out.push(el('section',{class:'card eq-g',style:'--cc:'+c.c},
-      el('div',{class:'eq-gh'},el('span',{class:'sos-ti sm'},svg(c.ic)),el('b',{text:pmCN(c.id)}),el('small',{class:'muted',text:String(g.reduce((a,x)=>a+(+x.qty||1),0))+' од.'}),
-        el('button',{class:'btn ghost sm',type:'button','aria-label':'Додати в '+pmCN(c.id),onclick:()=>eqSheet(null,{bld:B,cat:c.id})},'+')),
-      g.map(x=>{const t=eqTo(x).find(t=>t.next);const st=t?pmStatus(t):null;
+      el('div',{class:'eq-gh'},el('span',{class:'sos-ti sm'},svg(c.ic)),el('b',{text:pmCN(c.id)}),el('span',{class:'eq-q',text:cnt(g)+' од.'}),
+        el('button',{class:'btn ghost sm eq-gp',type:'button','aria-label':'Додати в '+pmCN(c.id),onclick:()=>eqSheet(null,{bld:B,cat:c.id})},svg(PLUS))),
+      el('div',{class:'eq-list'},g.map(x=>{const t=eqTo(x).find(t=>t.next);const st=t?pmStatus(t):null;
         return el('button',{type:'button',class:'eq-it',onclick:()=>eqSheet(x)},
-          el('span',{class:'eq-nm'},el('b',{text:x.name+((+x.qty||1)>1?' × '+x.qty:'')}),
-            el('small',{class:'muted',text:[x.place,x.brand,x.org].filter(Boolean).join(' · ')||'Деталі не вказано'}),
+          el('span',{class:'eq-ic'},(x.ph||[]).length?el('img',{src:x.ph[0].thumb,alt:''}):svg(c.ic)),
+          el('span',{class:'eq-nm'},el('span',{class:'eq-t'},el('b',{text:x.name}),(+x.qty||1)>1?el('span',{class:'eq-qty',text:'×'+x.qty}):null),
+            el('small',{class:'eq-m',text:[x.place,x.brand,x.org].filter(Boolean).join(' · ')||'Деталі не вказано'}),
             (x.feeds||[]).length?el('small',{class:'eq-fd',text:'Живить: '+x.feeds.map(eqBL).join(', ')}):null),
-          el('span',{class:'eq-r'},(x.ph||[]).length?el('img',{src:x.ph[0].thumb,alt:''}):null,
-            t?el('span',{class:'pill t-'+st[1],title:t.title},el('i'),'ТО '+dm(t.next)):el('small',{class:'muted',text:'ТО не заплановано'})));}))); });
+          el('span',{class:'eq-to'},t?el('span',{class:'pill t-'+st[1],title:t.title},el('i'),'ТО '+dm(t.next)):el('span',{class:'pill eq-none',text:'Без ТО'})));}))));});
   return out;}
 function eqSheet(x,pre){if(!pmCan())return;const isNew=!x;x=x||{cat:'',qty:1,feeds:[],...(pre||{})};const ph=(x.ph||[]).slice();const feeds=(x.feeds||[]).slice();let busy=false;const st={cat:x.cat||''};
   const cat=el('select',{id:'eqC'},el('option',{value:'',text:'— оберіть систему —'}),PM_CAT.map(c=>el('option',{value:c.id,text:pmCN(c.id)})));cat.value=st.cat;
@@ -55,7 +64,7 @@ function eqSheet(x,pre){if(!pmCan())return;const isNew=!x;x=x||{cat:'',qty:1,fee
     el('label',{for:'eqO'},'Сервісна організація',og,ogl),fdWrap,
     el('label',{for:'eqT'},'Примітка',nt),el('div',{class:'flabel',text:'Фото (табличка, загальний вигляд)'}),box,
     isNew?null:el('div',{class:'stack',style:'gap:6px'},el('span',{class:'flabel',text:'Планове ТО ('+pmCN(x.cat)+', '+eqBL(x.bld)+')'}),
-      tos.length?tos.map(t=>el('button',{type:'button',class:'eq-to',onclick:()=>{closeSheet();pmDetail(t.id);}},el('b',{text:t.title}),el('small',{class:'muted',text:t.next?'наступне '+dm(t.next):'наступне не призначено'}))):el('p',{class:'muted small',style:'margin:0',text:'Записів ТО для цієї системи в будинку ще немає.'}),
+      tos.length?tos.map(t=>el('button',{type:'button',class:'eq-tol',onclick:()=>{closeSheet();pmDetail(t.id);}},el('b',{text:t.title}),el('small',{class:'muted',text:t.next?'наступне '+dm(t.next):'наступне не призначено'}))):el('p',{class:'muted small',style:'margin:0',text:'Записів ТО для цієї системи в будинку ще немає.'}),
       el('button',{class:'btn ghost sm',type:'button',onclick:()=>{closeSheet();pmEdit(null,x.cat,{title:x.name,bld:x.bld,place:x.place||'',org:x.org||'',equipId:x.id});}},'+ Записати ТО')),
     el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{if(busy){toast('Зачекайте, фото ще завантажується');return;}const n=nm.value.trim();
         if(!st.cat){toast('Оберіть систему');return;}if(!n){toast('Вкажіть назву');nm.focus();return;}
