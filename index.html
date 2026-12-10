@@ -11388,7 +11388,7 @@ function viewTeam(){
   const g=GROUPS.find(x=>x[0]===(S.teamF||'all'))||GROUPS[0];
   const shown=ppl.filter(x=>!g[2]||g[2].includes(x.role)||g[2].includes(x.extraRole));
   const q=el('input',{id:'teamQ',type:'search',placeholder:'Пошук за ім’ям',value:S.teamQ||'',autocomplete:'off','aria-label':'Пошук'});
-  const isAsg=x=>ASG_ROLES.includes(x.role);const blk=g[0]!=='all'?[['',shown]]:[['УК',shown.filter(x=>!isAsg(x))],['Офіс Asgard',shown.filter(isAsg)]].filter(b=>b[1].length);
+  const isAsg=x=>ASG_ROLES.includes(x.role),isTst=x=>x.role==='test';const blk=g[0]!=='all'?[['',shown]]:[['УК',shown.filter(x=>!isAsg(x)&&!isTst(x))],['Офіс Asgard',shown.filter(isAsg)],['Тест',shown.filter(isTst)]].filter(b=>b[1].length);
   const grid=el('div',{},blk.flatMap(([n,l])=>[blk.length>1?el('h2',{class:'team-h'},n,el('small',{text:String(l.length)})):null,el('div',{class:'pgrid'},l.map(x=>pcard(x)))]));
   const filt=()=>{const v=(q.value||'').trim().toLowerCase();S.teamQ=q.value;grid.querySelectorAll('.pcard').forEach(c=>{c.hidden=!!v&&!c.dataset.n.includes(v);});
     grid.querySelectorAll('.pgrid').forEach(pg=>{const n=pg.querySelectorAll('.pcard:not([hidden])').length;const h=pg.previousElementSibling;pg.hidden=!n;if(h&&h.classList.contains('team-h')){h.hidden=!n;h.lastChild.textContent=String(n);}});};
