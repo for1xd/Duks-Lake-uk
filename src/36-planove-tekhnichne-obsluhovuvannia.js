@@ -92,7 +92,7 @@ function viewPm(){if(!pmCan())return [el('div',{class:'card empty'},el('p',{clas
   out.push(el('div',{class:'pm-sh'},el('h2',{text:'Системи'}),el('small',{class:'muted',text:'Натисніть плитку, щоб побачити графік. Кнопка «+» — записати ТО.'})));
   out.push(el('div',{class:'sos-grid'},PM_CAT.map((c,i)=>{const its=L.filter(x=>x.cat===c.id).sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999'));const u=its.filter(x=>{const d=pmDays(x.next);return d!=null&&d<=3;}).length;const nx=its.find(x=>x.next);
     const cr=its.some(x=>{const d=pmDays(x.next);return d!=null&&d<0;});const t0=ani(Math.min(i+2,10));
-    return el('div',{class:'sos-t pm-t'+(sel===c.id?' on':'')+(cr?' cr':'')+(its.length?'':' empty')+t0.cls,style:'--cc:'+c.c+(t0.st?';'+t0.st:'')},
+    return el('div',{class:'sos-t pm-t'+(sel===c.id?' on':'')+(cr?' cr':'')+(its.length?'':' pm-none')+t0.cls,style:'--cc:'+c.c+(t0.st?';'+t0.st:'')},
       el('button',{type:'button',class:'sos-tm','aria-pressed':String(sel===c.id),onclick:()=>{S.pmCat=sel===c.id?'':c.id;render();setTimeout(()=>{const t=document.querySelector('.sos-list-h');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},50);}},
         el('span',{class:'sos-ti'},svg(c.ic)),u?el('span',{class:'sos-tb',text:String(u)}):null,el('b',{text:c.n}),el('small',{text:c.d}),
         el('em',{text:its.length?its.length+' '+plural(its.length,'об’єкт','об’єкти','об’єктів')+(nx?' · наступне '+dm(nx.next):''):'Записів ще немає'})),
