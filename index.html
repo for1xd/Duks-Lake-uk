@@ -6244,7 +6244,8 @@ function osvImport(per){let sel=S.dzCat&&S.dzCat!=='all'&&DZ_SHEETS.some(s=>s.id
   openSheet(el('h2',{text:'Імпорт ОСВ'}),el('p',{class:'muted',style:'margin:0'},'Місяць: ',el('b',{text:perLabel(per)})),
     el('span',{class:'flabel',text:'Який тип рахунку оновлюємо?'}),opts,
     el('p',{class:'muted small',style:'margin:0',text:'Буде змінено лише вибраний тип за цей місяць. Інші типи дебіторки не зміняться.'}),
-    el('div',{class:'row'},go,el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати')));}
+    el('div',{class:'row'},go,el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати')),
+    el('button',{class:'btn ghost sm',type:'button',onclick:()=>{closeSheet();osvMapImport();}},'Оновити відповідність BAS (Excel)'));}
 /* Крок 2: файл → дані лише для вибраного типу */
 async function osvPickFile(per,sheet){const f=await xlsxPick();if(!f)return;const {wb,X}=f;const parsed=[];let err='';
   for(const nm of wb.SheetNames){try{const r=osvParse(sheetAoa(X,wb.Sheets[nm]));if(r.items.length)parsed.push({nm,r,type:osvDetect(nm)||osvDetect(r.head)});}catch(e){err=e.message;}}
@@ -6255,11 +6256,51 @@ async function osvPickFile(per,sheet){const f=await xlsxPick();if(!f)return;cons
         el('p',{class:'muted small',style:'margin:0',text:'Знайдено дані по: '+has+'. Оберіть відповідний тип або інший файл.'}),el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Зрозуміло'));return;}
     hit=parsed[0];untyped=true;}
   let al={};try{const sn=await S.db.doc('resolve/osv').get();const m=sn.exists?(sn.data().map||{}):{};Object.keys(m).forEach(k=>{const i=k.indexOf(':');if(k.slice(0,i)===sheet)al[k.slice(i+1)]=m[k];});}catch(e){}
-  S.osv={per,file:f.name,sheetName:hit.nm,P:hit.r,al,sheet,untyped,pick:{}};osvSheetUi();}
+  const mp=await osvMapLoad();if(mp&&mp.rows)hit.r.items=osvApplyMap(hit.r.items,mp.rows,sheet,dzRows(per,sheet).filter(r=>r.tenant),hit.r.head);
+  S.osv={per,file:f.name,sheetName:hit.nm,P:hit.r,al,sheet,untyped,pick:{},map:mp};osvSheetUi();}
+/* --- Відповідність BAS: контрагент + договір → рядок нашої дебіторки (аркуш «Відповідність ОСВ») --- */
+function osvMapSheet(t){t=String(t||'').trim();const d=DZ_SHEETS.find(s=>s.xl===t||s.name===t)||DZ_SHEETS.find(s=>osvDetect(t)===s.id);return d?d.id:null;}
+/* ключ договору: номер (без пробілів і «№») + дата; «№1.2/10 від 01.05.2026 (буд.1.2…)» → «1.2/10|01.05.2026» */
+function osvDogKey(t){t=String(t||'').replace(/\(.*$/,'').replace(/^\s*(договір|дог\.?)\s*/i,'');const dt=(t.match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/)||[]);
+  const nm=t.match(/№\s*([^\s]+(?:\s+ДУ\s+№\s*\S+)?)/i);const num=(nm?nm[1]:t.split(/\s+від\s+/i)[0]).replace(/№/g,'').replace(/\s+/g,'').toLowerCase();
+  return num+'|'+(dt[0]?[dt[1].padStart(2,'0'),dt[2].padStart(2,'0'),dt[3].length===2?'20'+dt[3]:dt[3]].join('.'):'');}
+function osvRoomKey(t){return String(t||'').toLowerCase().replace(/[^0-9a-zа-яіїєґп]+/g,',').replace(/^,|,$/g,'');}
+/* рядок дебіторки для запису відповідності: спершу будинок + назва резидента, далі будинок + приміщення */
+function osvMapRow(m,rows){const b=dzBld(m.bld),tk=NM.key(m.tenant),rk=osvRoomKey(m.room);const inB=rows.filter(r=>dzBld(r.bld)===b);
+  return inB.find(r=>tk&&NM.key(r.tenant)===tk)||(rk?inB.filter(r=>osvRoomKey(r.room)===rk):[]).find((r,i,a)=>a.length===1)||inB.find(r=>tk&&NM.score(r.tenant,m.tenant)>=.9)||null;}
+/* розкладає контрагентів ОСВ за таблицею відповідності: договори одного контрагента можуть іти в різні рядки */
+function osvApplyMap(items,map,sheet,rows,head){const M=(map||[]).filter(m=>osvMapSheet(m.sheet)===sheet);if(!M.length)return items;const out=[];const hd=String(head||'').toLowerCase();
+  const r2=v=>Math.round(v*100)/100;const num=c=>({start:r2(c.sD-c.sC),end:r2(c.eD-c.eC),charge:c.tD,paid:c.tC});
+  items.forEach(x=>{const k=NM.key(x.name);let ms=M.filter(m=>NM.key(m.ctr)===k);if(!ms.length){out.push(x);return;}
+    /* той самий контрагент у кількох наших ФОП: беремо записи організації з шапки ОСВ */
+    const own=ms.filter(m=>{const w=String(m.org||'').replace(/^\s*(ФОП|ТОВ)\s+/i,'').split(/\s+/)[0];return w&&w.length>2&&hd.includes(w.toLowerCase());});if(own.length)ms=own;
+    const tg=ms.map(m=>({m,r:osvMapRow(m,rows)}));const uniq=[...new Set(tg.map(t=>t.r&&t.r.id))];const known=c=>tg.some(t=>osvDogKey(t.m.dog)===osvDogKey(c.name));
+    if(uniq.length===1&&uniq[0]&&x.contracts.every(known)){out.push({...x,mapTo:uniq[0],mapNote:ms[0].note||''});return;}
+    if(!x.contracts.length){out.push({...x,mapTo:null,mapNote:'немає договорів у ОСВ — оберіть рядок'});return;}
+    /* кілька рядків або новий договір: кожен договір окремо */
+    const sum={start:0,end:0,charge:0,paid:0};
+    x.contracts.forEach((c,ci)=>{const t=tg.find(t=>osvDogKey(t.m.dog)===osvDogKey(c.name));const v=num(c);for(const q in sum)sum[q]+=v[q];
+      out.push({name:x.name,row:x.row+'_'+(ci+1),...v,contracts:[c],check:Math.abs(v.start+v.charge-v.paid-v.end)<0.02,mapTo:t&&t.r?t.r.id:null,mapNote:t?(t.r?(t.m.note||''):'рядок «'+t.m.tenant+'» не знайдено'):'договору немає у відповідності — оберіть рядок'});});
+    /* суми контрагента без договору (порожній договір у BAS) не губимо */
+    const rest={start:r2(x.start-sum.start),end:r2(x.end-sum.end),charge:r2(x.charge-sum.charge),paid:r2(x.paid-sum.paid)};
+    if(Object.values(rest).some(v=>Math.abs(v)>0.01))out.push({name:x.name,row:x.row+'_0',...rest,contracts:[],check:Math.abs(rest.start+rest.charge-rest.paid-rest.end)<0.02,mapTo:null,mapNote:'сума без договору — оберіть рядок'});});
+  return out;}
+async function osvMapLoad(){try{const sn=await S.db.doc('resolve/osvmap').get();return sn.exists?sn.data():null;}catch(e){return null;}}
+/* оновити таблицю відповідності з Excel (Google-таблиця → Файл → Завантажити → .xlsx) */
+async function osvMapImport(){if(!canOsv())return;const f=await xlsxPick();if(!f)return;const {wb,X}=f;
+  const nm=wb.SheetNames.find(n=>/відповідн/i.test(n));if(!nm){toast('У файлі немає аркуша «Відповідність ОСВ» — нічого не змінено');return;}
+  const a=sheetAoa(X,wb.Sheets[nm]);const h=(a[0]||[]).map(c=>strP(c).toLowerCase());const col=re=>h.findIndex(t=>re.test(t));
+  const C={org:col(/організац/),ctr:col(/контрагент/),dog:col(/договір/),sheet:col(/аркуш/),bld:col(/будин/),room:col(/приміщ/),tenant:col(/резидент/),note:col(/примітк/)};
+  if(C.ctr<0||C.sheet<0||C.bld<0||C.tenant<0){toast('Не знайдено колонок «Контрагент», «Аркуш», «Будинок», «Резидент» — нічого не змінено');return;}
+  const rows=a.slice(1).map(R=>{const o={};for(const k in C)o[k]=C[k]>=0?strP((R||[])[C[k]]):'';return o;}).filter(o=>o.ctr&&o.sheet);
+  if(!rows.length){toast('Аркуш відповідності порожній — нічого не змінено');return;}
+  write(()=>S.db.doc('resolve/osvmap').set({rows,at:Date.now(),by:S.myId,src:f.name}),'Відповідність оновлено: '+rows.length+' договорів');}
 function osvTargets(){const o=S.osv;return dzRows(o.per,o.sheet).filter(r=>r.tenant);}
 function osvMatch(x){const o=S.osv;const rows=osvTargets();const k=NM.key(x.name);const pk=o.pick[x.row];
   if(pk==='__skip')return {st:'skip'};if(pk==='__new')return {st:'new'};
   if(pk){const r=rows.find(y=>y.id===pk);if(r)return {st:'ok',r,s:1,how:'вручну'};}
+  if(x.mapTo){const r=rows.find(y=>y.id===x.mapTo);if(r)return {st:'ok',r,s:1,how:'BAS'+(x.mapNote?' · '+x.mapNote:'')};}
+  if(x.mapNote&&!x.mapTo)return {st:'none',alt:[],how:x.mapNote};
   const a=o.al[k];if(a){const r=rows.find(y=>y.id===a.id)||rows.find(y=>NM.key(y.tenant)===a.tk&&dzBld(y.bld)===a.bld);if(r)return {st:'ok',r,s:1,how:'аліас'};}
   const sc=rows.map(r=>({r,s:Math.max(NM.score(x.name,r.tenant),...String(r.tenant).split(/[()]/).filter(p=>p.trim().length>2).map(p=>NM.score(x.name,p)))})).sort((p,q)=>q.s-p.s);
   const t=sc[0];if(!t||t.s<.72)return {st:'none',alt:sc.slice(0,3)};const amb=sc[1]&&t.s-sc[1].s<.05;
@@ -6274,14 +6315,14 @@ function osvSheetUi(){const o=S.osv;const P=o.P;const rows=osvTargets();const ms
     const st=m.st==='review'&&!o.pick[x.row]?'review':m.st;
     return el('div',{class:'osv-it osv-'+st},
       el('div',{class:'osv-top'},el('span',{class:'osv-nm'},el('b',{text:x.name}),el('small',{class:'muted',text:x.contracts.length?x.contracts.map(c=>c.name).join(' · '):'без договорів'})),
-        el('span',{class:'osv-tag',text:{ok:'зіставлено'+(m.how?' · '+m.how:''),review:(m.amb?'кілька схожих · ':'перевірте · ')+Math.round((m.s||0)*100)+'%',none:'не знайдено',skip:'пропущено',new:'новий рядок'}[st]})),
+        el('span',{class:'osv-tag',text:{ok:'зіставлено'+(m.how?' · '+m.how:''),review:(m.amb?'кілька схожих · ':'перевірте · ')+Math.round((m.s||0)*100)+'%',none:'не знайдено'+(m.how?' · '+m.how:''),skip:'пропущено',new:'новий рядок'}[st]})),
       el('div',{class:'osv-nums'},[['Поч. сальдо',x.start],['Нараховано',x.charge],['Оплачено',x.paid],['Кін. сальдо',x.end]].map(([l,v])=>el('span',{},el('small',{text:l}),el('b',{class:l==='Кін. сальдо'&&v>0?'neg':'',text:uah(v)})))),
       x.check?null:el('small',{class:'osv-warn',text:'Сальдо не сходиться: поч. + нарах. − опл. ≠ кін.'}),
       st==='review'&&m.r?el('div',{class:'row',style:'gap:6px'},sel,el('button',{class:'btn sm',type:'button',onclick:()=>{o.pick[x.row]=m.r.id;osvSheetUi();}},'Підтвердити')):sel);}));
   const go=el('button',{class:'btn',type:'button',disabled:cnt.ok+cnt.new?null:true,onclick:()=>osvApply()},'Рознести ('+(cnt.ok+cnt.new)+')');
   openSheet(el('h2',{text:'Імпорт ОСВ · '+osvShName(o.sheet)}),el('p',{class:'muted small',style:'margin:0',text:'Файл: '+o.file+' · контрагентів: '+P.items.length}),
     wrongPer?el('p',{class:'osv-warn',style:'margin:0',text:'Увага: ОСВ за '+perLabel(P.period)+', а відкрито '+perLabel(o.per)+'.'}):null,
-    el('div',{class:'osv-target'},el('span',{},'Тип: ',el('b',{text:osvShName(o.sheet)})),el('span',{},'Місяць: ',el('b',{text:perLabel(o.per)})),el('span',{class:'muted',text:'аркуш «'+o.sheetName+'»'})),
+    el('div',{class:'osv-target'},el('span',{},'Тип: ',el('b',{text:osvShName(o.sheet)})),el('span',{},'Місяць: ',el('b',{text:perLabel(o.per)})),el('span',{class:'muted',text:'аркуш «'+o.sheetName+'»'}),el('span',{class:'muted',text:o.map&&o.map.rows?'відповідність BAS: '+o.map.rows.filter(m=>osvMapSheet(m.sheet)===o.sheet).length+' договорів':'відповідність BAS не завантажено'})),
     o.untyped?el('p',{class:'osv-warn',style:'margin:0',text:'У файлі не вказано тип рахунку — дані буде записано як «'+osvShName(o.sheet)+'». Переконайтесь, що це правильна ОСВ.'}):null,
     el('div',{class:'osv-sum'},[['ok','Зіставлено'],['review','Перевірити'],['none','Не знайдено'],['new','Нові'],['skip','Пропущено']].map(([k,l])=>el('span',{class:'osv-c osv-'+k},el('b',{text:String(cnt[k])}),l))),
     el('p',{class:'muted small',style:'margin:0',text:'Сальдо = Дебет − Кредит (передоплата зменшує борг). Дедлайн: 10-те число місяця; зі старим боргом — дата не відсувається; ручні дати менеджера не перезаписуються.'}),
@@ -6289,11 +6330,11 @@ function osvSheetUi(){const o=S.osv;const P=o.P;const rows=osvTargets();const ms
 async function osvApply(){const o=S.osv;if(!o)return;const P=o.P;if(!canDz()&&P.period&&P.period!==o.per){toast('ОСВ за '+perLabel(P.period)+', а відкрито '+perLabel(o.per)+'. Створіть або відкрийте потрібний місяць.');return;}const rows=osvTargets();const acc={};const neu={};const al={...o.al};const now=Date.now();
   P.items.forEach(x=>{const m=osvMatch(x);const pk=o.pick[x.row];
     if(m.st==='ok'){const a=acc[m.r.id]=acc[m.r.id]||{r:m.r,start:0,charge:0,paid:0,end:0,names:[],contracts:[]};['start','charge','paid','end'].forEach(k=>a[k]+=x[k]);a.names.push(x.name);a.contracts.push(...x.contracts.map(c=>c.name));
-      if(pk&&pk!=='__new'&&pk!=='__skip')al[NM.key(x.name)]={id:m.r.id,tk:NM.key(m.r.tenant),bld:dzBld(m.r.bld),name:x.name,at:now,sheet:o.sheet};}
+      if(pk&&pk!=='__new'&&pk!=='__skip'&&!x.mapNote&&!/_/.test(String(x.row)))al[NM.key(x.name)]={id:m.r.id,tk:NM.key(m.r.tenant),bld:dzBld(m.r.bld),name:x.name,at:now,sheet:o.sheet};}
     else if(m.st==='new')neu['r'+now.toString(36)+'_'+x.row]={x};});
   const upd={};const r2=v=>Math.round(v*100)/100;
   Object.entries(acc).forEach(([id,a])=>{const x={start:r2(a.start),charge:r2(a.charge),paid:r2(a.paid),end:r2(a.end)};const due=osvDue(o.per,a.r,x);
-    upd[id]={start:x.start,charge:x.charge,paid:x.paid,due,osvEnd:x.end,osvName:a.names.join('; '),osvContracts:[...new Set(a.contracts)].slice(0,10),osvAt:now,
+    upd[id]={start:x.start,charge:x.charge,paid:x.paid,due,osvEnd:x.end,osvName:[...new Set(a.names)].join('; '),osvContracts:[...new Set(a.contracts)].slice(0,10),osvAt:now,
       status:x.end<=0.004?'Сплачено':(a.r.status==='Сплачено'?'':a.r.status||''),updatedAt:now,updatedBy:S.myId};});
   let ord=rows.reduce((m,r)=>Math.max(m,r.order||0),0);
   Object.entries(neu).forEach(([id,{x}])=>{upd[id]={bld:'',room:'',tenant:x.name,start:x.start,charge:x.charge,paid:x.paid,due:osvDue(o.per,null,x),osvEnd:x.end,osvName:x.name,osvContracts:x.contracts.map(c=>c.name).slice(0,10),osvAt:now,status:x.end<=0.004?'Сплачено':'',order:++ord,updatedAt:now,updatedBy:S.myId};});
