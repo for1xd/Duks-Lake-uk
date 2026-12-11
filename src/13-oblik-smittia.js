@@ -108,7 +108,7 @@ function wsEdit(per,r){const isNew=!r;r=r||{};const blds=wsAllBlds();
       !isNew?el('button',{class:'btn danger',type:'button',onclick:()=>confirmSheet('Прибрати «'+r.tenant+'» з цього місяця?','Прибрати',()=>write(()=>S.db.doc('waste/'+per).update({rows:{[r.id]:null}}),'Видалено'))},'Видалити'):null),
     el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));}
 function wsNewPeriod(per){const prev=wsPers().filter(p=>p<per).pop();const rows={};if(prev)wsRows(prev).forEach(r=>{rows[r.id]={bld:r.bld,floor:r.floor||'',room:r.room||'',rid:r.rid||null,tenant:r.tenant,vol:null,order:r.order||0};});
-  write(()=>S.db.doc('waste/'+per).set({per,rows,at:Date.now(),by:S.myId}),'Місяць «'+perLabel(per)+'» створено');}
+  write(()=>S.db.doc('waste/'+per).set({per,rows,at:Date.now(),by:S.myId||''}),'Місяць «'+perLabel(per)+'» створено');}
 /* Excel для бухгалтерії: одна вертикальна таблиця + підсумок по будинках */
 function wsXlsx(ExcelJS,per,rows){const wb=new ExcelJS.Workbook();wb.creator='Duck’s Lake';wb.created=new Date();
   const NAVY='FF1A365D',LINE='FFB8C4D2',B=()=>{const s={style:'thin',color:{argb:LINE}};return {top:s,left:s,bottom:s,right:s};};

@@ -488,4 +488,4 @@ async function invImport(){const f=await xlsxPick();if(!f)return;const {wb,X}=f;
     let id;if(m){id=m.id;used.add(id);if(['qty','unit','owner','cat','kind','cond','place','note','qtyText'].some(x=>String(m[x]??'')!==String(r[x]??'')))st.ch++;}else{id='i'+Date.now().toString(36)+'_'+i;st.nw++;}rows[id]=r;}
   st.del=ex.filter(x=>!used.has(x.id)).length;if(!k){toast('У файлі немає позицій');return;}
   const byCat=INV_CATS.map(c=>[c[2]+' '+c[1],String(Object.values(rows).filter(r=>r.cat===c[0]).length),'sub']).filter(x=>x[1]!=='0');
-  impPreview('Оновити інвентар',f.name,[['Дата інвентаризації',date?dm(date)+'.'+date.slice(0,4):'—'],['Позицій',String(k)],...byCat,['Зміни',chg(st)]],warn,async()=>{await S.db.doc('inv/main').set({date:date||(invDoc()||{}).date||ymd(new Date()),rows,at:Date.now(),by:S.myId});});}
+  impPreview('Оновити інвентар',f.name,[['Дата інвентаризації',date?dm(date)+'.'+date.slice(0,4):'—'],['Позицій',String(k)],...byCat,['Зміни',chg(st)]],warn,async()=>{await S.db.doc('inv/main').set({date:date||(invDoc()||{}).date||ymd(new Date()),rows,at:Date.now(),by:S.myId||''});});}

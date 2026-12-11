@@ -163,7 +163,7 @@ async function osvApply(){const o=S.osv;if(!o)return;const P=o.P;if(!canDz()&&P.
   const merged={};Object.entries(((S.dz[docId]||{}).rows)||{}).forEach(([id,r])=>{if(r&&!r.deleted)merged[id]={...r};});Object.entries(upd).forEach(([id,r])=>{merged[id]={...(merged[id]||{}),...r};});
   const after=Object.values(merged).filter(r=>!(o.sheet==='park'&&(DZ_NOREC.includes(r.status)||!r.tenant))).reduce((a,r)=>{const c=dzCalc(r);return a+(c.debt>0?c.debt:0);},0);
   const nNew=Object.keys(upd).filter(id=>!(((S.dz[docId]||{}).rows||{})[id])).length;const name=osvShName(o.sheet);
-  let ok=true;try{await (S.dz[docId]?S.db.doc('dz/'+docId).update({rows:upd}):S.db.doc('dz/'+docId).set({per:o.per,sheet:o.sheet,rows:upd}));}catch(e){ok=false;logErr&&logErr('ОСВ '+name+': '+((e&&(e.code||e.message))||e));}
+  let ok=true;try{await (S.dz[docId]?S.db.doc('dz/'+docId).update({rows:upd,at:Date.now(),by:S.myId||''}):S.db.doc('dz/'+docId).set({per:o.per,sheet:o.sheet,rows:upd,at:Date.now(),by:S.myId||''}));}catch(e){ok=false;logErr&&logErr('ОСВ '+name+': '+((e&&(e.code||e.message))||e));}
   if(!ok){toast('Не вдалося записати — нічого не змінено');S.osv=null;return;}
   devLog('ОСВ → '+name+' · '+perLabel(o.per)+': оновлено '+(n-nNew)+', нових '+nNew+'; борг '+uah(before,true)+' → '+uah(after,true)+' ₴',null,'файл: '+o.file+' · аркуш: '+o.sheetName);
   try{const sn=await S.db.doc('resolve/osv').get();const all=sn.exists?(sn.data().map||{}):{};Object.entries(al).forEach(([k,v])=>{if(v&&v.at===now)all[o.sheet+':'+k]=v;});await S.db.doc('resolve/osv').set({map:all,at:now});}catch(e){}
@@ -185,7 +185,7 @@ async function dzImport(per){const f=await xlsxPick();if(!f)return;const {wb,X}=
     st.del=ex.filter(x=>!used.has(x.id)).length;res[sh.id]=rows;const debt=Object.values(rows).reduce((s,r)=>{const c=dzCalc(r);return s+(c.debt>0?c.debt:0);},0);
     lines.push([sh.name,n+' рядків · борг '+uah(debt,true)+' ₴']);lines.push(['зміни',chg(st),'sub']);}
   if(!Object.keys(res).length){toast('У файлі немає аркушів дебіторки');return;}
-  impPreview('Оновити дебіторку · '+perLabel(per),f.name,lines,warn,async()=>{for(const id in res)await S.db.doc('dz/'+per+'_'+id).set({per,sheet:id,rows:res[id],at:Date.now(),by:S.myId});});}
+  impPreview('Оновити дебіторку · '+perLabel(per),f.name,lines,warn,async()=>{for(const id in res)await S.db.doc('dz/'+per+'_'+id).set({per,sheet:id,rows:res[id],at:Date.now(),by:S.myId||''});});}
 
 /* імпорт: сміття */
 async function wsImport(per,f,dt){dt=dt||bpDay('waste');f=f||await xlsxPick();if(!f)return;const {wb,X}=f;const got=[];const warn=[];
@@ -198,7 +198,7 @@ async function wsImport(per,f,dt){dt=dt||bpDay('waste');f=f||await xlsxPick();if
   got.forEach((r,i)=>{const m=ex.find(x=>!used.has(x.id)&&x.bld===r.bld&&lc(x.tenant)===lc(r.tenant));let id;if(m){id=m.id;used.add(id);if((m.vol??null)!==(r.vol??null)||String(m.floor||'')!==r.floor)st.ch++;}else{id='w'+Date.now().toString(36)+'_'+i;st.nw++;}rows[id]={...r,order:i+1,...(r.vol!=null?{d:dt}:{})};});
   st.del=ex.filter(x=>!used.has(x.id)).length;const tot=got.reduce((s,r)=>s+(+r.vol||0),0);const bl=wsBlds(got);
   impPreview('Оновити облік сміття · '+perLabel(per),f.name,[['Резидентів',String(got.length)],['Разом',fl(tot)+' л'],...bl.map(b=>[wsName(b),fl(got.filter(r=>r.bld===b).reduce((s,r)=>s+(+r.vol||0),0))+' л','sub']),['Зміни',chg(st)]],warn,
-    async()=>{await S.db.doc('waste/'+per).set({per,rows,at:Date.now(),by:S.myId});},{mod:'waste',per,date:dt,go:(p,d)=>wsImport(p,f,d)});}
+    async()=>{await S.db.doc('waste/'+per).set({per,rows,at:Date.now(),by:S.myId||''});},{mod:'waste',per,date:dt,go:(p,d)=>wsImport(p,f,d)});}
 
 /* імпорт: вода */
 async function wImport(per,f,dt){dt=dt||bpDay('water');if(!f&&!S.wPerD[per]){toast('Спочатку створіть період «'+perLabel(per)+'»');return;}f=f||await xlsxPick();if(!f)return;const {wb,X}=f;
@@ -215,5 +215,5 @@ async function wImport(per,f,dt){dt=dt||bpDay('water');if(!f&&!S.wPerD[per]){toa
   impPreview('Оновити облік води · '+perLabel(per),f.name,[['Об’єктів',String(nObj)],['Лічильників у файлі',String(nM)],['З показниками',String(nF)],['Змінено дані лічильників',String(upd.length)],['Нових лічильників',String(adds.length)]],warn,
     async()=>{const ad={};adds.forEach((x,k)=>{const id='m'+Date.now().toString(36)+k;ad[id]=x;});for(const id in ad)await S.db.doc('wMeters/'+id).set({...ad[id].d,at:Date.now()});
       for(const [id,diff] of upd)await S.db.doc('wMeters/'+id).update(diff);const r2={...reads};for(const id in ad)r2[id]={s:ad[id].s,e:ad[id].e,...(ad[id].e!=null?{d:dt}:{})};
-      if(S.wPerD[per])await S.db.doc('wPeriods/'+per).update({reads:r2});else await S.db.doc('wPeriods/'+per).set({reads:r2,bill:null,at:Date.now(),by:S.myId});},
+      if(S.wPerD[per])await S.db.doc('wPeriods/'+per).update({reads:r2});else await S.db.doc('wPeriods/'+per).set({reads:r2,bill:null,at:Date.now(),by:S.myId||''});},
     {mod:'water',per,date:dt,go:(p,d)=>wImport(p,f,d)});}

@@ -8,6 +8,9 @@
 function dzSnaps(){return Object.entries(S.dzSnap||{}).filter(([,s])=>s&&s.per&&s.asOf&&s.types).map(([id,s])=>({id,...s}));}
 function dzYmdDMY(s){const d=parseYmd(s);return dmy(d);}
 /* Дата поточних даних місяця: остання зміна документів/рядків цього місяця */
+/* last change of the month's debt rows: doc stamp (every write since v241) or older row stamps */
+function dzLast(per){let t=0,by='';const f=(x,b)=>{if(+x>t){t=+x;by=b||'';}};DZ_SHEETS.forEach(sh=>{const d=S.dz[per+'_'+sh.id];if(!d)return;f(d.at,d.by);Object.values(d.rows||{}).forEach(r=>{if(r){f(r.updatedAt,r.updatedBy);f(r.osvAt,'');}});});
+  const st=by?S.staff.find(s=>s.userId===by):null;return t?{t,who:st?st.name:''}:null;}
 function dzAsOf(per){let t=0;DZ_SHEETS.forEach(sh=>{const d=S.dz[per+'_'+sh.id];if(!d)return;t=Math.max(t,+d.at||0);Object.values(d.rows||{}).forEach(r=>{if(r)t=Math.max(t,+r.osvAt||0,+r.updatedAt||0);});});
   if(!t){const end=new Date(+per.slice(0,4),+per.slice(5,7),0);return ymd(end<new Date()?end:new Date());}return ymd(new Date(t));}
 function dzCmpLabel(key){if(!key)return '';if(key.startsWith('snap:')){const s=(S.dzSnap||{})[key.slice(5)];return s?perLabel(s.per)+' · станом на '+dzYmdDMY(s.asOf):'';}
@@ -97,7 +100,7 @@ function dzCmpBtn(per){const ok=dzCmpOpts(per).length>0;const b=el('button',{cla
 /* DZCMP:END */
 function debtView(){const per=dzCurPer();const ps=dzPers();const out=[];const dev=canDz();
   out.push(el('div',{class:'w-per card'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній місяць',disabled:ps.indexOf(per)<=0?true:null,onclick:()=>{S.dzPer=ps[ps.indexOf(per)-1];render();}},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'w-per-c'},el('b',{text:perLabel(per)}),el('span',{class:'muted small',text:'станом на '+dm(ymd(new Date()))})),
+    el('div',{class:'w-per-c'},el('b',{text:perLabel(per)}),(()=>{const l=dzLast(per);return el('span',{class:'muted small',title:l?'Коли востаннє вносили зміни по резидентах цього місяця':null,text:l?'оновлено '+dm(ymd(new Date(l.t)))+'.'+new Date(l.t).getFullYear()+' о '+hm(l.t)+(l.who?' · '+l.who:''):'станом на '+dm(ymd(new Date()))});})()),
     el('button',{class:'iconbtn',type:'button','aria-label':'Наступний місяць',disabled:ps.indexOf(per)>=ps.length-1?true:null,onclick:()=>{S.dzPer=ps[ps.indexOf(per)+1];render();}},svg('<path d="m9 5 7 7-7 7"/>'))));
   if(!ps.length){out.push(el('div',{class:'card empty'},el('p',{class:'muted',text:'Даних дебіторської заборгованості ще немає.'}),canOsv()?el('button',{class:'btn sm',type:'button',onclick:()=>osvImport(per)},'Завантажити ОСВ'):null));return out;}
   const blds=[...new Set(DZ_SHEETS.flatMap(sh=>dzRows(per,sh.id).map(r=>r.bld)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uk',{numeric:true}));
@@ -204,15 +207,15 @@ function dzEdit(per,r,sheet){const isNew=!r;r=r||{};let shId=r.sheet||sheet;cons
       {const c=dzCalc(d);if((d.charge||d.start)&&c.debt<=0.004&&d.status!=='Сплачено')d.status='Сплачено';if(c.debt>0.004&&d.status==='Сплачено')d.status=d.paid?'Частково сплачено':'Повідомлено про борг';}if(shId==='park')d.no=no.value.trim();
       if(!d.tenant&&!d.room){toast('Вкажіть резидента або приміщення');return;}closeSheet();const docId=per+'_'+shId;
       if(isNew){const mx=dzRows(per,shId).reduce((a,x)=>Math.max(a,x.order||0),0);const id='r'+Date.now().toString(36);d.order=mx+1;
-        write(()=>S.dz[docId]?S.db.doc('dz/'+docId).update({rows:{[id]:d}}):S.db.doc('dz/'+docId).set({per,sheet:shId,rows:{[id]:d}}),'Додано');}
-      else write(()=>S.db.doc('dz/'+docId).update({rows:{[r.id]:d}}),'Збережено');}},isNew?'Додати':'Зберегти'),
-      !isNew?el('button',{class:'btn danger',type:'button',onclick:()=>confirmSheet('Видалити рядок «'+(r.tenant||r.room)+'»?','Видалити',()=>write(()=>S.db.doc('dz/'+per+'_'+shId).update({rows:{[r.id]:null}}),'Видалено'))},'Видалити'):null),
+        write(()=>S.dz[docId]?S.db.doc('dz/'+docId).update({rows:{[id]:d},at:Date.now(),by:S.myId||''}):S.db.doc('dz/'+docId).set({per,sheet:shId,rows:{[id]:d},at:Date.now(),by:S.myId||''}),'Додано');}
+      else write(()=>S.db.doc('dz/'+docId).update({rows:{[r.id]:d},at:Date.now(),by:S.myId||''}),'Збережено');}},isNew?'Додати':'Зберегти'),
+      !isNew?el('button',{class:'btn danger',type:'button',onclick:()=>confirmSheet('Видалити рядок «'+(r.tenant||r.room)+'»?','Видалити',()=>write(()=>S.db.doc('dz/'+per+'_'+shId).update({rows:{[r.id]:null},at:Date.now(),by:S.myId||''}),'Видалено'))},'Видалити'):null),
     el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));}
 function dzNewMonth(per){const next=perShift(dzPers().slice(-1)[0]||per,1);if(dzPers().includes(next)){toast('Місяць уже створено');return;}const src=dzPers().slice(-1)[0];
   confirmSheet('Створити «'+perLabel(next)+'»? Залишок боргу кожного резидента стане «боргом на початок», нарахування й оплати будуть порожні, а дати сплати зсунуться на місяць.','Створити',()=>write(async()=>{
     for(const sh of DZ_SHEETS){const rows={};dzRows(src,sh.id).forEach(r=>{const c=dzCalc(r);const nd=r.due?(()=>{const d=parseYmd(r.due);d.setMonth(d.getMonth()+1);return ymd(d);})():null;
       const x={bld:r.bld||'',room:r.room||'',tenant:r.tenant||'',...(r.name0?{name0:r.name0}:{}),start:Math.abs(c.debt)>0.004?c.debt:0,charge:null,paid:null,due:nd,status:c.debt>0.004?(r.status||''):'',act:c.debt>0.004?(r.act||''):'',resp:c.debt>0.004?(r.resp||''):'',order:r.order||0};if(sh.park){x.no=r.no||'';if(r.status==='Паркомісце не орендоване'||r.status==='Під господарські потреби')x.status=r.status;}rows[r.id]=x;});
-      await S.db.doc('dz/'+next+'_'+sh.id).set({per:next,sheet:sh.id,rows,at:Date.now(),by:S.myId});}
+      await S.db.doc('dz/'+next+'_'+sh.id).set({per:next,sheet:sh.id,rows,at:Date.now(),by:S.myId||''});}
     S.dzPer=next;},'Місяць «'+perLabel(next)+'» створено'));}
 async function dzExport(per){toast('Готую файл…');let X;try{X=await loadXlsx();}catch(e){toast('Не вдалося завантажити модуль Excel');return;}
   const wb=X.utils.book_new();const today=new Date();

@@ -97,7 +97,7 @@ function roomEditSheet(rid){const isNew=!rid;const main=rid===MAIN;const r=rid?(
     !main?el('div',{class:'stack',style:'gap:6px'},el('span',{class:'flabel',text:'Учасники'}),assignPicker(picked)):el('p',{class:'muted small',style:'margin:0',text:'Основний чат бачать усі працівники.'}),
     el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{const n=nm.value.trim();if(!n){toast('Вкажіть назву');return;}
         const data={name:n,emoji:em.value.trim()||'💬',desc:ds.value.trim()||null,updatedAt:Date.now()};if(!main)data.members=[...picked];if(!main&&picked.size<2){toast('Оберіть хоча б 2 учасників');return;}
-        closeSheet();if(isNew)write(async()=>{const ref=await S.db.collection('rooms').add({...data,at:Date.now(),by:S.myId});openRoom(ref.id);},'Групу створено');else write(()=>S.db.doc('rooms/'+rid).set({...r,...data}),'Збережено');}},isNew?'Створити':'Зберегти'),
+        closeSheet();if(isNew)write(async()=>{const ref=await S.db.collection('rooms').add({...data,at:Date.now(),by:S.myId||''});openRoom(ref.id);},'Групу створено');else write(()=>S.db.doc('rooms/'+rid).set({...r,...data}),'Збережено');}},isNew?'Створити':'Зберегти'),
       !isNew&&!main?el('button',{class:'btn danger',type:'button',onclick:()=>confirmSheet('Видалити групу «'+mt.name+'»? Повідомлення в ній зникнуть зі списку.','Видалити',()=>write(async()=>{await S.db.doc('rooms/'+rid).delete();S.room=null;render();},'Групу видалено'))},'Видалити'):null),
     el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));}
 function pinBar(rid){const pins=roomMsgs(rid).filter(c=>c.pinned).sort((a,b)=>(b.pinnedAt||0)-(a.pinnedAt||0));if(!pins.length)return null;
