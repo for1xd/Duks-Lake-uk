@@ -87,7 +87,7 @@ function osvDogKey(t){t=String(t||'').replace(/\(.*$/,'').replace(/^\s*(дого
 function osvRoomKey(t){return String(t||'').toLowerCase().replace(/[^0-9a-zа-яіїєґп]+/g,',').replace(/^,|,$/g,'');}
 /* рядок дебіторки для запису відповідності: спершу будинок + назва резидента, далі будинок + приміщення */
 function osvMapRow(m,rows){const b=dzBld(m.bld),tk=NM.key(m.tenant),rk=osvRoomKey(m.room);const inB=rows.filter(r=>dzBld(r.bld)===b);
-  return inB.find(r=>tk&&NM.key(r.tenant)===tk)||(rk?inB.filter(r=>osvRoomKey(r.room)===rk):[]).find((r,i,a)=>a.length===1)||inB.find(r=>tk&&NM.score(r.tenant,m.tenant)>=.9)||null;}
+  return inB.find(r=>tk&&(NM.key(r.tenant)===tk||NM.key(r.name0||'')===tk))||(rk?inB.filter(r=>osvRoomKey(r.room)===rk):[]).find((r,i,a)=>a.length===1)||inB.find(r=>tk&&NM.score(r.tenant,m.tenant)>=.9)||null;}
 /* розкладає контрагентів ОСВ за таблицею відповідності: договори одного контрагента можуть іти в різні рядки */
 function osvApplyMap(items,map,sheet,rows,head){const M=(map||[]).filter(m=>osvMapSheet(m.sheet)===sheet);if(!M.length)return items;const out=[];const hd=String(head||'').toLowerCase();
   const r2=v=>Math.round(v*100)/100;const num=c=>({start:r2(c.sD-c.sC),end:r2(c.eD-c.eC),charge:c.tD,paid:c.tC});
