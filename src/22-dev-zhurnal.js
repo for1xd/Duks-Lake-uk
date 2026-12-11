@@ -57,8 +57,8 @@ function bpmPlan(mods){const moves=[],unclear=[];
   return {moves,unclear};}
 async function bpmApply(P){const grp={};P.moves.forEach(m=>{const k=m.mod+'|'+m.to;(grp[k]=grp[k]||[]).push(m);});
   for(const k in grp){const [mod,to]=k.split('|');const ms=grp[k];
-    if(mod==='water'){const reads={};ms.forEach(m=>{reads[m.tid]=m.rec;});if(S.wPerD[to])await S.db.doc('wPeriods/'+to).update({reads,updatedAt:Date.now(),updatedBy:S.myId});else await S.db.doc('wPeriods/'+to).set({reads,bill:null,at:Date.now(),by:S.myId});}
-    else{const rows={};ms.forEach(m=>{rows[m.tid]=m.rec;});if(S.ws[to])await S.db.doc('waste/'+to).update({rows});else await S.db.doc('waste/'+to).set({per:to,rows,at:Date.now(),by:S.myId});}}
+    if(mod==='water'){const reads={};ms.forEach(m=>{reads[m.tid]=m.rec;});if(S.wPerD[to])await S.db.doc('wPeriods/'+to).update({reads,updatedAt:Date.now(),updatedBy:S.myId});else await S.db.doc('wPeriods/'+to).set({reads,bill:null,at:Date.now(),by:S.myId||''});}
+    else{const rows={};ms.forEach(m=>{rows[m.tid]=m.rec;});if(S.ws[to])await S.db.doc('waste/'+to).update({rows});else await S.db.doc('waste/'+to).set({per:to,rows,at:Date.now(),by:S.myId||''});}}
   const src={};P.moves.forEach(m=>{const k=m.mod+'|'+m.per;(src[k]=src[k]||[]).push(m);});
   for(const k in src){const [mod,per]=k.split('|');
     if(mod==='water'){const reads={};src[k].forEach(m=>{reads[m.id]=null;});await S.db.doc('wPeriods/'+per).update({reads,updatedAt:Date.now(),updatedBy:S.myId});}

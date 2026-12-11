@@ -66,7 +66,7 @@ function wSetRead(per,mid,field,val){const v=val===''?null:Math.round(parseFloat
   write(()=>S.db.doc('wPeriods/'+per).update({reads:{[mid]:rec},updatedAt:Date.now(),updatedBy:S.myId}));}
 function wNewPeriod(per){const ks=Object.keys(S.wPerD).filter(k=>k<per).sort();const prev=ks[ks.length-1];const reads={};
   if(prev){const pr=S.wPerD[prev].reads||{};for(const m of S.wMet){const r=pr[m.id];if(r&&r.e!=null)reads[m.id]={s:r.e,e:null};}}
-  write(()=>S.db.doc('wPeriods/'+per).set({reads,bill:null,at:Date.now(),by:S.myId}),'Період «'+perLabel(per)+'» створено');}
+  write(()=>S.db.doc('wPeriods/'+per).set({reads,bill:null,at:Date.now(),by:S.myId||''}),'Період «'+perLabel(per)+'» створено');}
 function wPerBar(per){return bpBar('water',per,!!S.wPerD[per],p=>{S.wPer=p;});}
 /* Зведення та баланс: скільки води з рахунку Водоканалу перевиставлено резидентам, а скільки — нестача УК */
 function wBalance(per,actual,mains,billIn,uahIn){const P=S.wPerD[per]||{};const norm=P.tolPct!=null&&!isNaN(+P.tolPct)?+P.tolPct:5;
