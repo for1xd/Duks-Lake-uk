@@ -45,7 +45,7 @@ function mtWater(p){if(!p||!S.wPerD[p])return null;const objs=(S.wObj||[]).map(o
 /* Витратні матеріали за місяць */
 function mtCons(per){const items=S.consI||[];const L=(S.consO||[]).filter(o=>consOpLive(o)&&String(o.date||'').startsWith(per));if(!items.length&&!L.length)return null;
   const outs=L.filter(o=>o.kind==='issue'),ins=L.filter(o=>o.kind==='receipt');const lines=outs.flatMap(o=>(o.lines||[]).map(l=>({...l,o})));
-  const cats=CONS_CATS.map(c=>({n:c[2]+' '+c[1],v:lines.filter(l=>((consItem(l.itemId)||{}).cat||l.cat)===c[0]).length})).filter(x=>x.v).sort((a,b)=>b.v-a.v);
+  const cats=CONS_CATS.map(c=>({n:c[1],v:lines.filter(l=>((consItem(l.itemId)||{}).cat||l.cat)===c[0]).length})).filter(x=>x.v).sort((a,b)=>b.v-a.v);
   const byI={};lines.forEach(l=>{const k=l.itemId||l.name;(byI[k]=byI[k]||{n:(consItem(l.itemId)||{}).name||l.name,v:0,q:0,u:l.unit}).v++;byI[k].q+=-l.delta||0;});
   const byS={};outs.forEach(o=>{const k=consToLabel(o)||'—';byS[k]=(byS[k]||0)+1;});
   return {per,n:items.filter(x=>+x.qty>0).length,outs:outs.length,ins:ins.length,cats,top:Object.values(byI).sort((a,b)=>b.v-a.v||b.q-a.q),staff:Object.entries(byS).map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v),low:items.filter(consLow)};}
@@ -54,7 +54,7 @@ function mtWaste(p){if(!p)return null;const rows=wsRows(p);const tot=rows.reduce
   const top=rows.filter(r=>+r.vol>0).map(r=>({n:r.tenant||'—',bld:r.bld,v:+r.vol})).sort((a,b)=>b.v-a.v);
   return {per:p,total:tot,blds,top,cnt:top.length,all:rows.length};}
 function mtPark(){const rs=pkRows();if(!rs.length)return null;const c={busy:0,free:0,res:0,uk:0};rs.forEach(r=>c[pkSt(r)]++);return {n:rs.length,c,occ:(c.busy+c.uk+c.res)/rs.length*100};}
-function mtInv(){const rs=invRows();if(!rs.length)return null;const cats=INV_CATS.map(([id,n,e])=>({n:e+' '+n,v:rs.filter(r=>r.cat===id).length})).filter(x=>x.v).sort((a,b)=>b.v-a.v);
+function mtInv(){const rs=invRows();if(!rs.length)return null;const cats=INV_CATS.map(([id,n])=>({n,v:rs.filter(r=>r.cat===id).length})).filter(x=>x.v).sort((a,b)=>b.v-a.v);
   return {n:rs.length,use:rs.filter(r=>r.kind!=='store').length,store:rs.filter(r=>r.kind==='store').length,fix:rs.filter(r=>r.cond==='fix').map(r=>r.name),cats,date:invDoc()&&invDoc().date};}
 function mtSos(per){const [y,m]=per.split('-').map(Number);const a=new Date(y,m-1,1).getTime(),b=new Date(y,m,1).getTime();
   const L=(S.sos||[]).filter(x=>sosT(x)>=a&&sosT(x)<b).sort((p,q)=>sosT(p)-sosT(q));const done=L.filter(x=>x.status==='done');const dt=done.filter(x=>x.doneAt);

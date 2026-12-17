@@ -22,6 +22,26 @@ const CONS_REASONS=['Інвентаризація','Пересорт','Поми�
 const CONS_PURPOSE=['Прибирання','Ремонт','ТО','Благоустрій','Інше'];
 function consPlaces(){return ARCH.map(b=>'Буд. '+b.fac).concat(['Територія','Паркінг','Офіс УК','Озеро / пляж']);}
 function consCat(k){return CONS_CATS.find(c=>c[0]===k)||CONS_CATS[CONS_CATS.length-1];}
+const RES_PIN='<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
+const RES_PLC_IC=['#1F6F78','#3AA7A0',RES_PIN];
+const CONS_IC={
+ chem:['#0E8C9B','#3CC3D0','<path d="M9 9h6l1 3v8a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-8z"/><path d="M10 9V6h4v3"/><path d="M10 6V4h5l3 2"/><path d="M10.5 15h3"/>'],
+ salt:['#3E7BD6','#6FA8F0','<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>'],
+ bags:['#2E8B5E','#7BC47F','<path d="M9 7c-3 2.2-5 5.7-5 8.5A4.5 4.5 0 0 0 8.5 20h7a4.5 4.5 0 0 0 4.5-4.5c0-2.8-2-6.3-5-8.5"/><path d="M9 7h6"/><path d="m9.5 7-1-3 3.5 1.5L15.5 4l-1 3"/>'],
+ paper:['#C2416B','#EA7E9E','<ellipse cx="7.5" cy="9" rx="3.5" ry="5"/><path d="M7.5 4H17c1.9 0 3.5 2.2 3.5 5v11h-10V9"/><path d="M7.5 9h.01"/>'],
+ tools:['#B0742A','#E2A75A','<path d="M12 3v10"/><path d="M7 13h10l2 8H5z"/><path d="M9.5 16.5 9 21M14.5 16.5 15 21M12 16.5V21"/>'],
+ other:['#5F6F7A','#93A4AE','<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>']};
+function consIc(k){return CONS_IC[k]||CONS_IC.other;}
+function resTile(m,cls){return el('span',{class:'uk-ic sm'+(cls?' '+cls:''),style:'--c1:'+m[0]+';--c2:'+m[1],'aria-hidden':'true'},svg(m[2]));}
+function resGlyph(m){return el('span',{class:'cs-gly',style:'color:'+(dzDark()?m[1]:m[0]),'aria-hidden':'true'},svg(m[2]));}
+function resPlc(p){return p?el('span',{class:'cs-plc',title:p},svg(RES_PIN),el('span',{text:p})):el('span',{class:'cs-plc none'},svg(RES_PIN),el('span',{text:'Місце не вказано'}));}
+/* спільна шапка групи (Наявність / Інвентар): плитка-іконка, назва, лічильник, попередження, згортання */
+function csGroupHead(o){return el('button',{type:'button',class:'cl-bh cs-gh','aria-expanded':String(!o.collapsed),style:'--c:'+o.tile[0],onclick:o.toggle},resTile(o.tile),
+  el('span',{class:'cs-ghm'},el('span',{class:'cl-bhn',text:o.title}),el('span',{class:'cs-ghc'},el('span',{class:'cl-bhc',text:o.n+' '+o.nWord}),...(o.warns||[]).filter(w=>w&&w[0]).map(w=>el('span',{class:'cl-bhc '+w[1],text:w[0]})))),
+  el('span',{class:'cl-bhv'},svg(o.collapsed?'<path d="m9 6 6 6-6 6"/>':'<path d="m6 9 6 6 6-6"/>')));}
+/* групи за місцем (вільний текст place): ключ без регістру й зайвих пробілів, підпис — перше написання; порожнє — останнім */
+function resPlaceGroups(list){const m=new Map();list.forEach(x=>{const raw=String(x.place||'').trim().replace(/\s+/g,' ');const k=lc(raw);if(!m.has(k))m.set(k,{key:k,title:raw||'Місце не вказано',items:[]});m.get(k).items.push(x);});
+  return [...m.values()].sort((a,b)=>(!a.key)-(!b.key)||a.title.localeCompare(b.title,'uk'));}
 function consGuessCat(n){const c=CONS_CATS.find(c=>c[3].test(n||''));return c?c[0]:'other';}
 function consItems(){return (S.consI||[]).slice().sort((a,b)=>(CONS_CATS.indexOf(consCat(a.cat))-CONS_CATS.indexOf(consCat(b.cat)))||String(a.name).localeCompare(b.name,'uk'));}
 function consItem(id){return (S.consI||[]).find(x=>x.id===id);}
@@ -58,7 +78,7 @@ async function consNewItem(d){const me=consMe();const now=Date.now();const doc={
 function consView(){const out=[];const can=consCanIssue();const items=consItems();const ops=consOps();const mon=ymd(new Date()).slice(0,7);
   const live=ops.filter(consOpLive);const outs=live.filter(o=>o.kind==='issue'&&String(o.date).startsWith(mon)),ins=live.filter(o=>o.kind==='receipt'&&String(o.date).startsWith(mon));
   const {inv,last}=consInvInfo();
-  out.push(el('div',{class:'cs-bar'},can?el('button',{class:'btn',type:'button',onclick:()=>consIssue()},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>'),' Видати'):null,
+  out.push(el('div',{class:'cs-bar'},can?el('button',{class:'btn'+((S.consTab||'stock')==='stock'?' cs-iss':''),type:'button',onclick:()=>consIssue()},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>'),' Видати'):null,
     can?el('button',{class:'btn ghost',type:'button',onclick:()=>consReceipt('manual')},svg(IC_UP),' Надходження витратних матеріалів'):null,
     el('button',{class:'btn ghost sm',type:'button',onclick:consExportStock},svg(IC_DL),' Excel')));
   out.push(el('button',{type:'button',class:'cs-state',onclick:()=>{S.consTab='hist';render();}},el('span',{},'Інвентаризація: ',el('b',{text:inv?dm(inv.date)+'.'+inv.date.slice(0,4):'ще не було'})),
@@ -77,23 +97,35 @@ function consView(){const out=[];const can=consCanIssue();const items=consItems(
 function consStockView(can){const items=consItems();
   if(!items.length)return [el('div',{class:'card empty'},el('h2',{text:'Склад ще порожній'}),el('p',{class:'muted',text:'Проведіть першу інвентаризацію з таблиці Excel або додайте позиції вручну.'}),
     can?el('div',{class:'row',style:'justify-content:center'},el('button',{class:'btn',type:'button',onclick:()=>consReceipt('table',{tmode:'inv'})},'Провести інвентаризацію'),el('button',{class:'btn ghost',type:'button',onclick:()=>consEdit(null)},'+ Позиція')):el('p',{class:'muted small',text:'Додавати матеріали можуть менеджери та Керуючий УК.'}))];
-  const q=lc(S.consQ);const cat=S.consCat||'all';const stF=S.consStF||'all';
-  const vis=items.filter(x=>(cat==='all'||x.cat===cat)&&(stF==='all'||consSt(x)===stF)&&(!q||lc(x.name).includes(q)));
-  const qi=el('input',{type:'search',id:'csQ',placeholder:'Пошук за назвою',value:S.consQ||'','aria-label':'Пошук за назвою'});qi.addEventListener('input',()=>{S.consQ=qi.value;const p=qi.selectionStart;render();const n=document.getElementById('csQ');if(n){n.focus();n.setSelectionRange(p,p);}});
-  const cs=el('select',{id:'csCatF','aria-label':'Категорія',onchange:e=>{S.consCat=e.target.value;render();}},el('option',{value:'all',text:'Усі категорії'}),CONS_CATS.map(c=>el('option',{value:c[0],selected:cat===c[0]?true:null,text:c[2]+' '+c[1]})));
-  const ss=el('select',{id:'csStF','aria-label':'Статус',onchange:e=>{S.consStF=e.target.value;render();}},el('option',{value:'all',text:'Усі статуси'}),Object.entries(CONS_ST).map(([k,v])=>el('option',{value:k,selected:stF===k?true:null,text:v[0]})));
-  const last=x=>x.lastOpDate?dm(x.lastOpDate)+'.'+x.lastOpDate.slice(0,4):'—';
-  const rows=vis.map(x=>{const c=consCat(x.cat);const st=CONS_ST[consSt(x)];const open=()=>consItemSheet(x.id);
-    return el('tr',{tabindex:'0',onclick:open,onkeydown:e=>{if(e.key==='Enter')open();}},el('td',{},el('b',{text:x.name}),x.place?el('small',{class:'muted',text:x.place}):null),el('td',{text:c[2]+' '+c[1]}),el('td',{text:x.unit}),
-      el('td',{class:'num'},el('b',{text:cq(x.qty)})),el('td',{class:'num muted',text:x.min==null||x.min===''?'—':cq(x.min)}),el('td',{},el('span',{class:'cs-st '+st[1],text:st[0]})),el('td',{class:'muted',text:last(x)}));});
-  return [el('div',{class:'cs-filt'},qi,cs,ss),
-    vis.length?el('div',{class:'card cs-tw'},el('div',{class:'tbl-x'},el('table',{class:'cs-tbl'},el('thead',{},el('tr',{},['Назва','Категорія','Од. виміру','Залишок','Мін. залишок','Статус','Остання операція'].map(h=>el('th',{scope:'col',text:h})))),el('tbody',{},rows))),
-      el('div',{class:'cs-cards'},vis.map(x=>{const st=CONS_ST[consSt(x)];return el('button',{type:'button',class:'cs-cr',onclick:()=>consItemSheet(x.id)},el('span',{class:'cs-crn'},el('b',{text:x.name}),el('small',{class:'muted',text:consCat(x.cat)[1]+' · '+last(x)})),el('span',{class:'cs-crq'},el('b',{text:cq(x.qty)+' '+x.unit}),el('span',{class:'cs-st '+st[1],text:st[0]})));})))
-    :el('div',{class:'card empty'},el('p',{class:'muted',text:'Нічого не знайдено. Змініть пошук або фільтри.'}),el('button',{class:'btn ghost sm',type:'button',onclick:()=>{S.consQ='';S.consCat='all';S.consStF='all';render();}},'Скинути фільтри'))];}
+  const q=lc(S.consQ);const cat=S.consCat||'all';const stF=S.consStF||'all';const grp=S.consGrp==='place'?'place':'cat';S.consColl=S.consColl||{};
+  const vis=items.filter(x=>(cat==='all'||consCat(x.cat)[0]===cat)&&(stF==='all'||consSt(x)===stF)&&(!q||lc([x.name,x.place,x.note].join(' ')).includes(q)));
+  const qi=el('input',{type:'search',id:'csQ',placeholder:'Пошук: назва, місце, примітка',value:S.consQ||'','aria-label':'Пошук: назва, місце, примітка'});qi.addEventListener('input',()=>{S.consQ=qi.value;const p=qi.selectionStart;render();const n=document.getElementById('csQ');if(n){n.focus();n.setSelectionRange(p,p);}});
+  const cs=el('select',{id:'csCatF',class:'dz-bsel'+(cat!=='all'?' on':''),'aria-label':'Категорія',onchange:e=>{S.consCat=e.target.value;render();}},el('option',{value:'all',text:'Усі категорії'}),CONS_CATS.map(c=>el('option',{value:c[0],selected:cat===c[0]?true:null,text:c[1]})));
+  const ss=el('select',{id:'csStF',class:'dz-bsel'+(stF!=='all'?' on':''),'aria-label':'Статус',onchange:e=>{S.consStF=e.target.value;render();}},el('option',{value:'all',text:'Усі статуси'}),Object.entries(CONS_ST).map(([k,v])=>el('option',{value:k,selected:stF===k?true:null,text:v[0]})));
+  const reset=()=>{S.consQ='';S.consCat='all';S.consStF='all';render();};const filt=!!q||cat!=='all'||stF!=='all';
+  const sw=el('div',{class:'sg sm cs-grpsw',role:'group','aria-label':'Групувати'},[['cat','Категорії'],['place','Місця']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(grp===k),onclick:()=>{S.consGrp=k;render();}},l)));
+  const SO={none:0,low:1,ok:2};
+  const card=x=>{const k=consSt(x);const st=CONS_ST[k];const has=x.min!=null&&x.min!==''&&+x.min>0;const qty=Math.max(0,+x.qty||0),mn=+x.min||0;const sc=Math.max(mn*2,qty)||1;
+    return el('button',{type:'button',class:'cs-tile '+k,onclick:()=>consItemSheet(x.id)},
+      el('div',{class:'cs-tt'},el('b',{class:'cs-tn',text:x.name}),el('span',{class:'cs-st '+st[1],text:st[0]})),
+      el('div',{class:'cs-tq'},el('b',{text:cq(x.qty)}),el('span',{text:x.unit}),has?el('small',{class:'muted',text:'мін. '+cq(x.min)+' '+x.unit}):null),
+      has?el('div',{class:'cs-lv',role:'meter','aria-valuenow':String(qty),'aria-valuemin':'0','aria-valuemax':String(sc),'aria-label':'Залишок '+cq(qty)+' з мінімуму '+cq(mn)},el('i',{style:'width:'+Math.min(100,qty/sc*100)+'%'}),el('em',{style:'left:calc('+(mn/sc*100)+'% - 1px)'})):null,
+      el('div',{class:'cs-tf'},grp==='place'?el('span',{class:'cs-plc cs-pcat'},resGlyph(consIc(x.cat)),el('span',{text:consCat(x.cat)[1]})):resPlc(x.place),
+        el('small',{class:'muted',text:x.lastOpDate?dm(x.lastOpDate)+'.'+x.lastOpDate.slice(0,4):'ще не було'})));};
+  const sorted=a=>a.slice().sort((p,r)=>SO[consSt(p)]-SO[consSt(r)]||String(p.name).localeCompare(r.name,'uk'));
+  const groups=grp==='cat'?CONS_CATS.map(c=>({key:c[0],title:c[1],tile:consIc(c[0]),items:vis.filter(x=>consCat(x.cat)[0]===c[0])})).filter(g=>g.items.length)
+    :resPlaceGroups(vis).map(g=>({...g,tile:RES_PLC_IC}));
+  const blocks=groups.map(g=>{const ck=grp+'|'+g.key;const col=!!S.consColl[ck];const wl=g.items.filter(x=>consSt(x)==='low').length,wn=g.items.filter(x=>consSt(x)==='none').length;
+    return el('section',{class:'cs-grp'},csGroupHead({tile:g.tile,title:g.title,n:g.items.length,nWord:plural(g.items.length,'позиція','позиції','позицій'),warns:[[wl?wl+' '+plural(wl,'закінчується','закінчуються','закінчуються'):'','am'],[wn?wn+' немає':'','un']],collapsed:col,toggle:()=>{S.consColl[ck]=!col;render();}}),
+      col?null:el('div',{class:'cs-tiles'},sorted(g.items).map(card)));});
+  return [el('div',{class:'cs-tbar'},qi,el('div',{class:'dz-fsel'},cs,ss),sw,filt?el('button',{class:'btn ghost sm',type:'button',onclick:reset},'✕ Скинути'):null),
+    vis.length?el('div',{class:'cs-grps'},blocks)
+    :el('div',{class:'card empty'},el('p',{class:'muted',text:'Нічого не знайдено. Змініть пошук або фільтри.'}),el('button',{class:'btn ghost sm',type:'button',onclick:reset},'Скинути фільтри')),
+    can?el('div',{class:'cl-fabw cs-fabw'},el('button',{class:'btn cl-fab',type:'button',onclick:()=>consIssue()},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>'),'Видати')):null];}
 /* --- картка позиції --- */
 function consItemSheet(id){const x=consItem(id);if(!x)return;const can=consCanIssue();const st=CONS_ST[consSt(x)];const c=consCat(x.cat);
   const ops=consOps().filter(o=>(o.lines||[]).some(l=>l.itemId===id));
-  openSheet(el('div',{class:'cs-ish'},el('span',{class:'cs-ic',text:c[2]}),el('div',{style:'flex:1;min-width:0'},el('h2',{text:x.name}),el('span',{class:'muted small',text:c[1]+(x.place?' · '+x.place:'')}))),
+  openSheet(el('div',{class:'cs-ish'},resTile(consIc(x.cat)),el('div',{style:'flex:1;min-width:0'},el('h2',{text:x.name}),el('span',{class:'muted small',text:c[1]+(x.place?' · '+x.place:'')}))),
     el('div',{class:'cs-ibig'},el('b',{text:cq(x.qty)}),el('span',{text:x.unit}),el('span',{class:'cs-st '+st[1],text:st[0]}),x.min!=null&&x.min!==''?el('small',{class:'muted',text:'мін. залишок '+cq(x.min)+' '+x.unit}):null),
     x.note?el('p',{class:'muted small',style:'margin:0',text:x.note}):null,
     can?el('div',{class:'btn-pair'},el('button',{class:'btn',type:'button',disabled:+x.qty>0?null:true,onclick:()=>{closeSheet();consIssue(id);}},'Видати'),el('button',{class:'btn ghost',type:'button',onclick:()=>{closeSheet();consReceipt('adjust',{itemId:id});}},'Коригувати')):null,
@@ -104,7 +136,7 @@ function consItemSheet(id){const x=consItem(id);if(!x)return;const can=consCanIs
     :el('p',{class:'muted small',style:'margin:0',text:'Операцій з цією позицією ще не було.'}));}
 /* --- позиція: створити / редагувати (без зміни кількості — лише через операції) --- */
 function consEdit(x,after){const isNew=!x;x=x||{unit:'шт',cat:''};
-  const nm=el('input',{id:'csN',value:x.name||'',placeholder:'напр. Пакети 120 л'});const ct=el('select',{id:'csC'},CONS_CATS.map(c=>el('option',{value:c[0],selected:(x.cat||'')===c[0]?true:null,text:c[2]+' '+c[1]})));
+  const nm=el('input',{id:'csN',value:x.name||'',placeholder:'напр. Пакети 120 л'});const ct=el('select',{id:'csC'},CONS_CATS.map(c=>el('option',{value:c[0],selected:(x.cat||'')===c[0]?true:null,text:c[1]})));
   if(isNew)nm.addEventListener('input',()=>{ct.value=consGuessCat(nm.value);});
   const un=el('select',{id:'csU'},[...new Set([...CONS_UNITS,x.unit])].map(u=>el('option',{value:u,selected:x.unit===u?true:null,text:u})));
   const mn=el('input',{id:'csM',inputmode:'decimal',value:x.min==null?'':String(x.min).replace('.',','),placeholder:'необов’язково'});
@@ -186,7 +218,7 @@ function consRManual(){const rows=[{id:'',name:'',qty:'',cat:'',unit:'шт'}];co
   const draw=()=>{box.replaceChildren(...rows.map((r,i)=>{const it=consItem(r.id);const [inp,dl]=consPicker('crIt'+i,r.id,(id,txt,typing)=>{r.id=id;r.name=txt;if(!typing||id)draw();else{const n=document.getElementById('crNew'+i);if(n)n.hidden=!txt||!!id;}},{});
       if(!r.id&&r.name)inp.value=r.name;
       const qi=el('input',{inputmode:'decimal',id:'crQ'+i,value:r.qty,placeholder:'0',oninput:e=>{r.qty=e.target.value;}});
-      const ct=el('select',{id:'crC'+i,'aria-label':'Категорія нової позиції',onchange:e=>{r.cat=e.target.value;}},CONS_CATS.map(c=>el('option',{value:c[0],selected:(r.cat||consGuessCat(r.name))===c[0]?true:null,text:c[2]+' '+c[1]})));
+      const ct=el('select',{id:'crC'+i,'aria-label':'Категорія нової позиції',onchange:e=>{r.cat=e.target.value;}},CONS_CATS.map(c=>el('option',{value:c[0],selected:(r.cat||consGuessCat(r.name))===c[0]?true:null,text:c[1]})));
       const un=el('select',{id:'crU'+i,'aria-label':'Одиниця нової позиції',onchange:e=>{r.unit=e.target.value;}},CONS_UNITS.map(u=>el('option',{value:u,selected:r.unit===u?true:null,text:u})));
       return el('div',{class:'cs-line'},el('label',{for:'crIt'+i,class:'cs-ll'},'Позиція',inp,dl),el('div',{class:'cs-qrow'},el('label',{for:'crQ'+i,class:'sr-only'},'Кількість'),qi,el('span',{class:'muted',text:it?it.unit:r.unit}),it?el('small',{class:'muted',text:'зараз '+cq(it.qty)+' '+it.unit}):null,
           rows.length>1?el('button',{type:'button',class:'cs-jx','aria-label':'Прибрати рядок',onclick:()=>{rows.splice(i,1);draw();}},'×'):null),
@@ -421,7 +453,7 @@ function invView(){const out=[];const can=canW();const d=invDoc();const rows=inv
   const cU=dzDark()?'#3aa7a0':'#1F6F78',cS=dzDark()?'#9085e9':'#6250d6';
   const catCard=el('div',{class:'card dz-card'},el('div',{class:'dz-ch'},el('b',{text:'За категоріями'}),el('span',{class:'muted small',text:'позицій'})),
     el('div',{class:'dz-bars'},cats.map(x=>hov(el('button',{type:'button',class:'dz-br inv-br',onclick:()=>{S.invCat=S.invCat===x.c[0]?'all':x.c[0];render();setTimeout(()=>{const t=document.querySelector('.inv-list');if(t)t.scrollIntoView({behavior:'smooth'});},50);}},
-      el('span',{class:'dz-bl'},el('em',{class:'inv-e',text:x.c[2]}),x.c[1]),el('div',{class:'dz-bt inv-st'},x.u?el('span',{style:'width:'+(x.u/cMax*100)+'%;background:'+cU}):null,x.s?el('span',{style:'width:'+(x.s/cMax*100)+'%;background:'+cS}):null),el('b',{text:String(x.u+x.s)})),
+      el('span',{class:'dz-bl'},el('em',{class:'inv-e'},resGlyph(invIc(x.c[0]))),x.c[1]),el('div',{class:'dz-bt inv-st'},x.u?el('span',{style:'width:'+(x.u/cMax*100)+'%;background:'+cU}):null,x.s?el('span',{style:'width:'+(x.s/cMax*100)+'%;background:'+cS}):null),el('b',{text:String(x.u+x.s)})),
       ()=>[el('b',{text:x.c[1]}),el('div',{text:'В експлуатації: '+x.u}),el('div',{text:'На зберіганні: '+x.s})]))),
     el('div',{class:'dz-resp'},el('span',{class:'dz-li',style:'padding:0;grid-template-columns:12px auto'},el('i',{style:'background:'+cU}),el('span',{text:'В експлуатації'})),el('span',{class:'dz-li',style:'padding:0;grid-template-columns:12px auto'},el('i',{style:'background:'+cS}),el('span',{text:'На зберіганні'}))));
   const own=INV_OWNS.concat([...new Set(rows.map(r=>r.owner).filter(o=>o&&!INV_OWNS.includes(o)))]).map(o=>({o,n:rows.filter(r=>r.owner===o).length})).filter(x=>x.n);
@@ -432,28 +464,35 @@ function invView(){const out=[];const can=canW();const d=invDoc();const rows=inv
       return dd.length||notes.length?el('div',{class:'imp-warn'},el('div',{text:'Перевірте можливі дублікати:'}),...(dd.length?dd:notes.map(r=>[r])).map(a=>el('div',{text:'• '+a.map(r=>'№'+(r.n||'')+' '+r.name).join(' / ')}))):null;})());
   out.push(el('div',{class:'dz-grid'},catCard,ownCard));
   // filters + list
-  const q=lc(S.invQ);const vis=rows.filter(r=>(S.invCat==='all'||!S.invCat||r.cat===S.invCat)&&(!S.invOwn||r.owner===S.invOwn)&&(!S.invKind||r.kind===S.invKind)&&(!q||lc([r.name,r.note,r.place,r.owner].join(' ')).includes(q)));
-  const qi=el('input',{type:'search',placeholder:'Пошук інвентарю…',value:S.invQ||'','aria-label':'Пошук інвентарю'});qi.addEventListener('input',()=>{S.invQ=qi.value;const p=qi.selectionStart;render();const n=document.querySelector('.inv-tools input[type=search]');if(n){n.focus();n.setSelectionRange(p,p);}});
+  const ic=rows.some(r=>invCat(r.cat)[0]===S.invCat)?S.invCat:'all';const q=lc(S.invQ);const vis=rows.filter(r=>(ic==='all'||invCat(r.cat)[0]===ic)&&(!S.invOwn||r.owner===S.invOwn)&&(!S.invKind||r.kind===S.invKind)&&(!q||lc([r.name,r.note,r.place,r.owner].join(' ')).includes(q)));
+  const qi=el('input',{type:'search',id:'invQ',placeholder:'Пошук інвентарю…',value:S.invQ||'','aria-label':'Пошук інвентарю'});qi.addEventListener('input',()=>{S.invQ=qi.value;const p=qi.selectionStart;render();const n=document.getElementById('invQ');if(n){n.focus();n.setSelectionRange(p,p);}});
+  const grp=S.invGrp==='place'?'place':'cat';S.invColl=S.invColl||{};
+  const csel=el('select',{id:'invCatF',class:'dz-bsel'+(ic!=='all'?' on':''),'aria-label':'Категорія',onchange:e=>{S.invCat=e.target.value;render();}},el('option',{value:'all',text:'Усі категорії'}),INV_CATS.filter(c=>rows.some(r=>r.cat===c[0])).map(c=>el('option',{value:c[0],selected:ic===c[0]?true:null,text:c[1]})));
+  const tile=r=>el('button',{type:'button',class:'inv-tile'+(r.cond==='fix'?' fix':''),onclick:()=>can?invEdit(r):invInfo(r)},
+    el('div',{class:'cs-tt'},el('b',{class:'cs-tn',text:r.name}),el('span',{class:'inv-cq',text:r.qtyText&&r.qty!=null?String(r.qty).replace('.',',')+' '+(r.unit||'шт'):invQtyS(r)})),
+    (r.qtyText&&r.qty!=null)||r.note?el('div',{class:'inv-tn'},r.qtyText&&r.qty!=null?el('span',{class:'muted',text:r.qtyText}):null,r.note?el('em',{text:(r.qtyText&&r.qty!=null?' · ':'')+r.note}):null):null,
+    el('div',{class:'inv-chips'},el('span',{class:'pill '+(r.kind==='store'?'t-info':'t-ok'),text:r.kind==='store'?'На складі':'В роботі'}),
+      r.cond==='fix'?el('span',{class:'pill t-warn',text:INV_COND.fix}):r.cond==='off'?el('span',{class:'pill t-mute',text:INV_COND.off}):null,
+      r.owner?el('span',{class:'pill',style:'--pc:'+invOwnCol(r.owner),text:r.owner}):null,
+      grp==='place'?el('span',{class:'cs-plc cs-pcat'},resGlyph(invIc(r.cat)),el('span',{text:invCat(r.cat)[1]})):(r.place?resPlc(r.place):null)));
+  const groups=grp==='cat'?INV_CATS.map(c=>({key:c[0],title:c[1],tile:invIc(c[0]),items:vis.filter(r=>invCat(r.cat)[0]===c[0])})).filter(g=>g.items.length)
+    :resPlaceGroups(vis).map(g=>({...g,tile:RES_PLC_IC}));
   out.push(el('div',{class:'dz-tbl-wrap inv-list'},el('div',{class:'row between'},el('h2',{text:'Інвентар'}),el('span',{class:'muted small',text:vis.length+' з '+rows.length})),
-    el('div',{class:'dz-chips'},[['all','Усі'],...INV_CATS.filter(c=>rows.some(r=>r.cat===c[0])).map(c=>[c[0],c[2]+' '+c[1]])].map(([k,l])=>el('button',{type:'button',class:'dz-chip','aria-pressed':String((S.invCat||'all')===k),onclick:()=>{S.invCat=k;render();}},l))),
-    el('div',{class:'dz-tools inv-tools'},qi,el('div',{class:'sg sm'},[['','Усі'],['use','В роботі'],['store','Склад']].map(([k,l])=>el('button',{type:'button','aria-pressed':String((S.invKind||'')===k),onclick:()=>{S.invKind=k;render();}},l))),
+    el('div',{class:'cs-tbar inv-tools'},qi,el('div',{class:'dz-fsel'},csel),el('div',{class:'sg sm'},[['','Усі'],['use','В роботі'],['store','Склад']].map(([k,l])=>el('button',{type:'button','aria-pressed':String((S.invKind||'')===k),onclick:()=>{S.invKind=k;render();}},l))),
+      el('div',{class:'sg sm cs-grpsw',role:'group','aria-label':'Групувати'},[['cat','Категорії'],['place','Місця']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(grp===k),onclick:()=>{S.invGrp=k;render();}},l))),
       S.invOwn?el('button',{class:'btn ghost sm',type:'button',onclick:()=>{S.invOwn='';render();}},'✕ '+S.invOwn):null),
-    el('div',{class:'inv-groups'},INV_CATS.map(c=>{const rs=vis.filter(r=>r.cat===c[0]);if(!rs.length)return null;
-      return el('section',{class:'inv-g2'},el('div',{class:'inv-gh'},el('span',{class:'inv-gi',text:c[2]}),el('b',{text:c[1]}),el('span',{class:'muted small',text:rs.length+' поз. · '+rs.filter(r=>r.kind!=='store').length+' в роботі'})),
-        el('div',{class:'inv-cards'},rs.map(r=>el('button',{type:'button',class:'inv-c'+(r.cond==='fix'?' fix':''),onclick:()=>can?invEdit(r):invInfo(r)},
-          el('span',{class:'inv-ct'},el('b',{text:r.name}),el('span',{class:'inv-cq',text:r.qtyText&&r.qty!=null?String(r.qty).replace('.',',')+' '+(r.unit||'шт'):invQtyS(r)})),
-          (r.note||r.place||(r.qtyText&&r.qty!=null))?el('span',{class:'inv-cs'},[r.qtyText&&r.qty!=null?r.qtyText:'',r.place?'📍 '+r.place:''].filter(Boolean).join(' · '),r.note?el('em',{text:(r.qtyText||r.place?' · ':'')+r.note}):null):null,
-          el('span',{class:'inv-cm'},el('span',{class:'inv-st2 '+(r.kind==='store'?'st':'use')},el('i'),r.kind==='store'?'Склад':'В роботі'),r.cond&&r.cond!=='ok'?el('span',{class:'inv-st2 '+(r.cond==='fix'?'fix':'mute')},el('i'),INV_COND[r.cond]):null,
-            el('span',{class:'inv-own2',style:'--oc:'+invOwnCol(r.owner)},r.owner||'—'))))));})),
+    el('div',{class:'cs-grps'},groups.map(g=>{const ck=grp+'|'+g.key;const col=!!S.invColl[ck];const w=g.items.filter(r=>r.cond==='fix').length;
+      return el('section',{class:'cs-grp'},csGroupHead({tile:g.tile,title:g.title,n:g.items.length,nWord:plural(g.items.length,'позиція','позиції','позицій'),warns:[[w?w+' на ремонт':'','am']],collapsed:col,toggle:()=>{S.invColl[ck]=!col;render();}}),
+        col?null:el('div',{class:'cs-tiles'},g.items.map(tile)));})),
     !vis.length?el('div',{class:'card empty'},el('p',{class:'muted',text:'Нічого не знайдено'})):null));
   return out;}
-function invInfo(r){const c=invCat(r.cat);openSheet(el('h2',{text:r.name}),el('p',{class:'muted',style:'margin:0',text:c[2]+' '+c[1]}),
+function invInfo(r){const c=invCat(r.cat);openSheet(el('h2',{text:r.name}),el('div',{class:'cs-ish'},resTile(invIc(r.cat)),el('span',{class:'muted',text:c[1]})),
   el('div',{class:'dz-info'},[['Кількість',invQtyS(r)],['Тип',INV_KIND[r.kind]||'—'],['Балансоутримувач',r.owner||'—'],['Стан',INV_COND[r.cond]||'Справне'],['Місце',r.place||'—'],['№ в інвентаризації',r.n?String(r.n):'—']].map(([a,b])=>el('div',{},el('small',{text:a}),el('b',{text:b})))),
   r.note?el('p',{style:'margin:0',text:r.note}):null,el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Закрити'));}
 function invEdit(r){const isNew=!r;r=r||{cat:S.invCat&&S.invCat!=='all'?S.invCat:'other',kind:'use',cond:'ok',unit:'шт',owner:'УК'};
   const inp=(id,lbl,val,o)=>{const i=el('input',{id,value:val==null?'':String(val),...(o||{})});return [i,el('label',{for:id},lbl,i)];};
   const sel=(id,lbl,opts,val)=>{const s=el('select',{id},opts.map(([v,t])=>el('option',{value:v,text:t})));s.value=val||opts[0][0];return [s,el('label',{for:id},lbl,s)];};
-  const [nm,nmL]=inp('ivN','Назва',r.name);const [ct,ctL]=sel('ivC','Категорія',INV_CATS.map(c=>[c[0],c[2]+' '+c[1]]),r.cat);const [q,qL]=inp('ivQ','Кількість',r.qty==null?'':String(r.qty).replace('.',','),{inputmode:'decimal'});
+  const [nm,nmL]=inp('ivN','Назва',r.name);const [ct,ctL]=sel('ivC','Категорія',INV_CATS.map(c=>[c[0],c[1]]),r.cat);const [q,qL]=inp('ivQ','Кількість',r.qty==null?'':String(r.qty).replace('.',','),{inputmode:'decimal'});
   const [u,uL]=inp('ivU','Одиниця',r.unit||'шт',{list:'ivUl'});const [qt,qtL]=inp('ivQt','Уточнення кількості (необов’язково)',r.qtyText,{placeholder:'напр. 3 по 20 л та 3 по 10 л'});
   const [ow,owL]=inp('ivO','Балансоутримувач',r.owner,{list:'ivOl'});const [kd,kdL]=sel('ivK','Тип',Object.entries(INV_KIND),r.kind);const [cd,cdL]=sel('ivCd','Стан',Object.entries(INV_COND),r.cond);
   const [pl,plL]=inp('ivP','Місце зберігання',r.place,{placeholder:'напр. склад Буд. 4'});const [nt,ntL]=inp('ivNt','Коментар',r.note);
@@ -487,5 +526,5 @@ async function invImport(){const f=await xlsxPick();if(!f)return;const {wb,X}=f;
     if(qq.qty==null&&!qq.qtyText)warn.push('«'+name+'»: кількість не розпізнано');
     let id;if(m){id=m.id;used.add(id);if(['qty','unit','owner','cat','kind','cond','place','note','qtyText'].some(x=>String(m[x]??'')!==String(r[x]??'')))st.ch++;}else{id='i'+Date.now().toString(36)+'_'+i;st.nw++;}rows[id]=r;}
   st.del=ex.filter(x=>!used.has(x.id)).length;if(!k){toast('У файлі немає позицій');return;}
-  const byCat=INV_CATS.map(c=>[c[2]+' '+c[1],String(Object.values(rows).filter(r=>r.cat===c[0]).length),'sub']).filter(x=>x[1]!=='0');
+  const byCat=INV_CATS.map(c=>[c[1],String(Object.values(rows).filter(r=>r.cat===c[0]).length),'sub']).filter(x=>x[1]!=='0');
   impPreview('Оновити інвентар',f.name,[['Дата інвентаризації',date?dm(date)+'.'+date.slice(0,4):'—'],['Позицій',String(k)],...byCat,['Зміни',chg(st)]],warn,async()=>{await S.db.doc('inv/main').set({date:date||(invDoc()||{}).date||ymd(new Date()),rows,at:Date.now(),by:S.myId});});}
