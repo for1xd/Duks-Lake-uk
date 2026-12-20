@@ -2248,12 +2248,23 @@ button.inv-r:hover{background:var(--surface-2)}
 .pk-lg{border:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:var(--surface-2);font-size:12.5px;font-weight:700}
 .pk-lg i{width:10px;height:10px;border-radius:3px}.pk-lg i.free{box-shadow:inset 0 0 0 1.5px var(--muted)}.pk-lg b{color:var(--muted);font-variant-numeric:tabular-nums}
 .pk-lg[aria-pressed="true"]{background:var(--fg);color:var(--bg)}.pk-lg[aria-pressed="true"] b{color:inherit;opacity:.7}
-.pk-r{border:0;border-top:1px solid var(--line);background:transparent;font:inherit;color:inherit;text-align:left;width:100%;display:grid;grid-template-columns:96px 100px 54px minmax(140px,1.4fr) 130px 120px 90px 110px;gap:8px;align-items:center;padding:9px 14px;font-size:13px}
+.pk-r{border:0;border-top:1px solid var(--line);background:transparent;font:inherit;color:inherit;text-align:left;width:100%;display:grid;grid-template-columns:96px 100px 54px minmax(130px,1fr) minmax(170px,1.3fr) 116px 112px 70px 100px;gap:8px;align-items:center;padding:9px 14px;font-size:13px}
 button.pk-r:hover{background:var(--surface-2)}
 .pk-h{background:var(--surface-2);font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-top:0}
 .pk-c-id{display:flex;align-items:center;gap:7px}.pk-c-id i{width:10px;height:10px;border-radius:3px;flex:none}.pk-c-id b{font-size:14px}.pk-c-tp,.pk-c-b,.pk-c-d{color:var(--muted)}.pk-c-c{font-variant-numeric:tabular-nums}
 @media (max-width:899px){.pk-h{display:none}.pk-r{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"id t s" "id tp c";row-gap:2px;padding:11px 14px}
-  .pk-c-id{grid-area:id;min-width:60px}.pk-c-t{grid-area:t;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-c-s{grid-area:s;justify-self:end}.pk-c-tp{grid-area:tp;font-size:12px}.pk-c-c{grid-area:c;justify-self:end;font-size:12px;color:var(--muted)}.pk-c-b,.pk-c-d,.pk-c-st{display:none}}
+  .pk-c-id{grid-area:id;min-width:60px}.pk-c-t{grid-area:t;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-c-s{grid-area:s;justify-self:end}.pk-c-tp{grid-area:tp;font-size:12px}.pk-c-c{grid-area:c;justify-self:end;font-size:12px;color:var(--muted)}.pk-c-b,.pk-c-d,.pk-c-st{display:none}
+  .pk-r{grid-template-areas:"id t s" "id tp c" "id car car"}.pk-c-car{grid-area:car;margin-top:4px}.pk-c-car:empty{display:none}}
+@media (min-width:900px){.pk-tbl .pk-r{min-width:1040px}.pk-cr{display:grid;grid-template-columns:17px minmax(0,1fr) auto}}
+@media (max-width:480px){.pk-cf .pk-cf-r{grid-template-columns:minmax(0,1fr) 44px}.pk-cf-r label:first-child{grid-column:1/-1}}
+.pk-c-t small{display:block;white-space:normal;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.pk-c-car,.pk-cars{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pk-cr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}.pk-cr>svg{width:17px;height:17px;flex:none;color:var(--muted)}
+.pk-plate{display:inline-flex;align-items:stretch;border-radius:5px;overflow:hidden;background:#fff;color:#14181a;border:1px solid #14181a;font-size:12.5px;font-weight:800;letter-spacing:.03em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pk-plate::before{content:'';width:6px;background:linear-gradient(#0057b7 50%,#ffd700 50%)}.pk-plate b{padding:4px 6px;font-weight:inherit}
+.pk-cf{border:1px solid var(--line);margin:0;padding:12px;border-radius:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pk-cf legend{float:left;width:100%;padding:0;font-weight:700;font-size:14px}
+.pk-cf-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 44px;gap:8px;align-items:end;clear:both}.pk-cf-r input{min-width:0;width:100%}.pk-cf-r .pk-no{text-transform:uppercase;font-weight:700}.pk-cf-r .iconbtn{margin-bottom:2px}.pk-cf-r+.pk-cf-r{border-top:1px solid var(--line);padding-top:12px}.pk-cf>.btn{min-height:44px}.pk-cf input::placeholder{color:var(--muted);opacity:1}
 .pk-sh{display:flex;align-items:center;gap:12px}.pk-badge{flex:none;min-width:54px;height:54px;padding:0 8px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;background:var(--sc);box-shadow:0 10px 20px -10px var(--sc)}
 /* вирівнювання полів на ПК */
 @media (min-width:900px){nav.tabs{left:16px!important;top:16px!important;bottom:16px!important}#scroller{left:252px!important}.wrap{padding-left:16px!important;padding-right:16px!important;max-width:1240px!important}body.chatmode .wrap{max-width:1240px!important}header.top{top:16px!important}}
@@ -6781,8 +6792,16 @@ function pkSvg(rows,hz){const G=pkGeo();const L=G.L,W=G.W;const T=(u,v)=>hz?[L-u
   const vb=hz?[L,W]:[W,L];
   return {html:`<svg viewBox="0 0 ${vb[0]} ${vb[1]}" class="pk-svg" role="img" aria-label="План паркінгу, ${G.S.length} місць" xmlns="http://www.w3.org/2000/svg">${s}</svg>`,ar:vb[0]/vb[1]};}
 /* ---------- паркінг: 3D прогулянка ---------- */
+// номерний знак: великі латинські літери без пробілів, щоб «ВС» кирилицею і «BC» латиницею були одним номером
+const PK_LAT={'А':'A','В':'B','С':'C','Е':'E','Н':'H','І':'I','К':'K','М':'M','О':'O','Р':'P','Т':'T','Х':'X','У':'Y'};
+function pkPlate(v){return String(v||'').toUpperCase().replace(/[\s.-]+/g,'').replace(/[АВСЕНІКМОРТХУ]/g,c=>PK_LAT[c]);}
+function pkPlateTxt(v){return String(v||'').replace(/^([A-Z]{2})(\d{4})([A-Z]{2})$/,'$1 $2 $3');}
+function pkCars(r){return Array.isArray(r.cars)?r.cars.filter(c=>c&&(c.m||c.n)):[];}
+function pkCarEls(r){return pkCars(r).map(c=>el('span',{class:'pk-cr'},svg(IC_CAR),c.m?el('span',{text:c.m}):null,c.n?el('span',{class:'pk-plate'},el('b',{text:pkPlateTxt(c.n)})):null));}
+function pkFind(r,q){if(!q)return true;const p=pkPlate(q);return lc([r.id,r.tenant,r.who,r.tp,r.card,r.note,...pkCars(r).map(c=>c.m)].join(' ')).includes(lc(q))||(p.length>1&&pkCars(r).some(c=>pkPlate(c.n).includes(p)));}
+const IC_CAR='<path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11"/><path d="M4 11h16a1 1 0 0 1 1 1v5H3v-5a1 1 0 0 1 1-1z"/><path d="M6 17v2M18 17v2M6.5 14h.01M17.5 14h.01"/>';
 function pkMatch(r){const st=pkSt(r);const q=lc(S.pkQ);const hl=S.pkHl||'';
-  return (!q||lc([r.id,r.tenant,r.tp,r.card].join(' ')).includes(q))&&(!hl||(hl==='__free'?st==='free':S.pkMode==='st'?st===hl:r.tenant===hl))&&(!S.pkBld||r.bld===S.pkBld);}
+  return pkFind(r,q)&&(!hl||(hl==='__free'?st==='free':S.pkMode==='st'?st===hl:r.tenant===hl))&&(!S.pkBld||r.bld===S.pkBld);}
 let _threeP=null;function loadThree(){if(window.THREE)return Promise.resolve(window.THREE);if(!_threeP)_threeP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>res(window.THREE);s.onerror=()=>{_threeP=null;rej(new Error('three'));};document.head.append(s);});return _threeP;}
 const FS_IN='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',FS_OUT='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
 function pkIsFull(box){return !!box&&(document.fullscreenElement===box||document.webkitFullscreenElement===box||box.classList.contains('full'));}
@@ -6890,7 +6909,7 @@ function pkScene(T,box,rows){const G=pkGeo();const k=.1;const byId={};rows.forEa
   cv.addEventListener('pointerdown',e=>{if(locked){const r=cv.getBoundingClientRect();const id=hit({clientX:r.left+r.width/2,clientY:r.top+r.height/2});if(id){document.exitPointerLock&&document.exitPointerLock();pkExitFull();S.pkSel=id;pkSpot(id);}return;}drag={x:e.clientX,y:e.clientY,yaw:P.yaw,pitch:P.pitch,moved:0};cv.setPointerCapture(e.pointerId);});
   cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
       if(mode==='walk'){P.yaw=drag.yaw+dx*.005;P.pitch=Math.max(-1.2,Math.min(.6,drag.pitch-dy*.004));}else{P.x=Math.max(0,Math.min(Lm,P.x-dx*.06));P.z=Math.max(0,Math.min(Wm,P.z-dy*.06));drag.x=e.clientX;drag.y=e.clientY;}return;}
-    if(e.pointerType==='mouse'){const id=hit(e);if(id){const r=byId[id]||{id};dzTip(e,[el('b',{text:id+(r.tp?' · '+r.tp:'')+(PK_A11Y.has(id)?' · ♿':'')}),el('div',{text:r.tenant||'Вільне'}),el('div',{class:'muted',text:(r.bld?'Буд. '+r.bld:'')+(r.card?' · картка №'+r.card:'')})]);cv.style.cursor='pointer';}else{dzTipOff();cv.style.cursor='grab';}}});
+    if(e.pointerType==='mouse'){const id=hit(e);if(id){const r=byId[id]||{id};dzTip(e,[el('b',{text:id+(r.tp?' · '+r.tp:'')+(PK_A11Y.has(id)?' · ♿':'')}),el('div',{text:r.tenant||'Вільне'}),...(r.who?[el('div',{text:r.who})]:[]),...pkCarEls(r),el('div',{class:'muted',text:(r.bld?'Буд. '+r.bld:'')+(r.card?' · картка №'+r.card:'')})]);cv.style.cursor='pointer';}else{dzTipOff();cv.style.cursor='grab';}}});
   cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(d&&d.moved<6){const id=hit(e);if(id){S.pkSel=id;pkExitFull();pkSpot(id);}}});
   cv.addEventListener('pointerleave',dzTipOff);
   cv.addEventListener('wheel',e=>{if(mode!=='top'||!(pkIsFull(box)||locked))return;e.preventDefault();S.pkTopH=Math.max(12,Math.min(70,(S.pkTopH||38)+e.deltaY*.03));},{passive:false});
@@ -6936,9 +6955,9 @@ function pkView(){const out=[];const can=canW();const d=pkDoc();const rows=pkRow
   const hz=WIDE.matches;const {html,ar}=pkSvg(rows,hz);const z=S.pkZoom||1;
   const stage=el('div',{class:'pk-stage'});stage.innerHTML=html;const svgEl=stage.firstChild;svgEl.style.width=(z*100)+'%';
   stage.addEventListener('click',e=>{const g=e.target.closest('.pk-s');if(!g)return;S.pkSel=g.dataset.id;pkSpot(g.dataset.id);});
-  stage.addEventListener('pointermove',e=>{const g=e.target.closest('.pk-s');if(!g||e.pointerType!=='mouse'){dzTipOff();return;}const r=rows.find(x=>x.id===g.dataset.id)||{id:g.dataset.id};dzTip(e,[el('b',{text:r.id+(r.tp?' · '+r.tp:'')}),el('div',{text:r.tenant||'Вільне'}),el('div',{class:'muted',text:(r.bld?'Буд. '+r.bld:'')+(r.card?' · картка №'+r.card:'')})]);});
+  stage.addEventListener('pointermove',e=>{const g=e.target.closest('.pk-s');if(!g||e.pointerType!=='mouse'){dzTipOff();return;}const r=rows.find(x=>x.id===g.dataset.id)||{id:g.dataset.id};dzTip(e,[el('b',{text:r.id+(r.tp?' · '+r.tp:'')}),el('div',{text:r.tenant||'Вільне'}),...(r.who?[el('div',{text:r.who})]:[]),...pkCarEls(r),el('div',{class:'muted',text:(r.bld?'Буд. '+r.bld:'')+(r.card?' · картка №'+r.card:'')})]);});
   stage.addEventListener('pointerleave',dzTipOff);
-  const qi=el('input',{type:'search',placeholder:'Місце, орендар, № картки…',value:S.pkQ||'','aria-label':'Пошук паркомісця'});qi.addEventListener('input',()=>{S.pkQ=qi.value;const p=qi.selectionStart;render();const n=document.querySelector('.pk-tools input[type=search]');if(n){n.focus();n.setSelectionRange(p,p);}});
+  const qi=el('input',{type:'search',placeholder:'Місце, орендар, ПІБ, номер авто…',value:S.pkQ||'','aria-label':'Пошук паркомісця'});qi.addEventListener('input',()=>{S.pkQ=qi.value;const p=qi.selectionStart;render();const n=document.querySelector('.pk-tools input[type=search]');if(n){n.focus();n.setSelectionRange(p,p);}});
   const tCol=pkCol(rows);const tens=pkTen(rows);
   const legend=S.pkMode==='st'?Object.keys(PK_ST).map(k=>({k:k==='free'?'__free':k,l:PK_ST[k],c:pkStCol(k),n:st(k)})):tens.map(t=>({k:t,l:t,c:tCol[t],n:rows.filter(r=>r.tenant===t).length})).concat(uk?[{k:'УК',l:'УК (службові)',c:pkStCol('uk'),n:uk}]:[],[{k:'__free',l:'Вільні',c:null,n:free}]);
   out.push(el('div',{class:'card pk-card'},
@@ -6960,45 +6979,56 @@ function pkView(){const out=[];const can=canW();const d=pkDoc();const rows=pkRow
     el('div',{class:'dz-ch',style:'margin-top:6px'},el('b',{text:'Службові картки'})),el('div',{class:'dz-resp'},(d.extra||[]).map(x=>el('span',{class:'dz-rc'},el('b',{text:x.name}),el('small',{text:'№ '+x.card})))));
   out.push(el('div',{class:'dz-grid'},tCard,cCard));
   // table
-  const vis=rows.filter(r=>{const s=pkSt(r);const q=lc(S.pkQ);return (!q||lc([r.id,r.tenant,r.tp,r.card,r.note].join(' ')).includes(q))&&(!S.pkHl||(S.pkHl==='__free'?s==='free':(S.pkMode==='st'?s===S.pkHl:r.tenant===S.pkHl)))&&(!S.pkBld||r.bld===S.pkBld);});
+  const vis=rows.filter(r=>{const s=pkSt(r);return pkFind(r,S.pkQ)&&(!S.pkHl||(S.pkHl==='__free'?s==='free':(S.pkMode==='st'?s===S.pkHl:r.tenant===S.pkHl)))&&(!S.pkBld||r.bld===S.pkBld);});
   out.push(el('div',{class:'dz-tbl-wrap'},el('div',{class:'row between'},el('h2',{text:'Паркомісця'}),el('span',{class:'muted small',text:vis.length+' з '+rows.length})),
-    el('div',{class:'dz-tbl pk-tbl'},el('div',{class:'pk-r pk-h'},['Місце','Техпаспорт','Буд.','Орендар','Статус','Початок оренди','Картка','Карту видано'].map(x=>el('span',{text:x}))),
+    el('div',{class:'dz-tbl pk-tbl'},el('div',{class:'pk-r pk-h'},['Місце','Техпаспорт','Буд.','Орендар','Машина','Статус','Початок оренди','Картка','Карту видано'].map(x=>el('span',{text:x}))),
       vis.map(r=>{const s=pkSt(r);return el('button',{type:'button',class:'pk-r',onclick:()=>{S.pkSel=r.id;pkSpot(r.id);}},el('span',{class:'pk-c-id'},el('i',{style:'background:'+(s==='free'?'transparent':(S.pkMode==='st'?pkStCol(s):(tCol[r.tenant]||pkStCol(s))))+(s==='free'?';box-shadow:inset 0 0 0 1.5px var(--line)':'')}),el('b',{text:r.id}),PK_A11Y.has(r.id)?el('small',{text:'♿'}):null),
-        el('span',{class:'pk-c-tp',text:r.tp||''}),el('span',{class:'pk-c-b',text:r.bld||''}),el('span',{class:'pk-c-t'},el('b',{text:r.tenant||'—'})),el('span',{class:'pk-c-s'},el('span',{class:'pill t-'+({busy:'info',free:'ok',res:'warn',uk:'mute'}[s])},el('i'),PK_ST[s])),el('span',{class:'pk-c-st',text:r.start?dm(r.start)+'.'+r.start.slice(2,4):''}),
+        el('span',{class:'pk-c-tp',text:r.tp||''}),el('span',{class:'pk-c-b',text:r.bld||''}),el('span',{class:'pk-c-t'},el('b',{text:r.tenant||'—'}),r.who?el('small',{text:r.who}):null),el('span',{class:'pk-c-car'},...pkCarEls(r)),el('span',{class:'pk-c-s'},el('span',{class:'pill t-'+({busy:'info',free:'ok',res:'warn',uk:'mute'}[s])},el('i'),PK_ST[s])),el('span',{class:'pk-c-st',text:r.start?dm(r.start)+'.'+r.start.slice(2,4):''}),
         el('span',{class:'pk-c-c',text:r.card?'№ '+r.card:''}),el('span',{class:'pk-c-d',text:r.cardDate?dm(r.cardDate)+'.'+r.cardDate.slice(2,4):''}));}))));
   return out;}
 function pkSpot(id){dzTipOff();const rows=pkRows();const r=rows.find(x=>x.id===id)||{id};const can=canW();const s=pkSt(r);render();
-  if(!can){openSheet(el('h2',{text:'Місце '+id}),el('p',{class:'muted',style:'margin:0',text:(r.tp||'')+(r.bld?' · Буд. '+r.bld:'')}),el('div',{class:'dz-info'},[['Орендар',r.tenant||'—'],['Статус',PK_ST[s]],['Картка',r.card?'№ '+r.card:'—'],['Карту видано',r.cardDate?dm(r.cardDate)+'.'+r.cardDate.slice(0,4):'—'],['Початок оренди',r.start?dm(r.start)+'.'+r.start.slice(0,4):'—'],['Акт п-п',r.act||'—']].map(([a,b])=>el('div',{},el('small',{text:a}),el('b',{text:b})))),r.note?el('p',{style:'margin:0',text:r.note}):null,el('button',{class:'btn ghost',type:'button',onclick:()=>{S.pkSel=null;closeSheet();render();}},'Закрити'));return;}
+  if(!can){openSheet(el('h2',{text:'Місце '+id}),el('p',{class:'muted',style:'margin:0',text:(r.tp||'')+(r.bld?' · Буд. '+r.bld:'')}),el('div',{class:'dz-info'},[['Орендар',r.tenant||'—'],['Хто паркується',r.who||'—'],['Статус',PK_ST[s]],['Картка',r.card?'№ '+r.card:'—'],['Карту видано',r.cardDate?dm(r.cardDate)+'.'+r.cardDate.slice(0,4):'—'],['Початок оренди',r.start?dm(r.start)+'.'+r.start.slice(0,4):'—'],['Акт п-п',r.act||'—']].map(([a,b])=>el('div',{},el('small',{text:a}),el('b',{text:b})))),pkCars(r).length?el('div',{class:'pk-cars'},...pkCarEls(r)):null,r.note?el('p',{style:'margin:0',text:r.note}):null,el('button',{class:'btn ghost',type:'button',onclick:()=>{S.pkSel=null;closeSheet();render();}},'Закрити'));return;}
   const inp=(i,lbl,val,o)=>{const x=el('input',{id:i,value:val==null?'':String(val),...(o||{})});return [x,el('label',{for:i},lbl,x)];};
-  const [tn,tnL]=inp('pkT','Орендар (ПІБ / організація)',r.tenant,{list:'pkTl',placeholder:'порожньо = вільне'});const [tp,tpL]=inp('pkTp','№ за техпаспортом',r.tp);const [bl,blL]=inp('pkB','Будинок',r.bld,{list:'pkBl'});
+  const [tn,tnL]=inp('pkT','Орендар (організація)',r.tenant,{list:'pkTl',placeholder:'порожньо = вільне'});const [wh,whL]=inp('pkW','Хто паркується (ПІБ)',r.who);
+  // машини: рядки «марка + номер», можна кілька на одне місце
+  const cf=el('fieldset',{class:'pk-cf'},el('legend',{text:'Машини'}));const addB=el('button',{class:'btn ghost sm',type:'button',onclick:()=>carRow({},true)},'+ Додати машину');cf.append(addB);
+  function carRow(c,foc){const m=el('input',{class:'pk-mo',value:c.m||'',placeholder:'напр. Toyota Yaris'}),n=el('input',{class:'pk-no',value:pkPlateTxt(c.n),placeholder:'напр. BC 1234 AB',autocapitalize:'characters',autocomplete:'off',spellcheck:'false'});
+    const row=el('div',{class:'pk-cf-r'},el('label',{},'Марка і модель',m),el('label',{},'Номер',n),el('button',{class:'iconbtn',type:'button','aria-label':('Прибрати машину '+(c.m||'')).trim(),onclick:()=>{row.remove();if(!cf.querySelector('.pk-cf-r'))carRow({});addB.focus();}},svg('<path d="M6 6l12 12M18 6L6 18"/>')));cf.insertBefore(row,addB);if(foc)m.focus();}
+  (pkCars(r).length?pkCars(r):[{}]).forEach(c=>carRow(c));const carsVal=()=>[...cf.querySelectorAll('.pk-cf-r')].map(x=>({m:x.querySelector('.pk-mo').value.trim().replace(/;/g,','),n:pkPlate(x.querySelector('.pk-no').value)})).filter(c=>c.m||c.n);
+ const [tp,tpL]=inp('pkTp','№ за техпаспортом',r.tp);const [bl,blL]=inp('pkB','Будинок',r.bld,{list:'pkBl'});
   const [sd,sdL]=inp('pkSd','Дата початку оренди',r.start,{type:'date'});const [cd,cdL]=inp('pkC','№ картки',r.card,{inputmode:'numeric'});const [cdd,cddL]=inp('pkCd','Дата отримання картки',r.cardDate,{type:'date'});
   // дата видачі картки за замовчуванням = початок оренди; поки її не змінили вручну, йде слідом
   let sd0=sd.value;const cdFill=()=>{if(sd.value&&cd.value.trim()&&(!cdd.value||cdd.value===sd0))dtSet(cdd,sd.value);sd0=sd.value;};sd.addEventListener('change',cdFill);cd.addEventListener('change',cdFill);
   const [ac,acL]=inp('pkA','Акт приймання-передачі',r.act);const [nt,ntL]=inp('pkN','Контакти / примітки',r.note);
   const ss=el('select',{id:'pkS'},[['','Авто (за орендарем)'],['Зайнято','Зайнято'],['Бронь','Бронь'],['Вільне','Вільне']].map(([v,t])=>el('option',{value:v,text:t})));ss.value=/брон/i.test(r.status||'')?'Бронь':'';
-  openSheet(el('div',{class:'pk-sh'},el('span',{class:'pk-badge',style:'--sc:'+(s==='free'?pkStCol('free'):(pkCol(rows)[r.tenant]||pkStCol(s)))},id),el('div',{},el('h2',{style:'margin:0',text:r.tenant||'Вільне місце'}),el('span',{class:'muted small',text:[r.tp,r.bld?'Буд. '+r.bld:'',PK_A11Y.has(id)?'♿ для людей з інвалідністю':''].filter(Boolean).join(' · ')}))),
+  openSheet(el('div',{class:'pk-sh'},el('span',{class:'pk-badge',style:'--sc:'+(s==='free'?pkStCol('free'):(pkCol(rows)[r.tenant]||pkStCol(s)))},id),el('div',{},el('h2',{style:'margin:0',text:r.tenant||'Вільне місце'}),el('span',{class:'muted small',text:[r.who,r.tp,r.bld?'Буд. '+r.bld:'',PK_A11Y.has(id)?'♿ для людей з інвалідністю':''].filter(Boolean).join(' · ')}))),
     el('datalist',{id:'pkTl'},pkTen(rows).concat(['УК']).map(x=>el('option',{value:x}))),el('datalist',{id:'pkBl'},['2','4'].map(x=>el('option',{value:x}))),
-    tnL,el('div',{class:'grid2'},el('label',{for:'pkS'},'Статус',ss),sdL),el('div',{class:'grid2'},tpL,blL),el('div',{class:'grid2'},cdL,cddL),acL,ntL,
-    el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{const d={tp:tp.value.trim(),bld:dzBld(bl.value),tenant:tn.value.trim(),start:sd.value||'',status:ss.value||(tn.value.trim()?'Зайнято':''),card:cd.value.replace(/\D/g,''),cardDate:cdd.value||'',act:ac.value.trim(),note:nt.value.trim(),at:Date.now(),by:S.myId};
+    tnL,whL,cf,el('div',{class:'grid2'},el('label',{for:'pkS'},'Статус',ss),sdL),el('div',{class:'grid2'},tpL,blL),el('div',{class:'grid2'},cdL,cddL),acL,ntL,
+    el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{const who=wh.value.trim(),t=tn.value.trim()||(r.tenant?'':who),gone=r.tenant&&!t&&ss.value!=='Бронь'; // приватна особа без організації — сама орендар; прибрали орендаря — місце звільнено
+        const d={tp:tp.value.trim(),bld:dzBld(bl.value),tenant:t,who:gone?'':who,cars:gone?[]:carsVal(),start:sd.value||'',status:ss.value||(t?'Зайнято':''),card:cd.value.replace(/\D/g,''),cardDate:cdd.value||'',act:ac.value.trim(),note:nt.value.trim(),at:Date.now(),by:S.myId};
         S.pkSel=null;closeSheet();write(()=>S.db.doc('parking/main').update({rows:{[id]:d}}),'Збережено');}},'Зберегти'),
-      r.tenant?el('button',{class:'btn ghost',type:'button',onclick:()=>confirmSheet('Звільнити місце '+id+'? Орендар і картка будуть прибрані.','Звільнити',()=>{S.pkSel=null;write(()=>S.db.doc('parking/main').update({rows:{[id]:{tenant:'',status:'',card:'',cardDate:'',start:'',act:'',at:Date.now(),by:S.myId}}}),'Місце звільнено');})},'Звільнити'):null),
+      r.tenant?el('button',{class:'btn ghost',type:'button',onclick:()=>confirmSheet('Звільнити місце '+id+'? Орендар, машини й картка будуть прибрані.','Звільнити',()=>{S.pkSel=null;write(()=>S.db.doc('parking/main').update({rows:{[id]:{tenant:'',who:'',cars:[],status:'',card:'',cardDate:'',start:'',act:'',at:Date.now(),by:S.myId}}}),'Місце звільнено');})},'Звільнити'):null),
     el('button',{class:'btn ghost',type:'button',onclick:()=>{S.pkSel=null;closeSheet();render();}},'Скасувати'));}
 async function pkExport(){toast('Готую файл…');let X;try{X=await loadXlsx();}catch(e){toast('Не вдалося завантажити модуль Excel');return;}const d=pkDoc()||{};const rows=pkRows();
-  const aoa=[['№ з/п','Номер за технічним паспортом','Будинок','Орендар (ПІБ / Організація)','Дата початку оренди','Статус','Контактні дані / Примітки','Номер картки','Дата отримання','','Акт п-п П/М']];
-  const D=s=>s?parseYmd(s):null;rows.forEach(r=>aoa.push([r.id.replace(/^C/,'С'),r.tp||'',r.bld?'Буд '+r.bld:'',r.tenant||'',D(r.start),r.tenant?(r.status||'Зайнято'):(r.status||''),r.note||'',r.card?Number(r.card)||r.card:'',D(r.cardDate),'',r.act||'']));
+  const aoa=[['№ з/п','Номер за технічним паспортом','Будинок','Орендар (ПІБ / Організація)','Дата початку оренди','Статус','Контактні дані / Примітки','Номер картки','Дата отримання','','Акт п-п П/М','Хто паркується','Машина','Номер авто']];
+  const D=s=>s?parseYmd(s):null;rows.forEach(r=>aoa.push([r.id.replace(/^C/,'С'),r.tp||'',r.bld?'Буд '+r.bld:'',r.tenant||'',D(r.start),r.tenant?(r.status||'Зайнято'):(r.status||''),r.note||'',r.card?Number(r.card)||r.card:'',D(r.cardDate),'',r.act||'',r.who||'',pkCars(r).map(c=>c.m||'').join('; '),pkCars(r).map(c=>c.n||'').join('; ')]));
   aoa.push([]);(d.extra||[]).forEach(x=>aoa.push(['',x.name,'','№ картки '+x.card]));
-  const ws=X.utils.aoa_to_sheet(aoa,{cellDates:true,dateNF:'dd\\.mm\\.yyyy'});Object.keys(ws).forEach(k=>{if(ws[k]&&ws[k].t==='d')ws[k].z='dd\\.mm\\.yyyy';});ws['!cols']=[{wch:8},{wch:14},{wch:9},{wch:28},{wch:14},{wch:12},{wch:28},{wch:13},{wch:14},{wch:3},{wch:14}];
+  const ws=X.utils.aoa_to_sheet(aoa,{cellDates:true,dateNF:'dd\\.mm\\.yyyy'});Object.keys(ws).forEach(k=>{if(ws[k]&&ws[k].t==='d')ws[k].z='dd\\.mm\\.yyyy';});ws['!cols']=[{wch:8},{wch:14},{wch:9},{wch:28},{wch:14},{wch:12},{wch:28},{wch:13},{wch:14},{wch:3},{wch:14},{wch:26},{wch:26},{wch:22}];
   const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Облік паркомісць');const buf=X.write(wb,{bookType:'xlsx',type:'array',cellDates:true});const dl=await claude.use('downloads').catch(()=>null);if(!dl){toast('Завантаження файлів тут недоступне');return;}
   try{await dl.save({filename:'Облік паркомісць '+dm(ymd(new Date()))+'.xlsx',data:new Blob([buf])});}catch(e){if(e&&e.code!=='declined')toast('Не вдалося зберегти файл');}}
 async function pkImport(){const f=await xlsxPick();if(!f)return;const {wb,X}=f;const nm=wb.SheetNames.find(n=>/паркомі/i.test(n))||wb.SheetNames[0];const a=sheetAoa(X,wb.Sheets[nm]);
   let hr=a.findIndex(R=>(R||[]).some(x=>/з\/п/i.test(strP(x))));if(hr<0)hr=0;const H=(a[hr]||[]).map(x=>lc(strP(x)));const col=re=>H.findIndex(h=>re.test(h));
-  const cId=Math.max(0,col(/з\/п/)),cTp=col(/техн/),cB=col(/будин/),cT=col(/орендар/),cS=col(/початку/),cSt=col(/^статус/),cN=col(/контакт|примітк/),cC=col(/картк/),cCd=col(/отриман/),cA=col(/акт/);
+  const cId=Math.max(0,col(/з\/п/)),cTp=col(/техн/),cB=col(/будин/),cT=col(/орендар/),cS=col(/початку/),cSt=col(/^статус/),cN=col(/контакт|примітк/),cC=col(/картк/),cCd=col(/отриман/),cA=col(/^акт/),cW=col(/хто парку/),cM=col(/^машин/),cNo=col(/номер авто/);
   const old=(pkDoc()||{}).rows||{};const rows={};const extra=[];const st={nw:0,ch:0,del:0};const warn=[];
   for(let i=hr+1;i<a.length;i++){const R=a[i]||[];let id=strP(R[cId]).replace(/^С/,'C').replace(/^А/,'A').replace(/^В/,'B').toUpperCase().replace(/\s/g,'');
     if(!id){const n=strP(R[cTp>=0?cTp:1]),c=strP(R[cT>=0?cT:3]);if(n&&/картк/i.test(c))extra.push({name:n,card:c.replace(/\D/g,'')});continue;}
     if(!/^[ABC]\d+$/.test(id)){warn.push('Рядок '+(i+1)+': невідоме місце «'+id+'»');continue;}
     const r={tp:strP(R[cTp]),bld:dzBld(strP(R[cB])),tenant:strP(R[cT]),start:dateP(R[cS])||'',status:strP(R[cSt]),note:strP(R[cN]),card:strP(R[cC]).replace(/\D/g,''),cardDate:dateP(R[cCd])||'',act:strP(R[cA])};
-    if(rows[id])warn.push('Місце '+id+' повторюється у файлі');if(!old[id])st.nw++;else if(['tp','bld','tenant','start','status','note','card','cardDate','act'].some(k=>String(old[id][k]||'')!==String(r[k]||'')))st.ch++;rows[id]=r;}
+    // файл без нових колонок (старий зразок) не стирає вже внесених людей і машини
+    const o=old[id]||{},same=(o.tenant||'')===r.tenant;r.who=cW>=0?strP(R[cW]):same?o.who||'':'';
+    if(cM>=0&&cNo>=0){const m=strP(R[cM]).split(';'),n=strP(R[cNo]).split(';');r.cars=Array.from({length:Math.max(m.length,n.length)},(_,k)=>({m:(m[k]||'').trim(),n:pkPlate(n[k])})).filter(c=>c.m||c.n);}else r.cars=same?pkCars(o):[];
+
+    if(rows[id])warn.push('Місце '+id+' повторюється у файлі');if(!old[id])st.nw++;else if(['tp','bld','tenant','start','status','note','card','cardDate','act','who'].some(k=>String(old[id][k]||'')!==String(r[k]||''))||JSON.stringify(pkCars(old[id]).map(c=>[c.m||'',c.n||'']))!==JSON.stringify(r.cars.map(c=>[c.m,c.n])))st.ch++;rows[id]=r;}
   st.del=Object.keys(old).filter(k=>!rows[k]).length;const n=Object.keys(rows).length;if(!n){toast('Не знайшов паркомісць у файлі');return;}const busy=Object.values(rows).filter(r=>r.tenant).length;
   impPreview('Оновити облік паркінгу',f.name,[['Паркомісць',String(n)],['Зайнято',String(busy)],['Вільно',String(n-busy)],['Службові картки',String(extra.length)],['Зміни',chg(st)]],warn,async()=>{await S.db.doc('parking/main').set({rows,extra:extra.length?extra:((pkDoc()||{}).extra||[]),at:Date.now(),by:S.myId});});}
 
