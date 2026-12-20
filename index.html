@@ -2255,7 +2255,7 @@ button.pk-r:hover{background:var(--surface-2)}
 @media (max-width:899px){.pk-h{display:none}.pk-r{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"id t s" "id tp c";row-gap:2px;padding:11px 14px}
   .pk-c-id{grid-area:id;min-width:60px}.pk-c-t{grid-area:t;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-c-s{grid-area:s;justify-self:end}.pk-c-tp{grid-area:tp;font-size:12px}.pk-c-c{grid-area:c;justify-self:end;font-size:12px;color:var(--muted)}.pk-c-b,.pk-c-d,.pk-c-st{display:none}
   .pk-r{grid-template-areas:"id t s" "id tp c" "id car car"}.pk-c-car{grid-area:car;margin-top:4px}.pk-c-car:empty{display:none}}
-@media (min-width:900px){.pk-tbl .pk-r{min-width:1040px}.pk-cr{display:grid;grid-template-columns:17px minmax(0,1fr) auto}}
+@media (min-width:900px){.pk-tbl .pk-r{min-width:1040px}.pk-tbl .pk-cr{display:grid;grid-template-columns:17px minmax(0,1fr) auto}.pk-tbl .pk-plate{justify-self:start}}
 @media (max-width:480px){.pk-cf .pk-cf-r{grid-template-columns:minmax(0,1fr) 44px}.pk-cf-r label:first-child{grid-column:1/-1}}
 .pk-c-t small{display:block;white-space:normal;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
 .pk-c-car,.pk-cars{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -7001,7 +7001,7 @@ function pkSpot(id){dzTipOff();const rows=pkRows();const r=rows.find(x=>x.id===i
   let sd0=sd.value;const cdFill=()=>{if(sd.value&&cd.value.trim()&&(!cdd.value||cdd.value===sd0))dtSet(cdd,sd.value);sd0=sd.value;};sd.addEventListener('change',cdFill);cd.addEventListener('change',cdFill);
   const [ac,acL]=inp('pkA','Акт приймання-передачі',r.act);const [nt,ntL]=inp('pkN','Контакти / примітки',r.note);
   const ss=el('select',{id:'pkS'},[['','Авто (за орендарем)'],['Зайнято','Зайнято'],['Бронь','Бронь'],['Вільне','Вільне']].map(([v,t])=>el('option',{value:v,text:t})));ss.value=/брон/i.test(r.status||'')?'Бронь':'';
-  openSheet(el('div',{class:'pk-sh'},el('span',{class:'pk-badge',style:'--sc:'+(s==='free'?pkStCol('free'):(pkCol(rows)[r.tenant]||pkStCol(s)))},id),el('div',{},el('h2',{style:'margin:0',text:r.tenant||'Вільне місце'}),el('span',{class:'muted small',text:[r.who,r.tp,r.bld?'Буд. '+r.bld:'',PK_A11Y.has(id)?'♿ для людей з інвалідністю':''].filter(Boolean).join(' · ')}))),
+  openSheet(el('div',{class:'pk-sh'},el('span',{class:'pk-badge',style:'--sc:'+(s==='free'?pkStCol('free'):(pkCol(rows)[r.tenant]||pkStCol(s)))},id),el('div',{},el('h2',{style:'margin:0',text:r.tenant||'Вільне місце'}),el('span',{class:'muted small',text:[r.who,r.tp,r.bld?'Буд.\u00a0'+r.bld:'',PK_A11Y.has(id)?'♿ для людей з інвалідністю':''].filter(Boolean).join(' · ')}))),
     el('datalist',{id:'pkTl'},pkTen(rows).concat(['УК']).map(x=>el('option',{value:x}))),el('datalist',{id:'pkBl'},['2','4'].map(x=>el('option',{value:x}))),
     tnL,whL,cf,el('div',{class:'grid2'},el('label',{for:'pkS'},'Статус',ss),sdL),el('div',{class:'grid2'},tpL,blL),el('div',{class:'grid2'},cdL,cddL),acL,ntL,
     el('div',{class:'row'},el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>{const who=wh.value.trim(),t=tn.value.trim()||(r.tenant?'':who),gone=r.tenant&&!t&&ss.value!=='Бронь'; // приватна особа без організації — сама орендар; прибрали орендаря — місце звільнено
