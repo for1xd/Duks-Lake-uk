@@ -9,7 +9,9 @@ function pkDoc(){return S.pk.main||null;}
 function pkRows(){const d=pkDoc();const rs=(d&&d.rows)||{};return PK_ORDER.filter(id=>rs[id]).map(id=>({id,...rs[id]})).concat(Object.keys(rs).filter(id=>!PK_ORDER.includes(id)).sort().map(id=>({id,...rs[id]})));}
 function pkSt(r){if(/брон/i.test(r.status||''))return 'res';if(/вільн/i.test(r.status||'')&&!r.tenant)return 'free';if(/^ук$/i.test(r.tenant||''))return 'uk';return r.tenant?'busy':'free';}
 function pkTen(rows){const c={};rows.forEach(r=>{if(r.tenant&&!/^ук$/i.test(r.tenant))c[r.tenant]=(c[r.tenant]||0)+1;});return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'uk')).map(x=>x[0]);}
-function pkCol(rows){const t=pkTen(rows);const map={};t.forEach((n,i)=>{map[n]=i<8?WS_PAL[i][dzDark()?1:0]:(dzDark()?'#7d8a8e':'#9aa7ab');});return map;}
+// 16 несхожих кольорів [світла, темна]; сірий лишається тільки для УК. shortcut: з 17-го орендаря кольори повторюються, тоді розширити палітру
+const PK_PAL=[['#2f74e0','#4a8ff5'],['#e2570d','#f0661a'],['#0f9f8f','#1fc2ae'],['#d9a400','#f5c518'],['#7048d8','#8f6bf2'],['#e0559b','#f582bd'],['#2f8a2f','#3f9e3a'],['#c81e2b','#dc2f3c'],['#35b0e6','#6fd0fa'],['#8a4f24','#a3632f'],['#8fb80a','#b4e024'],['#b01fc0','#cf3fe0'],['#f09a78','#ffb899'],['#a99be8','#cdc2ff'],['#0f2d78','#2d5a96'],['#7d1846','#a02a62']];
+function pkCol(rows){const map={};pkTen(rows).forEach((n,i)=>{map[n]=PK_PAL[i%PK_PAL.length][dzDark()?1:0];});return map;}
 function pkStCol(k){return {busy:dzDark()?'#3987e5':'#2a78d6',free:dzDark()?'#199e70':'#1baf7a',res:dzDark()?'#c98500':'#eda100',uk:dzDark()?'#a8b6ba':'#5f6f74'}[k];}
 function pkGeo(){const P=26,D=52,U=r=>10+r*P,X0=80;const cL=X0,cA1=X0+52,cIA=X0+100,cIB=X0+152,cA2=X0+204,cR=X0+252;const S_=[];
   const right=[];for(let n=50;n>=40;n--)right.push('B'+n);for(let n=38;n>=2;n-=2)right.push('B'+n);right.forEach((id,i)=>S_.push({id,u:U(i),v:cR,du:P,dv:D,o:'h'}));

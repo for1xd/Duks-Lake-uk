@@ -16,12 +16,17 @@ function datePop(inp){const today=ymd(new Date());let sel=inp.value||'';const ba
       el('button',{type:'button',class:'dt-arr','aria-label':'Наступний місяць',onclick:()=>{M++;if(M>11){M=0;Y++;}draw();}},svg('<path d="m9 5 7 7-7 7"/>')));
     const first=new Date(Y,M,1);const off=(first.getDay()+6)%7;const n=new Date(Y,M+1,0).getDate();
     grid.replaceChildren(...DS.map(d=>el('span',{class:'dt-dn',text:d})),...Array.from({length:off},()=>el('span')),
-      ...Array.from({length:n},(_,i)=>{const v=Y+'-'+pad(M+1)+'-'+pad(i+1);return el('button',{type:'button',class:'dt-d'+(v===today?' today':'')+(v===sel?' sel':''),onclick:()=>{sel=v;draw();},ondblclick:()=>{dtSet(inp,v);dtClose();}},String(i+1));}));};
+      ...Array.from({length:n},(_,i)=>{const v=Y+'-'+pad(M+1)+'-'+pad(i+1);return el('button',{type:'button',class:'dt-d'+(v===today?' today':'')+(v===sel?' sel':''),onclick:()=>{sel=v;draw();},ondblclick:()=>{dtSet(inp,v);dtClose();}},String(i+1));}));if(!typing)typed.value=fmt(sel);typing=false;};
+  const fmt=v=>v?dm(v)+'.'+v.slice(0,4):'';let typing=false;
+  const typed=el('input',{class:'dt-type',type:'text',inputmode:'numeric',placeholder:'дд.мм.рррр','aria-label':'Ввести дату вручну',value:fmt(sel)});
+  const parse=()=>{const m=typed.value.trim().match(/^(\d{1,2})\D(\d{1,2})\D(\d{2}|\d{4})$/);if(!m)return null;const y=m[3].length===2?2000+ +m[3]:+m[3];const d=new Date(y,+m[2]-1,+m[1]);return d.getMonth()===+m[2]-1&&d.getDate()===+m[1]?ymd(d):null;};
+  typed.addEventListener('input',()=>{const v=parse();typed.classList.toggle('bad',!!typed.value.trim()&&!v);if(v){sel=v;Y=+v.slice(0,4);M=+v.slice(5,7)-1;typing=true;draw();}});
+  typed.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=parse();if(v){dtSet(inp,v);dtClose();}else typed.classList.add('bad');}});
   draw();
-  const card=el('div',{class:'dt-card',role:'dialog','aria-label':'Вибір дати'},head,grid,el('div',{class:'dt-foot'},
+  const card=el('div',{class:'dt-card',role:'dialog','aria-label':'Вибір дати'},head,typed,grid,el('div',{class:'dt-foot'},
     el('button',{type:'button',class:'dt-reset',onclick:()=>{dtSet(inp,inp.required?today:'');dtClose();}},'Скинути'),
-    el('button',{type:'button',class:'dt-ok','aria-label':'Готово',onclick:()=>{if(sel)dtSet(inp,sel);dtClose();}},svg('<path d="m5 12.5 4.5 4.5L19 7"/>'))));
-  dtOpen(inp,card);}
+    el('button',{type:'button',class:'dt-ok','aria-label':'Готово',onclick:()=>{if(typed.classList.contains('bad'))return;if(sel)dtSet(inp,sel);dtClose();}},svg('<path d="m5 12.5 4.5 4.5L19 7"/>'))));
+  dtOpen(inp,card);typed.focus();typed.select();}
 function timePop(inp){const st=Math.max(1,Math.round((+inp.step||60)/60));const now=new Date();const cur=(inp.value||pad(now.getHours())+':'+pad(Math.round(now.getMinutes()/st)*st%60)).split(':').map(Number);
   const IH=38;const col=(n,step,val)=>{const c=el('div',{class:'dt-col'},el('div',{class:'dt-pad'}),...Array.from({length:Math.ceil(n/step)},(_,i)=>el('div',{class:'dt-it','data-v':String(i*step),text:pad(i*step)})),el('div',{class:'dt-pad'}));
     let t;c.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(c.scrollTop/IH);c.scrollTo({top:i*IH,behavior:'smooth'});mark(c);},90);mark(c);},{passive:true});
@@ -34,6 +39,9 @@ function timePop(inp){const st=Math.max(1,Math.round((+inp.step||60)/60));const 
     el('div',{class:'dt-foot'},el('button',{type:'button',class:'dt-reset',onclick:()=>{dtSet(inp,'');dtClose();}},'Скинути'),
       el('button',{type:'button',class:'dt-ok','aria-label':'Готово',onclick:()=>{dtSet(inp,pad(+val(ch))+':'+pad(+val(cm)));dtClose();}},svg('<path d="m5 12.5 4.5 4.5L19 7"/>'))));
   dtOpen(inp,card);ch._init();cm._init();}
+// значення в атрибуті — щоб CSS бачив порожню дату
+{const vd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');Object.defineProperty(HTMLInputElement.prototype,'value',{...vd,set(v){vd.set.call(this,v);if(this.type==='date')this.setAttribute('value',vd.get.call(this));}});}
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&t.type==='date')t.setAttribute('value',t.value);},true));
 if(!IS_TOUCH){
   document.addEventListener('mousedown',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&(t.type==='date'||t.type==='time')&&!t.disabled){e.preventDefault();if(document.activeElement===t)t.blur();(t.type==='date'?datePop:timePop)(t);}},true);
   document.addEventListener('keydown',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&(t.type==='date'||t.type==='time')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();(t.type==='date'?datePop:timePop)(t);}},true);}
