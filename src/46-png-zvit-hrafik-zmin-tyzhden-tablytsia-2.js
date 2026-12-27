@@ -1,13 +1,13 @@
 // ЗГЕНЕРОВАНО з index.html (tools/split_src.py). Не редагуйте вручну — правки робляться в index.html.
-// Розділ: PNG-звіт «Графік змін» («Рівень води»): тиждень-таблиця 2400×1350 (1200×675 × 2), тиждень для телефону 1080×N, один день 1080×1350.
+// Розділ: PNG-звіт «Графік змін»: тиждень-таблиця 2400×1350 (1200×675 × 2), тиждень для телефону 1080×N, один день 1080×1350.
 
-/* SCX:BEGIN — PNG-звіт «Графік змін» («Рівень води»): тиждень-таблиця 2400×1350 (1200×675 × 2), тиждень для телефону 1080×N, один день 1080×1350.
+/* SCX:BEGIN — PNG-звіт «Графік змін»: тиждень-таблиця 2400×1350 (1200×675 × 2), тиждень для телефону 1080×N, один день 1080×1350.
    Окремий прихований DOM фіксованого розміру (не залежить від екрана), кольори — SCX_PAL для світлої й темної теми. Дані графіка не змінюються.
    html2canvas 1.4.1: box-shadow і вбудований <svg> не малюються — об’єм дає нижня грань, хвиля й логотип ідуть як <img>. */
 const SCX_PAL={
- light:{canvas:'#E8F1F0',card:'#FFFFFF',edge:'#C3D6D4',off:'#DCE8E6',track:'#E3ECEB',fg:'#0F2A33',mut:'#4A5F66',headA:'#0F4A51',headB:'#1F6F78',headFg:'#FFFFFF',headMut:'#D6EBE9',now:'#C9E3E0',we:'#8A4B00',water:'#1F6F78',waterFg:'#FFFFFF',dry:'#B86E00',warnBg:'#FFE3B0',warnFg:'#6B4210',
+ light:{canvas:'#E8F1F0',card:'#FFFFFF',edge:'#C3D6D4',off:'#DCE8E6',track:'#E3ECEB',fg:'#0F2A33',mut:'#4A5F66',headA:'#0F4A51',headB:'#1F6F78',headFg:'#FFFFFF',headMut:'#D6EBE9',now:'#C9E3E0',we:'#8A4B00',
   sh:{am:['#1E8F66','#0E6B4A'],pm:['#D9622B','#9A3A12'],full:['#2F6FCB','#1D4F96'],mg:['#7556C4','#4E348F']}},
- dark:{canvas:'#0C1A1F',card:'#1A313A',edge:'#2B4A55',off:'#11232A',track:'#0F2229',fg:'#E6F0EF',mut:'#9DB3B8',headA:'#0F3940',headB:'#1B5A62',headFg:'#FFFFFF',headMut:'#BFE0E0',now:'#173F45',we:'#F3CF92',water:'#5CC3CC',waterFg:'#0C1A1F',dry:'#E0A23C',warnBg:'#4A3512',warnFg:'#F3CF92',
+ dark:{canvas:'#0C1A1F',card:'#1A313A',edge:'#2B4A55',off:'#11232A',track:'#0F2229',fg:'#E6F0EF',mut:'#9DB3B8',headA:'#0F3940',headB:'#1B5A62',headFg:'#FFFFFF',headMut:'#BFE0E0',now:'#173F45',we:'#F3CF92',
   sh:{am:['#4CC495','#7FE0B6'],pm:['#F08A5D','#F6A982'],full:['#6FA8F0','#9CC6F5'],mg:['#A78BF0','#C7B5F5']}}};
 const SCX_TYPE={am:'Ранок',pm:'Вечір',full:'Повний день',mg:'Менеджер'};
 const SCX_GROUPS=[['manager','Менеджери'],['cleaner','Клінери'],['gardener','Садівники']];
@@ -26,16 +26,6 @@ function scxData(ws,o){const w=S.week||{};
   return {ws,we:addDays(ws,6),rows,groups,used,clean:rows.filter(r=>r.s.role==='cleaner'||r.s.role==='gardener'),main:w.responsibleId&&staffById(w.responsibleId),hasDays:[0,1,2,3,4,5,6].some(i=>rd[i]||rd[String(i)]),
     hours:w.responsibleHours||'8:00–20:00',tIdx:isThisWeekStart(ws)?todayIdx():-1,total:rows.reduce((a,r)=>a+r.hrs,0)};}
 function isThisWeekStart(ws){return ws===mondayOf(new Date());}
-/* прибирання за день: відрізки 8–20 з кількістю клінерів і садівників; попередження — лише коли немає ранку, вечора або нікого (денна перерва планова) */
-function scxCover(D,i){const cl=x=>Math.max(8,Math.min(20,x));const ppl=D.clean.map(r=>r.days[i].filter(x=>x.h).map(x=>[cl(x.a),cl(x.b)]).filter(([a,b])=>b>a));const iv=ppl.flat();
-  const pts=[...new Set([8,20,...iv.flat()])].sort((a,b)=>a-b);const seg=[];
-  for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],n=ppl.filter(p=>p.some(v=>v[0]<=a&&v[1]>=b)).length,l=seg[seg.length-1];if(l&&l.n===n)l.b=b;else seg.push({a,b,n});}
-  const am=iv.some(v=>v[0]<12),pm=iv.some(v=>v[1]>17);const h=x=>Math.floor(x)+(x%1?':'+pad(Math.round((x%1)*60)):'');
-  seg.forEach(s=>{s.warn=!s.n&&((!am&&s.a===8)||(!pm&&s.b===20));});
-  if((!am||!pm)&&D.clean.some(r=>r.days[i].some(x=>x.t==='note'))){seg.forEach(s=>{s.warn=false;});return {seg,warn:false,txt:['див.','нотатку']};}
-  if(!am||!pm)return {seg,warn:true,txt:!iv.length?['нікого','немає']:am?['немає','вечора']:pm?['немає','ранку']:['лише','вдень']};
-  const g=seg.filter(s=>!s.n).sort((a,b)=>(b.b-b.a)-(a.b-a.a))[0];
-  return {seg,warn:false,txt:!g?['без','перерв']:g.a===8?['початок','о '+h(g.b)]:g.b===20?['кінець','о '+h(g.a)]:['перерва',h(g.a)+'–'+h(g.b)]};}
 function scxVars(th){const P=SCX_PAL[th];const v=[];Object.entries(P).forEach(([k,x])=>{if(k!=='sh')v.push('--x-'+k+':'+x);});
   Object.entries(P.sh).forEach(([k,[b,f]])=>v.push('--x-'+k+':'+b,'--x-'+k+'Fg:'+f));return v.join(';');}
 function scxAv(s,plain){const i=S.staff.findIndex(x=>x.id===s.id);const cols=['#1F6F78','#94591A','#5B6CD9','#267A51','#C2416B','#7B5CC9','#2A6FC0','#B4232A'];
@@ -43,47 +33,40 @@ function scxAv(s,plain){const i=S.staff.findIndex(x=>x.id===s.id);const cols=['#
 function scxPos(a,b){const c=x=>(Math.max(8,Math.min(20,x))-8)/12*100;return 'left:'+c(a)+'%;width:'+(c(b)-c(a))+'%';}
 function scxBar(ps){const w=ps.filter(x=>x.h);return w.length?el('div',{class:'scx-bar'},w.map(x=>el('i',{class:'xb-'+x.t,style:scxPos(x.a,x.b)}))):null;}
 function scxCell(ps){return ps.length?el('div',{class:'scx-c n'+ps.length},ps.map(x=>el('span',{class:'xt-'+x.t,text:x.txt})),scxBar(ps)):el('div',{class:'scx-c off',text:'вихідний'});}
-function scxTank(c){return el('div',{class:'scx-tank'},c.seg.map(s=>el('i',{class:s.n?'l'+Math.min(s.n,3):'dry'+(s.warn?' warn':''),style:scxPos(s.a,s.b)},s.n&&s.b-s.a>=2?el('span',{text:String(s.n)}):null)));}
-function scxWt(c){return el('div',{class:'scx-wt'+(c.warn?' warn':'')},el('span',{text:c.txt[0]}),' ',el('span',{text:c.txt[1]}));}
-function scxWater(D,i){const c=scxCover(D,i);return el('div',{class:'scx-w'},scxTank(c),scxWt(c));}
 function scxPer(D){const a=parseYmd(D.ws),b=parseYmd(D.we);return a.getMonth()===b.getMonth()?a.getDate()+' – '+b.getDate()+' '+MON_G[b.getMonth()]+' '+b.getFullYear():a.getDate()+' '+MON_G[a.getMonth()]+' – '+b.getDate()+' '+MON_G[b.getMonth()]+' '+b.getFullYear();}
 function scxHead(o,h1,per,resp,W,wh){const img=s=>'data:image/svg+xml,'+encodeURIComponent(s);const q=W/4;
-  return el('div',{class:'scx-band'},el('div',{class:'scx-br'},el('img',{class:'scx-logo',alt:'',src:img(DL_LOGO_SVG.replace('<svg ','<svg width="224" height="224" '))}),el('div',{},el('div',{class:'scx-h1',text:h1}),el('div',{class:'scx-per',text:per}))),
+  return el('div',{class:'scx-band'},el('div',{class:'scx-br'},el('img',{class:'scx-logo',alt:'',src:img(DL_LOGO_SVG.replace(/<rect[^>]*>/,'').replace('viewBox="0 0 100 100"','width="224" height="224" viewBox="12 12 84 84"'))}),el('div',{},el('div',{class:'scx-h1',text:h1}),el('div',{class:'scx-per',text:per}))),
     resp?el('div',{class:'scx-resp'},resp.s?scxAv(resp.s):null,el('div',{},el('small',{text:resp.l}),el('b',{text:resp.t}))):null,
     el('img',{class:'scx-wave',alt:'',style:'height:'+wh+'px',src:img('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+wh+'" viewBox="0 0 '+W+' 18" preserveAspectRatio="none"><path fill="'+SCX_PAL[o.th].canvas+'" d="M0 10C'+q/3+' 0 '+q*2/3+' 0 '+q+' 10S'+q*5/3+' 20 '+q*2+' 10S'+q*8/3+' 0 '+q*3+' 10S'+q*11/3+' 20 '+W+' 10V18H0Z"/></svg>')}));}
 function scxResp(D){return D.hasDays?{l:'Відповідальні за об’єкт · '+D.hours,t:'по днях, під датою'}:D.main?{s:D.main,l:'Відповідальний за об’єкт',t:D.main.name+' · '+D.hours}:null;}
-function scxFoot(D,used,warn){const me=myStaff();const d=new Date();
+function scxFoot(D,used,sum){const me=myStaff();const d=new Date();
   return el('div',{class:'scx-ft'},el('span',{text:'Сформовано '+dmy(d)+', '+pad(d.getHours())+':'+pad(d.getMinutes())+(me?' · '+me.name:'')}),
-    el('div',{class:'scx-lg'},el('span',{text:'Смужка — день від 8:00 до 20:00'}),used.map(t=>el('span',{},el('i',{class:'xb-'+t}),SCX_TYPE[t])),warn?el('span',{},el('i',{class:'xb-warn'}),'Нікому прибирати'):null));}
-function scxWho(D){return D.clean.some(r=>r.s.role==='gardener')?'клінери й садівники на зміні':'скільки людей на зміні';}
-function scxAnyWarn(D){return D.clean.length>0&&DS.some((_,i)=>scxCover(D,i).warn);}
+    el('div',{class:'scx-lg'},el('span',{text:'Смужка — день від 8:00 до 20:00'}),used.map(t=>el('span',{},el('i',{class:'xb-'+t}),SCX_TYPE[t])),sum?el('span',{text:'Усього годин: '+scxH(sum)}):null));}
 function scxDayHead(D,i){const s=D.hasDays?staffById(respOn(S.week,i)):null;return el('div',{class:'scx-d'+(i>=5?' we':'')},DS[i],el('small',{text:dm(addDays(D.ws,i))}),i===D.tIdx?el('small',{text:'сьогодні'}):null,D.hasDays?el('small',{text:s?s.name:'—'}):null);}
 /* --- 1. Тиждень, таблиця 1200×675 (×2) --- */
-function scxWeekTable(D,o){const wat=D.clean.length>0;
-  const fit=dn=>Math.floor((675-(dn?84:104)-8-42-(D.hasDays?14:0)-(D.tIdx>=0?14:0)-(dn?0:D.groups.filter(g=>g.n).length*22)-(wat?(dn?66:112):0)-38)/Math.max(1,D.rows.length));
-  const dense=fit(false)<66,row=Math.max(42,Math.min(112,fit(dense)));const lbl=g=>g.n&&!dense;
+function scxWeekTable(D,o){const free=dn=>675-(dn?84:104)-8-42-(D.hasDays?14:0)-(D.tIdx>=0?14:0)-(dn?0:D.groups.filter(g=>g.n).length*22)-38,fit=dn=>Math.floor(free(dn)/Math.max(1,D.rows.length));
+  /* чи вмістяться клітинки: l — висота рядка тексту, b — смужка; примітка переноситься приблизно по 11 знаків */
+  const fits=(row,l,b)=>D.rows.reduce((a,r)=>a+Math.max(row,...r.days.map(ps=>ps.reduce((n,x)=>n+(x.h?1:Math.ceil(x.txt.length/11)),0)*l+(ps.some(x=>x.h)?b:0)+17)),0)<=free(false);
+  const dense=fit(false)<66||!fits(Math.min(112,fit(false)),18,13),row=Math.max(42,Math.min(112,fit(dense)));const lbl=g=>g.n&&!dense;
   const g=el('div',{class:'scx-g',style:'grid-template-columns:172px repeat(7,minmax(0,1fr))'+(o.hrs?' 60px':'')},D.tIdx>=0?el('div',{class:'scx-now',style:'grid-column:'+(D.tIdx+2)+'/'+(D.tIdx+3)}):null,
     el('div'),DS.map((_,i)=>scxDayHead(D,i)),o.hrs?el('div',{class:'scx-hr h',text:'Годин'}):null,
-    D.groups.flatMap(gr=>[lbl(gr)?el('div',{class:'scx-gl',text:gr.n}):null,...gr.rows.flatMap(r=>[el('div',{class:'scx-n'},scxAv(r.s),el('span',{},r.s.name,lbl(gr)?null:el('small',{text:roleName(r.s.role)||''}))),
-      ...(r.empty?[el('div',{class:'scx-c off',style:'grid-column:span 7',text:'немає змін цього тижня'})]:r.days.map(scxCell)),o.hrs?el('div',{class:'scx-hr',text:scxH(r.hrs)}):null])]),
-    wat?[el('div',{class:'scx-n'},el('span',{},'Прибирання',el('small',{text:scxWho(D)}))),...DS.map((_,i)=>scxWater(D,i)),o.hrs?el('div',{class:'scx-hr sum'},el('small',{text:'усього'}),el('span',{text:scxH(D.total)})):null]:null);
-  return el('div',{class:'scx scx-tbl'+(dense?' dense'+(row>=72?' roomy':''):''),style:scxVars(o.th)+';--row:'+row+'px'},scxHead(o,'Графік змін','Duck’s Lake · '+scxPer(D),scxResp(D),1200,18),g,scxFoot(D,D.used,scxAnyWarn(D)));}
+    D.groups.flatMap(gr=>[lbl(gr)?el('div',{class:'scx-gl',text:gr.n}):null,...gr.rows.flatMap(r=>[el('div',{class:'scx-n'+(/[^\s-]{14}/.test(r.s.name)?' long':'')},scxAv(r.s),el('span',{},r.s.name,lbl(gr)?null:el('small',{text:roleName(r.s.role)||''}))),
+      ...(r.empty?[el('div',{class:'scx-c off',style:'grid-column:span 7',text:'немає змін цього тижня'})]:r.days.map(scxCell)),o.hrs?el('div',{class:'scx-hr',text:scxH(r.hrs)}):null])]));
+  return el('div',{class:'scx scx-tbl'+(dense?' dense'+(row>=72?' roomy':''):row>=80&&fits(row,21,18)?' big':''),style:scxVars(o.th)+';--row:'+row+'px'},scxHead(o,'Графік змін','Duck’s Lake · '+scxPer(D),scxResp(D),1200,18),g,scxFoot(D,D.used,o.hrs&&D.total));}
 /* --- 2. Тиждень для телефону 1080×N: дні вниз, люди вбік (до 4 у блоці), клінери першими --- */
 function scxWeekPhone(D,o){const ppl=[...D.clean,...D.rows.filter(r=>!D.clean.includes(r))];const size=Math.ceil(ppl.length/Math.ceil(ppl.length/4))||1;const blocks=[];
   for(let k=0;k<ppl.length;k+=size){const b=ppl.slice(k,k+size);blocks.push(el('div',{class:'scx-g',style:'grid-template-columns:'+(D.hasDays?136:112)+'px repeat('+size+',minmax(0,1fr))'},el('div'),
-    [...Array(size)].map((_,j)=>b[j]?el('div',{class:'scx-n'},scxAv(b[j].s),el('span',{},b[j].s.name,el('small',{text:roleName(b[j].s.role)||''}))):el('div')),
+    [...Array(size)].map((_,j)=>b[j]?el('div',{class:'scx-n'},scxAv(b[j].s),el('span',{style:'font-size:'+Math.min(32,Math.floor(340/Math.max(1,...(b[j].s.name.match(/[^\s-]+-?/g)||[]).map(w=>w.length))))+'px'},b[j].s.name,el('small',{text:roleName(b[j].s.role)||''}))):el('div')),
     DS.flatMap((_,i)=>[i===D.tIdx?el('div',{class:'scx-now',style:'grid-row:'+(i+2)+'/'+(i+3)+';grid-column:1/-1'}):null,scxDayHead(D,i),...[...Array(size)].map((_,j)=>b[j]?scxCell(b[j].days[i]):el('div'))])));}
   return el('div',{class:'scx scx-ph',style:scxVars(o.th)},scxHead(o,'Графік змін',scxPer(D),scxResp(D),1080,30),blocks.length?blocks:el('div',{class:'scx-empty',text:'У графіку ще немає людей'}),
-    D.clean.length?[el('div',{class:'scx-sh'},'Прибирання',el('small',{text:scxWho(D)+', з 8:00 до 20:00'})),el('div',{class:'scx-g scx-wk',style:'grid-template-columns:repeat(7,minmax(0,1fr))'},DS.map((d,i)=>el('div',{class:'scx-d'+(i>=5?' we':''),text:d})),DS.map((_,i)=>scxWater(D,i)))]:null,
-    scxFoot(D,D.used,scxAnyWarn(D)));}
+    scxFoot(D,D.used));}
 /* --- 3. Один день 1080×1350 --- */
 function scxDay(D,o,i){const st=r=>{const x=r.days[i].find(x=>x.h);return x?x.a:99;};const on=D.rows.filter(r=>r.days[i].length).sort((a,b)=>st(a)-st(b)),off=D.rows.filter(r=>!r.days[i].length);
-  const resp=staffById(respOn(S.week,i));const d=parseYmd(addDays(D.ws,i));const c=scxCover(D,i);
+  const resp=staffById(respOn(S.week,i));const d=parseYmd(addDays(D.ws,i));
   return el('div',{class:'scx scx-dy',style:scxVars(o.th)},scxHead(o,SCX_DAYF[i]+', '+d.getDate()+' '+MON_G[d.getMonth()],i===D.tIdx?'Сьогодні на зміні':'На зміні',resp?{s:resp,l:'Відповідальний за об’єкт',t:resp.name+' · '+D.hours}:null,1080,30),
-    on.length?el('div',{class:'scx-dl'+(on.length>4?' many':'')},on.map(r=>el('div',{class:'scx-dp'},scxAv(r.s),el('div',{},el('div',{class:'scx-dt'},el('div',{},r.s.name,el('small',{text:roleName(r.s.role)||''})),el('div',{class:'hh'},r.days[i].map(x=>el('span',{class:'xt-'+x.t,text:x.txt})))),scxBar(r.days[i]))))):el('div',{class:'scx-empty',text:'У цей день ніхто не працює'}),
+    on.length?el('div',{class:'scx-dl'+(on.length>5?' many':on.length<5?' few':'')},on.map(r=>el('div',{class:'scx-dp'},scxAv(r.s),el('div',{},el('div',{class:'scx-dt'},el('div',{},r.s.name,el('small',{text:roleName(r.s.role)||''})),el('div',{class:'hh'},r.days[i].map(x=>el('span',{class:'xt-'+x.t,text:x.txt})))),scxBar(r.days[i]))))):el('div',{class:'scx-empty',text:'У цей день ніхто не працює'}),
     off.length?el('div',{class:'scx-offl',text:'Вихідні: '+off.map(r=>r.s.name).join(', ')}):null,
-    D.clean.length?[el('div',{class:'scx-sh'},el('div',{},'Прибирання',el('small',{text:scxWho(D)})),scxWt(c)),el('div',{class:'scx-w'},scxTank(c),el('div',{class:'scx-ax'},[8,12,16,20].map(t=>el('span',{style:'left:'+(t-8)/12*100+'%',text:t+':00'}))))]:null,
-    scxFoot(D,D.used.filter(t=>on.some(r=>r.days[i].some(x=>x.t===t))),D.clean.length>0&&c.warn));}
+    scxFoot(D,D.used.filter(t=>on.some(r=>r.days[i].some(x=>x.t===t)))));}
 const SCX_VAR={table:{n:'Тиждень — таблиця',d:'2400×1350 · ПК, друк',W:1200,H:675,sc:2,sfx:''},phone:{n:'Тиждень — для телефону',d:'1080 px · Telegram, Viber',W:1080,H:0,sc:1,sfx:'_телефон'},day:{n:'Один день',d:'1080×1350 · хто сьогодні на зміні',W:1080,H:1350,sc:1,sfx:''}};
 function scxBuild(ws,o){const D=scxData(ws,o);return o.v==='phone'?scxWeekPhone(D,o):o.v==='day'?scxDay(D,o,o.day):scxWeekTable(D,o);}
 function scxName(ws,o){const we=addDays(ws,6);if(o.v==='day')return 'Графік_DucksLake_'+DS[o.day]+'_'+dm(addDays(ws,o.day))+'.png';return 'Графік_DucksLake_'+dm(ws)+'–'+dm(we)+'.'+we.slice(0,4)+SCX_VAR[o.v].sfx+'.png';}

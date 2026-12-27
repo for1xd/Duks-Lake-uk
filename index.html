@@ -805,7 +805,7 @@ ul.ip-cl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 
 .scx *{box-sizing:border-box}
 .scx-band{position:relative;display:flex;justify-content:space-between;gap:24px;background:linear-gradient(90deg,var(--x-headA),var(--x-headB));color:var(--x-headFg);flex:none}
 .scx-wave{position:absolute;left:0;bottom:-2px;width:100%;max-width:none}
-.scx-br,.scx-resp{display:flex;align-items:center;min-width:0}.scx-logo{flex:none;max-width:none;border:2px solid var(--x-headMut)}
+.scx-br,.scx-resp{display:flex;align-items:center;min-width:0}.scx-logo{flex:none;max-width:none}
 .scx-h1{font-family:var(--display);font-weight:700;line-height:1.1}.scx-per,.scx-resp small{color:var(--x-headMut);font-weight:700}
 .scx-resp small,.scx-resp b{display:block}.scx-resp b{font-weight:800}
 .scx-av{border-radius:50%;object-fit:cover;color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--av);height:var(--av);font-size:calc(var(--av)*.42)}
@@ -814,58 +814,51 @@ ul.ip-cl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 
 .scx-now{position:absolute;top:0;bottom:0;left:-4px;right:-4px;background:var(--x-now);border-radius:14px}
 .scx-d{position:relative;text-align:center;font-weight:800}.scx-d small{display:block;font-weight:700;color:var(--x-mut)}.scx-d.we{color:var(--x-we)}
 .scx-n{position:relative;display:flex;align-items:center;min-width:0;font-weight:800}.scx-n small{display:block;font-weight:700;color:var(--x-mut)}.scx-n span{min-width:0;overflow-wrap:anywhere}
-.scx-c,.scx-w{position:relative;background:var(--x-card);border-bottom:3px solid var(--x-edge);border-radius:12px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.scx-c{position:relative;background:var(--x-card);border-bottom:3px solid var(--x-edge);border-radius:12px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .scx-c{font-weight:800}.scx-c span{white-space:nowrap}.scx-c span.xt-note{white-space:normal;overflow-wrap:anywhere;color:var(--x-mut)}
 .scx-c.off{background:var(--x-off);border-bottom:0;align-items:center;color:var(--x-mut);font-weight:700}
 .scx .xt-am{color:var(--x-amFg)}.scx .xt-pm{color:var(--x-pmFg)}.scx .xt-full{color:var(--x-fullFg)}.scx .xt-mg{color:var(--x-mgFg)}
 .scx-bar{position:relative;background:var(--x-track);border-radius:99px;height:var(--bar)}.scx-bar i{position:absolute;top:0;bottom:0;border-radius:99px}
-.scx .xb-am{background:var(--x-am)}.scx .xb-pm{background:var(--x-pm)}.scx .xb-full{background:var(--x-full)}.scx .xb-mg{background:var(--x-mg)}.scx .xb-warn{background:var(--x-dry)}
-.scx-tank{position:relative;height:var(--tank);background:var(--x-track);border-radius:8px;overflow:hidden}
-.scx-tank i{position:absolute;bottom:0;background:var(--x-water);color:var(--x-waterFg);font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
-.scx-tank .l1{height:46%}.scx-tank .l2{height:74%}.scx-tank .l3{height:100%}.scx-tank .dry{height:4px;background:var(--x-edge)}.scx-tank .dry.warn{height:10px;background:var(--x-dry)}
-.scx-wt{text-align:center;color:var(--x-mut);white-space:nowrap}.scx-wt.warn{background:var(--x-warnBg);color:var(--x-warnFg);border-radius:7px;font-weight:800}
+.scx .xb-am{background:var(--x-am)}.scx .xb-pm{background:var(--x-pm)}.scx .xb-full{background:var(--x-full)}.scx .xb-mg{background:var(--x-mg)}
 .scx-hr{position:relative;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700}
 .scx-ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:var(--x-mut)}
 .scx-lg{display:flex;flex-wrap:wrap}.scx-lg span{display:inline-flex;align-items:center}.scx-lg i{border-radius:99px}
 /* тиждень, таблиця 1200×675 */
-.scx-tbl{--av:36px;--bar:7px;--tank:46px}
-.scx-tbl .scx-band{height:104px;padding:20px 32px 0}.scx-tbl .scx-br,.scx-tbl .scx-resp{height:54px;gap:14px}.scx-tbl .scx-logo{width:50px;height:50px;border-radius:12px}.scx-tbl .scx-band .scx-av{--av:46px}
+.scx-tbl{--av:36px;--bar:7px}
+.scx-tbl .scx-band{height:104px;padding:20px 32px 0}.scx-tbl .scx-br,.scx-tbl .scx-resp{height:54px;gap:14px}.scx-tbl .scx-logo{width:46px;height:46px}.scx-tbl .scx-band .scx-av{--av:46px}
 .scx-tbl .scx-h1{font-size:27px}.scx-tbl .scx-per{font-size:14px;margin-top:3px}.scx-tbl .scx-resp small{font-size:12px}.scx-tbl .scx-resp b{font-size:17px}
 .scx-tbl .scx-g{margin:8px 32px 0;column-gap:8px}
 .scx-tbl .scx-d{font-size:15px;padding:4px 0 6px}.scx-tbl .scx-d small{font-size:11px}
 .scx-gl{grid-column:1/-1;position:relative;height:22px;padding-top:4px;font-size:11.5px;font-weight:800;color:var(--x-mut)}
-.scx-tbl .scx-n{gap:10px;font-size:15px;padding-right:4px}.scx-tbl .scx-n small{font-size:11px}
-.scx-tbl .scx-c{min-height:calc(var(--row) - 6px);margin-bottom:6px;padding:6px 8px;font-size:14px;line-height:18px}.scx-tbl .scx-c.n1{font-size:15px}.scx-tbl .scx-c.off{font-size:11.5px}.scx-tbl .scx-c .scx-bar{margin-top:6px}
-.scx-tbl .scx-c .xt-note{font-size:12px}.scx-tbl .scx-hr{font-size:17px}.scx-hr.sum{flex-direction:column}.scx-hr.sum small{font-family:var(--body);font-size:11px;color:var(--x-mut)}.scx-tbl .scx-hr.h{font-family:var(--body);font-size:11px;color:var(--x-mut)}
-.scx-tbl .scx-w{margin-top:8px;padding:9px;justify-content:flex-start}.scx-tbl .scx-tank i{font-size:12px}.scx-tbl .scx-wt{margin-top:7px;padding:2px 0;font-size:12px}
+.scx-tbl .scx-n{gap:10px;font-size:15px;padding-right:4px}.scx-tbl .scx-n small{font-size:11px}.scx-tbl .scx-n.long{font-size:10.5px!important;line-height:13px!important}
+.scx-tbl .scx-c{min-height:calc(var(--row) - 6px);margin-bottom:6px;padding:4px 8px;font-size:14px;line-height:18px}.scx-tbl .scx-c.n1{font-size:15px}.scx-tbl .scx-c.off{font-size:11.5px}.scx-tbl .scx-c .scx-bar{margin-top:6px}
+.scx-tbl .scx-c .xt-note{font-size:12px}.scx-tbl .scx-hr{font-size:17px}.scx-tbl .scx-hr.h{font-family:var(--body);font-size:11px;color:var(--x-mut)}
 .scx-tbl .scx-ft{padding:10px 32px 14px;font-size:10.5px}.scx-tbl .scx-lg{gap:14px}.scx-tbl .scx-lg span{gap:6px}.scx-tbl .scx-lg i{width:18px;height:7px}
-.scx-tbl.dense{--av:28px;--bar:4px;--tank:26px}
+.scx-tbl.big{--av:44px;--bar:10px}.scx-tbl.big .scx-n{font-size:17px}.scx-tbl.big .scx-c,.scx-tbl.big .scx-c.n1{font-size:16px;line-height:21px}.scx-tbl.big .scx-c.off,.scx-tbl.big .scx-c .xt-note{font-size:13px}.scx-tbl.big .scx-c .scx-bar{margin-top:8px}
+.scx-tbl.dense{--av:28px;--bar:4px}
 .scx-tbl.dense .scx-band{height:84px;padding-top:11px}.scx-tbl.dense .scx-n{font-size:13px;line-height:15px}
 .scx-tbl.dense .scx-c{padding:3px 8px;font-size:12px;line-height:14px;margin-bottom:5px;border-radius:9px}.scx-tbl.dense .scx-c.n1{font-size:14px}.scx-tbl.dense .scx-c .scx-bar{margin-top:3px}
 .scx-tbl.dense.roomy{--bar:7px;--av:34px}.scx-tbl.dense.roomy .scx-n{font-size:14px;line-height:17px}.scx-tbl.dense.roomy .scx-c{font-size:14px;line-height:18px}.scx-tbl.dense.roomy .scx-c.n1{font-size:15px}.scx-tbl.dense.roomy .scx-c.off{font-size:11.5px}.scx-tbl.dense.roomy .scx-c .scx-bar{margin-top:6px}
-.scx-tbl.dense .scx-w{padding:6px 8px 4px}.scx-tbl.dense .scx-wt{margin-top:3px;padding:0;font-size:11px}.scx-tbl.dense .scx-tank i{font-size:11px;line-height:12px}.scx-tbl.dense .scx-tank .l1{height:54%}
 /* тиждень для телефону 1080×N: рядки — дні, колонки — люди */
-.scx-ph,.scx-dy{--av:92px;--bar:12px;--tank:110px}
-.scx-ph .scx-band,.scx-dy .scx-band{flex-direction:column;gap:26px;padding:48px 48px 68px}.scx-ph .scx-br,.scx-dy .scx-br{gap:28px}.scx-ph .scx-logo,.scx-dy .scx-logo{width:112px;height:112px;border-radius:26px}
+.scx-ph,.scx-dy{--av:92px;--bar:12px}
+.scx-ph .scx-band,.scx-dy .scx-band{flex-direction:column;gap:26px;padding:48px 32px 68px}.scx-ph .scx-br,.scx-dy .scx-br{gap:28px}.scx-ph .scx-logo,.scx-dy .scx-logo{width:100px;height:100px}
 .scx-ph .scx-h1{font-size:60px}.scx-dy .scx-h1{font-size:50px}.scx-ph .scx-per,.scx-dy .scx-per{font-size:34px;margin-top:8px}
 .scx-ph .scx-resp,.scx-dy .scx-resp{gap:20px}.scx-ph .scx-band .scx-av,.scx-dy .scx-band .scx-av{--av:72px}.scx-ph .scx-resp small,.scx-dy .scx-resp small{font-size:28px}.scx-ph .scx-resp b,.scx-dy .scx-resp b{font-size:36px}
 .scx-ph .scx-g{margin:28px 32px 0;gap:10px 8px}.scx-ph .scx-now{left:-12px;right:-12px;top:-6px;bottom:-6px;border-radius:26px}
-.scx-ph .scx-n{flex-direction:column;justify-content:flex-start;text-align:center;gap:8px;font-size:32px;padding-bottom:4px}.scx-ph .scx-n small{font-size:25px}
+.scx-ph .scx-n{flex-direction:column;justify-content:flex-start;text-align:center;gap:8px;font-size:32px;padding-bottom:4px}.scx-ph .scx-n small{font-size:28px}
 .scx-ph .scx-d{font-size:38px;align-self:center}.scx-ph .scx-d small{font-size:26px}
 .scx-ph .scx-c{min-height:128px;padding:12px 8px;font-size:31px;line-height:39px;border-radius:22px;align-items:stretch;text-align:center;border-bottom-width:5px}.scx-ph .scx-c.off{font-size:28px;border-bottom:0}.scx-ph .scx-c .scx-bar{margin:10px 6px 0}
-.scx-sh{font-size:34px;font-weight:800;margin:36px 40px 0}.scx-sh small{display:block;font-size:26px;font-weight:700;color:var(--x-mut)}
-.scx-ph .scx-g.scx-wk{margin-top:16px}.scx-ph .scx-sh{margin-left:32px;margin-right:32px}.scx-ph .scx-w{padding:12px;border-radius:22px;border-bottom-width:5px}.scx-ph .scx-tank i,.scx-dy .scx-tank i{font-size:30px}.scx-ph .scx-wt{margin-top:10px;padding:4px 0;font-size:24px;line-height:28px}.scx-ph .scx-w .scx-wt{display:flex;flex-direction:column;align-items:center}
 .scx-ph .scx-ft,.scx-dy .scx-ft{flex-direction:column;align-items:flex-start;gap:14px;padding:32px 40px 40px;font-size:26px}.scx-ph .scx-lg,.scx-dy .scx-lg{gap:10px 28px}.scx-ph .scx-lg span,.scx-dy .scx-lg span{gap:12px}.scx-ph .scx-lg i,.scx-dy .scx-lg i{width:36px;height:12px}
 .scx-ph .scx-ft{padding-left:32px;padding-right:32px}
 /* один день 1080×1350 */
-.scx-dy{--bar:16px;--av:76px;--tank:92px}.scx-dy .scx-band{gap:20px;padding:36px 48px 56px}.scx-dy .scx-ft{padding:22px 40px 28px;gap:10px}
+.scx-dy{--bar:16px;--av:76px}.scx-dy .scx-band{gap:20px;padding:36px 40px 56px}.scx-dy .scx-ft{padding:22px 40px 28px;gap:10px}
 .scx-dl{display:flex;flex-direction:column;gap:12px;margin:24px 40px 0;flex:1 0 auto}
 .scx-dp{background:var(--x-card);border-bottom:5px solid var(--x-edge);border-radius:26px;padding:12px 26px;display:flex;align-items:center;gap:24px;flex:1 0 auto;max-height:290px}
-.scx-dp>div{flex:1;min-width:0}.scx-dt{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:38px;line-height:43px;font-weight:800;margin-bottom:10px}.scx-dt small{display:block;font-size:26px;line-height:30px;font-weight:700;color:var(--x-mut)}
+.scx-dp>div{flex:1;min-width:0}.scx-dt{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:38px;line-height:43px;font-weight:800;margin-bottom:10px}.scx-dt small{display:block;font-size:28px;line-height:32px;font-weight:700;color:var(--x-mut)}
 .scx-dt .hh{text-align:right;flex:none;max-width:56%}.scx-dt .hh span{display:block;white-space:nowrap}.scx-dt .hh .xt-note{white-space:normal;color:var(--x-mut)}
-.scx-dl.many{gap:8px}.scx-dl.many .scx-dp{--av:52px;--bar:10px;padding:8px 20px;border-radius:18px}.scx-dl.many .scx-dt{font-size:29px;line-height:33px;margin-bottom:6px}.scx-dl.many .scx-dt small{font-size:22px;line-height:25px}
-.scx-dy .scx-sh{margin-top:24px;display:flex;justify-content:space-between;align-items:center}.scx-dy .scx-w{margin:12px 40px 0;padding:16px 26px 10px 126px;border-radius:26px;border-bottom-width:5px}.scx-dy .scx-sh .scx-wt{font-size:28px;padding:6px 20px}
-.scx-dl.many~.scx-w{padding-left:96px;padding-right:20px}.scx-ax{position:relative;height:32px;font-size:26px;color:var(--x-mut);margin-top:8px}.scx-ax span{position:absolute;top:0;width:100px;margin-left:-50px;text-align:center}.scx-ax span:first-child{margin-left:0;text-align:left}.scx-ax span:last-child{margin-left:-100px;text-align:right}.scx-offl{margin:20px 40px 0;font-size:28px;color:var(--x-mut)}.scx-empty{margin:40px;font-size:34px;color:var(--x-mut)}
+.scx-dl.few .scx-dp{--av:104px;--bar:22px}.scx-dl.few .scx-dt{font-size:46px;line-height:52px;margin-bottom:14px}.scx-dl.few .scx-dt small{font-size:30px;line-height:36px}
+.scx-dl.many{gap:8px}.scx-dl.many .scx-dp{--av:52px;--bar:10px;padding:8px 20px;border-radius:18px}.scx-dl.many .scx-dt{font-size:29px;line-height:33px;margin-bottom:6px}.scx-dl.many .scx-dt small{font-size:26px;line-height:29px}
+.scx-offl{margin:20px 40px 0;font-size:28px;color:var(--x-mut)}.scx-empty{margin:40px;font-size:34px;color:var(--x-mut)}
 /* екран експорту */
 .scx-vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .scx-vc{border:1.5px solid var(--line);border-radius:14px;background:var(--surface);padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:44px;color:var(--fg)}
@@ -10628,13 +10621,13 @@ function respEdit(ws){const w=S.week||{};const pool=respPool();let main=w.respon
     el('div',{class:'btn-pair'},el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'),el('button',{class:'btn',type:'button',onclick:()=>{const h=hrs.value.trim();const hh=h?(normShift(h)||h):'8:00–20:00';
       const days={};[0,1,2,3,4,5,6].forEach(i=>{days[i]=byDay.checked&&rd[i]?rd[i]:null;});closeSheet();
       write(()=>S.db.doc('weeks/'+ws).update({responsibleId:main,responsibleHours:hh,respDays:days}),'Відповідального за об’єкт збережено');}},'Зберегти')));}
-/* SCX:BEGIN — PNG-звіт «Графік змін» («Рівень води»): тиждень-таблиця 2400×1350 (1200×675 × 2), тиждень для телефону 1080×N, один день 1080×1350.
+/* SCX:BEGIN — PNG-звіт «Графік змін»: тиждень-таблиця 2400×1350 (1200×675 × 2), тиждень для телефону 1080×N, один день 1080×1350.
    Окремий прихований DOM фіксованого розміру (не залежить від екрана), кольори — SCX_PAL для світлої й темної теми. Дані графіка не змінюються.
    html2canvas 1.4.1: box-shadow і вбудований <svg> не малюються — об’єм дає нижня грань, хвиля й логотип ідуть як <img>. */
 const SCX_PAL={
- light:{canvas:'#E8F1F0',card:'#FFFFFF',edge:'#C3D6D4',off:'#DCE8E6',track:'#E3ECEB',fg:'#0F2A33',mut:'#4A5F66',headA:'#0F4A51',headB:'#1F6F78',headFg:'#FFFFFF',headMut:'#D6EBE9',now:'#C9E3E0',we:'#8A4B00',water:'#1F6F78',waterFg:'#FFFFFF',dry:'#B86E00',warnBg:'#FFE3B0',warnFg:'#6B4210',
+ light:{canvas:'#E8F1F0',card:'#FFFFFF',edge:'#C3D6D4',off:'#DCE8E6',track:'#E3ECEB',fg:'#0F2A33',mut:'#4A5F66',headA:'#0F4A51',headB:'#1F6F78',headFg:'#FFFFFF',headMut:'#D6EBE9',now:'#C9E3E0',we:'#8A4B00',
   sh:{am:['#1E8F66','#0E6B4A'],pm:['#D9622B','#9A3A12'],full:['#2F6FCB','#1D4F96'],mg:['#7556C4','#4E348F']}},
- dark:{canvas:'#0C1A1F',card:'#1A313A',edge:'#2B4A55',off:'#11232A',track:'#0F2229',fg:'#E6F0EF',mut:'#9DB3B8',headA:'#0F3940',headB:'#1B5A62',headFg:'#FFFFFF',headMut:'#BFE0E0',now:'#173F45',we:'#F3CF92',water:'#5CC3CC',waterFg:'#0C1A1F',dry:'#E0A23C',warnBg:'#4A3512',warnFg:'#F3CF92',
+ dark:{canvas:'#0C1A1F',card:'#1A313A',edge:'#2B4A55',off:'#11232A',track:'#0F2229',fg:'#E6F0EF',mut:'#9DB3B8',headA:'#0F3940',headB:'#1B5A62',headFg:'#FFFFFF',headMut:'#BFE0E0',now:'#173F45',we:'#F3CF92',
   sh:{am:['#4CC495','#7FE0B6'],pm:['#F08A5D','#F6A982'],full:['#6FA8F0','#9CC6F5'],mg:['#A78BF0','#C7B5F5']}}};
 const SCX_TYPE={am:'Ранок',pm:'Вечір',full:'Повний день',mg:'Менеджер'};
 const SCX_GROUPS=[['manager','Менеджери'],['cleaner','Клінери'],['gardener','Садівники']];
@@ -10653,16 +10646,6 @@ function scxData(ws,o){const w=S.week||{};
   return {ws,we:addDays(ws,6),rows,groups,used,clean:rows.filter(r=>r.s.role==='cleaner'||r.s.role==='gardener'),main:w.responsibleId&&staffById(w.responsibleId),hasDays:[0,1,2,3,4,5,6].some(i=>rd[i]||rd[String(i)]),
     hours:w.responsibleHours||'8:00–20:00',tIdx:isThisWeekStart(ws)?todayIdx():-1,total:rows.reduce((a,r)=>a+r.hrs,0)};}
 function isThisWeekStart(ws){return ws===mondayOf(new Date());}
-/* прибирання за день: відрізки 8–20 з кількістю клінерів і садівників; попередження — лише коли немає ранку, вечора або нікого (денна перерва планова) */
-function scxCover(D,i){const cl=x=>Math.max(8,Math.min(20,x));const ppl=D.clean.map(r=>r.days[i].filter(x=>x.h).map(x=>[cl(x.a),cl(x.b)]).filter(([a,b])=>b>a));const iv=ppl.flat();
-  const pts=[...new Set([8,20,...iv.flat()])].sort((a,b)=>a-b);const seg=[];
-  for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],n=ppl.filter(p=>p.some(v=>v[0]<=a&&v[1]>=b)).length,l=seg[seg.length-1];if(l&&l.n===n)l.b=b;else seg.push({a,b,n});}
-  const am=iv.some(v=>v[0]<12),pm=iv.some(v=>v[1]>17);const h=x=>Math.floor(x)+(x%1?':'+pad(Math.round((x%1)*60)):'');
-  seg.forEach(s=>{s.warn=!s.n&&((!am&&s.a===8)||(!pm&&s.b===20));});
-  if((!am||!pm)&&D.clean.some(r=>r.days[i].some(x=>x.t==='note'))){seg.forEach(s=>{s.warn=false;});return {seg,warn:false,txt:['див.','нотатку']};}
-  if(!am||!pm)return {seg,warn:true,txt:!iv.length?['нікого','немає']:am?['немає','вечора']:pm?['немає','ранку']:['лише','вдень']};
-  const g=seg.filter(s=>!s.n).sort((a,b)=>(b.b-b.a)-(a.b-a.a))[0];
-  return {seg,warn:false,txt:!g?['без','перерв']:g.a===8?['початок','о '+h(g.b)]:g.b===20?['кінець','о '+h(g.a)]:['перерва',h(g.a)+'–'+h(g.b)]};}
 function scxVars(th){const P=SCX_PAL[th];const v=[];Object.entries(P).forEach(([k,x])=>{if(k!=='sh')v.push('--x-'+k+':'+x);});
   Object.entries(P.sh).forEach(([k,[b,f]])=>v.push('--x-'+k+':'+b,'--x-'+k+'Fg:'+f));return v.join(';');}
 function scxAv(s,plain){const i=S.staff.findIndex(x=>x.id===s.id);const cols=['#1F6F78','#94591A','#5B6CD9','#267A51','#C2416B','#7B5CC9','#2A6FC0','#B4232A'];
@@ -10670,47 +10653,40 @@ function scxAv(s,plain){const i=S.staff.findIndex(x=>x.id===s.id);const cols=['#
 function scxPos(a,b){const c=x=>(Math.max(8,Math.min(20,x))-8)/12*100;return 'left:'+c(a)+'%;width:'+(c(b)-c(a))+'%';}
 function scxBar(ps){const w=ps.filter(x=>x.h);return w.length?el('div',{class:'scx-bar'},w.map(x=>el('i',{class:'xb-'+x.t,style:scxPos(x.a,x.b)}))):null;}
 function scxCell(ps){return ps.length?el('div',{class:'scx-c n'+ps.length},ps.map(x=>el('span',{class:'xt-'+x.t,text:x.txt})),scxBar(ps)):el('div',{class:'scx-c off',text:'вихідний'});}
-function scxTank(c){return el('div',{class:'scx-tank'},c.seg.map(s=>el('i',{class:s.n?'l'+Math.min(s.n,3):'dry'+(s.warn?' warn':''),style:scxPos(s.a,s.b)},s.n&&s.b-s.a>=2?el('span',{text:String(s.n)}):null)));}
-function scxWt(c){return el('div',{class:'scx-wt'+(c.warn?' warn':'')},el('span',{text:c.txt[0]}),' ',el('span',{text:c.txt[1]}));}
-function scxWater(D,i){const c=scxCover(D,i);return el('div',{class:'scx-w'},scxTank(c),scxWt(c));}
 function scxPer(D){const a=parseYmd(D.ws),b=parseYmd(D.we);return a.getMonth()===b.getMonth()?a.getDate()+' – '+b.getDate()+' '+MON_G[b.getMonth()]+' '+b.getFullYear():a.getDate()+' '+MON_G[a.getMonth()]+' – '+b.getDate()+' '+MON_G[b.getMonth()]+' '+b.getFullYear();}
 function scxHead(o,h1,per,resp,W,wh){const img=s=>'data:image/svg+xml,'+encodeURIComponent(s);const q=W/4;
-  return el('div',{class:'scx-band'},el('div',{class:'scx-br'},el('img',{class:'scx-logo',alt:'',src:img(DL_LOGO_SVG.replace('<svg ','<svg width="224" height="224" '))}),el('div',{},el('div',{class:'scx-h1',text:h1}),el('div',{class:'scx-per',text:per}))),
+  return el('div',{class:'scx-band'},el('div',{class:'scx-br'},el('img',{class:'scx-logo',alt:'',src:img(DL_LOGO_SVG.replace(/<rect[^>]*>/,'').replace('viewBox="0 0 100 100"','width="224" height="224" viewBox="12 12 84 84"'))}),el('div',{},el('div',{class:'scx-h1',text:h1}),el('div',{class:'scx-per',text:per}))),
     resp?el('div',{class:'scx-resp'},resp.s?scxAv(resp.s):null,el('div',{},el('small',{text:resp.l}),el('b',{text:resp.t}))):null,
     el('img',{class:'scx-wave',alt:'',style:'height:'+wh+'px',src:img('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+wh+'" viewBox="0 0 '+W+' 18" preserveAspectRatio="none"><path fill="'+SCX_PAL[o.th].canvas+'" d="M0 10C'+q/3+' 0 '+q*2/3+' 0 '+q+' 10S'+q*5/3+' 20 '+q*2+' 10S'+q*8/3+' 0 '+q*3+' 10S'+q*11/3+' 20 '+W+' 10V18H0Z"/></svg>')}));}
 function scxResp(D){return D.hasDays?{l:'Відповідальні за об’єкт · '+D.hours,t:'по днях, під датою'}:D.main?{s:D.main,l:'Відповідальний за об’єкт',t:D.main.name+' · '+D.hours}:null;}
-function scxFoot(D,used,warn){const me=myStaff();const d=new Date();
+function scxFoot(D,used,sum){const me=myStaff();const d=new Date();
   return el('div',{class:'scx-ft'},el('span',{text:'Сформовано '+dmy(d)+', '+pad(d.getHours())+':'+pad(d.getMinutes())+(me?' · '+me.name:'')}),
-    el('div',{class:'scx-lg'},el('span',{text:'Смужка — день від 8:00 до 20:00'}),used.map(t=>el('span',{},el('i',{class:'xb-'+t}),SCX_TYPE[t])),warn?el('span',{},el('i',{class:'xb-warn'}),'Нікому прибирати'):null));}
-function scxWho(D){return D.clean.some(r=>r.s.role==='gardener')?'клінери й садівники на зміні':'скільки людей на зміні';}
-function scxAnyWarn(D){return D.clean.length>0&&DS.some((_,i)=>scxCover(D,i).warn);}
+    el('div',{class:'scx-lg'},el('span',{text:'Смужка — день від 8:00 до 20:00'}),used.map(t=>el('span',{},el('i',{class:'xb-'+t}),SCX_TYPE[t])),sum?el('span',{text:'Усього годин: '+scxH(sum)}):null));}
 function scxDayHead(D,i){const s=D.hasDays?staffById(respOn(S.week,i)):null;return el('div',{class:'scx-d'+(i>=5?' we':'')},DS[i],el('small',{text:dm(addDays(D.ws,i))}),i===D.tIdx?el('small',{text:'сьогодні'}):null,D.hasDays?el('small',{text:s?s.name:'—'}):null);}
 /* --- 1. Тиждень, таблиця 1200×675 (×2) --- */
-function scxWeekTable(D,o){const wat=D.clean.length>0;
-  const fit=dn=>Math.floor((675-(dn?84:104)-8-42-(D.hasDays?14:0)-(D.tIdx>=0?14:0)-(dn?0:D.groups.filter(g=>g.n).length*22)-(wat?(dn?66:112):0)-38)/Math.max(1,D.rows.length));
-  const dense=fit(false)<66,row=Math.max(42,Math.min(112,fit(dense)));const lbl=g=>g.n&&!dense;
+function scxWeekTable(D,o){const free=dn=>675-(dn?84:104)-8-42-(D.hasDays?14:0)-(D.tIdx>=0?14:0)-(dn?0:D.groups.filter(g=>g.n).length*22)-38,fit=dn=>Math.floor(free(dn)/Math.max(1,D.rows.length));
+  /* чи вмістяться клітинки: l — висота рядка тексту, b — смужка; примітка переноситься приблизно по 11 знаків */
+  const fits=(row,l,b)=>D.rows.reduce((a,r)=>a+Math.max(row,...r.days.map(ps=>ps.reduce((n,x)=>n+(x.h?1:Math.ceil(x.txt.length/11)),0)*l+(ps.some(x=>x.h)?b:0)+17)),0)<=free(false);
+  const dense=fit(false)<66||!fits(Math.min(112,fit(false)),18,13),row=Math.max(42,Math.min(112,fit(dense)));const lbl=g=>g.n&&!dense;
   const g=el('div',{class:'scx-g',style:'grid-template-columns:172px repeat(7,minmax(0,1fr))'+(o.hrs?' 60px':'')},D.tIdx>=0?el('div',{class:'scx-now',style:'grid-column:'+(D.tIdx+2)+'/'+(D.tIdx+3)}):null,
     el('div'),DS.map((_,i)=>scxDayHead(D,i)),o.hrs?el('div',{class:'scx-hr h',text:'Годин'}):null,
-    D.groups.flatMap(gr=>[lbl(gr)?el('div',{class:'scx-gl',text:gr.n}):null,...gr.rows.flatMap(r=>[el('div',{class:'scx-n'},scxAv(r.s),el('span',{},r.s.name,lbl(gr)?null:el('small',{text:roleName(r.s.role)||''}))),
-      ...(r.empty?[el('div',{class:'scx-c off',style:'grid-column:span 7',text:'немає змін цього тижня'})]:r.days.map(scxCell)),o.hrs?el('div',{class:'scx-hr',text:scxH(r.hrs)}):null])]),
-    wat?[el('div',{class:'scx-n'},el('span',{},'Прибирання',el('small',{text:scxWho(D)}))),...DS.map((_,i)=>scxWater(D,i)),o.hrs?el('div',{class:'scx-hr sum'},el('small',{text:'усього'}),el('span',{text:scxH(D.total)})):null]:null);
-  return el('div',{class:'scx scx-tbl'+(dense?' dense'+(row>=72?' roomy':''):''),style:scxVars(o.th)+';--row:'+row+'px'},scxHead(o,'Графік змін','Duck’s Lake · '+scxPer(D),scxResp(D),1200,18),g,scxFoot(D,D.used,scxAnyWarn(D)));}
+    D.groups.flatMap(gr=>[lbl(gr)?el('div',{class:'scx-gl',text:gr.n}):null,...gr.rows.flatMap(r=>[el('div',{class:'scx-n'+(/[^\s-]{14}/.test(r.s.name)?' long':'')},scxAv(r.s),el('span',{},r.s.name,lbl(gr)?null:el('small',{text:roleName(r.s.role)||''}))),
+      ...(r.empty?[el('div',{class:'scx-c off',style:'grid-column:span 7',text:'немає змін цього тижня'})]:r.days.map(scxCell)),o.hrs?el('div',{class:'scx-hr',text:scxH(r.hrs)}):null])]));
+  return el('div',{class:'scx scx-tbl'+(dense?' dense'+(row>=72?' roomy':''):row>=80&&fits(row,21,18)?' big':''),style:scxVars(o.th)+';--row:'+row+'px'},scxHead(o,'Графік змін','Duck’s Lake · '+scxPer(D),scxResp(D),1200,18),g,scxFoot(D,D.used,o.hrs&&D.total));}
 /* --- 2. Тиждень для телефону 1080×N: дні вниз, люди вбік (до 4 у блоці), клінери першими --- */
 function scxWeekPhone(D,o){const ppl=[...D.clean,...D.rows.filter(r=>!D.clean.includes(r))];const size=Math.ceil(ppl.length/Math.ceil(ppl.length/4))||1;const blocks=[];
   for(let k=0;k<ppl.length;k+=size){const b=ppl.slice(k,k+size);blocks.push(el('div',{class:'scx-g',style:'grid-template-columns:'+(D.hasDays?136:112)+'px repeat('+size+',minmax(0,1fr))'},el('div'),
-    [...Array(size)].map((_,j)=>b[j]?el('div',{class:'scx-n'},scxAv(b[j].s),el('span',{},b[j].s.name,el('small',{text:roleName(b[j].s.role)||''}))):el('div')),
+    [...Array(size)].map((_,j)=>b[j]?el('div',{class:'scx-n'},scxAv(b[j].s),el('span',{style:'font-size:'+Math.min(32,Math.floor(340/Math.max(1,...(b[j].s.name.match(/[^\s-]+-?/g)||[]).map(w=>w.length))))+'px'},b[j].s.name,el('small',{text:roleName(b[j].s.role)||''}))):el('div')),
     DS.flatMap((_,i)=>[i===D.tIdx?el('div',{class:'scx-now',style:'grid-row:'+(i+2)+'/'+(i+3)+';grid-column:1/-1'}):null,scxDayHead(D,i),...[...Array(size)].map((_,j)=>b[j]?scxCell(b[j].days[i]):el('div'))])));}
   return el('div',{class:'scx scx-ph',style:scxVars(o.th)},scxHead(o,'Графік змін',scxPer(D),scxResp(D),1080,30),blocks.length?blocks:el('div',{class:'scx-empty',text:'У графіку ще немає людей'}),
-    D.clean.length?[el('div',{class:'scx-sh'},'Прибирання',el('small',{text:scxWho(D)+', з 8:00 до 20:00'})),el('div',{class:'scx-g scx-wk',style:'grid-template-columns:repeat(7,minmax(0,1fr))'},DS.map((d,i)=>el('div',{class:'scx-d'+(i>=5?' we':''),text:d})),DS.map((_,i)=>scxWater(D,i)))]:null,
-    scxFoot(D,D.used,scxAnyWarn(D)));}
+    scxFoot(D,D.used));}
 /* --- 3. Один день 1080×1350 --- */
 function scxDay(D,o,i){const st=r=>{const x=r.days[i].find(x=>x.h);return x?x.a:99;};const on=D.rows.filter(r=>r.days[i].length).sort((a,b)=>st(a)-st(b)),off=D.rows.filter(r=>!r.days[i].length);
-  const resp=staffById(respOn(S.week,i));const d=parseYmd(addDays(D.ws,i));const c=scxCover(D,i);
+  const resp=staffById(respOn(S.week,i));const d=parseYmd(addDays(D.ws,i));
   return el('div',{class:'scx scx-dy',style:scxVars(o.th)},scxHead(o,SCX_DAYF[i]+', '+d.getDate()+' '+MON_G[d.getMonth()],i===D.tIdx?'Сьогодні на зміні':'На зміні',resp?{s:resp,l:'Відповідальний за об’єкт',t:resp.name+' · '+D.hours}:null,1080,30),
-    on.length?el('div',{class:'scx-dl'+(on.length>4?' many':'')},on.map(r=>el('div',{class:'scx-dp'},scxAv(r.s),el('div',{},el('div',{class:'scx-dt'},el('div',{},r.s.name,el('small',{text:roleName(r.s.role)||''})),el('div',{class:'hh'},r.days[i].map(x=>el('span',{class:'xt-'+x.t,text:x.txt})))),scxBar(r.days[i]))))):el('div',{class:'scx-empty',text:'У цей день ніхто не працює'}),
+    on.length?el('div',{class:'scx-dl'+(on.length>5?' many':on.length<5?' few':'')},on.map(r=>el('div',{class:'scx-dp'},scxAv(r.s),el('div',{},el('div',{class:'scx-dt'},el('div',{},r.s.name,el('small',{text:roleName(r.s.role)||''})),el('div',{class:'hh'},r.days[i].map(x=>el('span',{class:'xt-'+x.t,text:x.txt})))),scxBar(r.days[i]))))):el('div',{class:'scx-empty',text:'У цей день ніхто не працює'}),
     off.length?el('div',{class:'scx-offl',text:'Вихідні: '+off.map(r=>r.s.name).join(', ')}):null,
-    D.clean.length?[el('div',{class:'scx-sh'},el('div',{},'Прибирання',el('small',{text:scxWho(D)})),scxWt(c)),el('div',{class:'scx-w'},scxTank(c),el('div',{class:'scx-ax'},[8,12,16,20].map(t=>el('span',{style:'left:'+(t-8)/12*100+'%',text:t+':00'}))))]:null,
-    scxFoot(D,D.used.filter(t=>on.some(r=>r.days[i].some(x=>x.t===t))),D.clean.length>0&&c.warn));}
+    scxFoot(D,D.used.filter(t=>on.some(r=>r.days[i].some(x=>x.t===t)))));}
 const SCX_VAR={table:{n:'Тиждень — таблиця',d:'2400×1350 · ПК, друк',W:1200,H:675,sc:2,sfx:''},phone:{n:'Тиждень — для телефону',d:'1080 px · Telegram, Viber',W:1080,H:0,sc:1,sfx:'_телефон'},day:{n:'Один день',d:'1080×1350 · хто сьогодні на зміні',W:1080,H:1350,sc:1,sfx:''}};
 function scxBuild(ws,o){const D=scxData(ws,o);return o.v==='phone'?scxWeekPhone(D,o):o.v==='day'?scxDay(D,o,o.day):scxWeekTable(D,o);}
 function scxName(ws,o){const we=addDays(ws,6);if(o.v==='day')return 'Графік_DucksLake_'+DS[o.day]+'_'+dm(addDays(ws,o.day))+'.png';return 'Графік_DucksLake_'+dm(ws)+'–'+dm(we)+'.'+we.slice(0,4)+SCX_VAR[o.v].sfx+'.png';}

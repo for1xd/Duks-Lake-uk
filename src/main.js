@@ -47,7 +47,7 @@ import './42-oblik-roboty-za-den-facility-kozhen-vede.js';
 import './43-word-oblik-roboty-za-misiats.js';
 import './44-today.js';
 import './45-schedule.js';
-import './46-png-zvit-hrafik-zmin-riven-vody-tyzhden.js';
+import './46-png-zvit-hrafik-zmin-tyzhden-tablytsia-2.js';
 import './47-hrafik-shvydke-zapovnennia-penzlyk-foto.js';
 import './48-tasks.js';
 import './49-ios-style-date-time-pickers-for-mouse-tr.js';
