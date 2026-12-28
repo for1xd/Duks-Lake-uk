@@ -132,6 +132,13 @@ function applyV2(){document.documentElement.classList.toggle('v2',v2On());}
 /* Graphite Glass — основний дизайн для всіх (клас html.gg); у меню «Вигляд» кожен може повернути старий у своєму браузері (dl.gg='0') */
 function ggOn(){return true;}/* Graphite — єдиний дизайн (світла й темна теми) */
 function applyGG(){document.documentElement.classList.toggle('gg',ggOn());}
+/* Рідке скло: блік іде за курсором (на телефоні стає під палець), натиск видно й від короткого дотику */
+{const K='button,.btn,a.card',fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let b=null,t=0;
+ const at=e=>{const x=e.target.closest&&e.target.closest(K);if(!x)return null;const r=x.getBoundingClientRect();x.style.setProperty('--mx',Math.round(e.clientX-r.left)+'px');x.style.setProperty('--my',Math.round(e.clientY-r.top)+'px');return x;};
+ if(fine)addEventListener('pointermove',at,{passive:true});
+ addEventListener('pointerdown',e=>{if(e.button)return;if(b)b.classList.remove('tysk');b=at(e);t=performance.now();if(b)b.classList.add('tysk');},{passive:true});
+ const up=()=>{const x=b;b=null;if(x)setTimeout(()=>x.classList.remove('tysk'),Math.max(0,150-(performance.now()-t)));};
+ addEventListener('pointerup',up,{passive:true});addEventListener('pointercancel',up,{passive:true});}
 function toggleGG(){const on=!ggOn();try{localStorage.setItem('dl.gg',on?'1':'0');if(on)localStorage.setItem('dl.v2','0');}catch(e){}applyV2();applyGG();closeMenu();render();requestAnimationFrame(placeInd);toast(on?'Увімкнено новий дизайн':'Повернуто старий дизайн — лише в цьому браузері');}
 function ggBtn(){return el('button',{type:'button',role:'menuitem',onclick:toggleGG},svg('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/>'),el('span',{class:'grow',text:ggOn()?'Повернути старий дизайн':'Увімкнути новий дизайн'}));}
 function toggleV2(){const on=!v2On();try{localStorage.setItem('dl.v2',on?'1':'0');}catch(e){}applyV2();applyGG();closeMenu();render();requestAnimationFrame(placeInd);toast(on?'Новий дизайн увімкнено — бачите лише ви':'Повернуто поточний дизайн');}

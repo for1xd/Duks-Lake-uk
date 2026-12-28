@@ -4000,43 +4000,51 @@ html body :is(.uk-tile,button.card,a.card,.pcard)::after{content:"";display:bloc
 .pk.wl-rep{width:100%;justify-content:flex-start;text-align:left;border-radius:14px;padding:8px 12px}
 /* ===== Graphite Glass (тест для Dev): вмикається класом html.gg; токени перевизначають наявні змінні, логіка не змінюється.
    Теми дзеркальні: ті самі правила, різні лише значення токенів нижче (темний блок продубльовано для media і data-theme — правити обидва). ===== */
-html.gg.gg{--bg:#E3E8EC;--surface:#F3F6F8;--surface-2:#E7EBEF;--fg:#1C232B;--muted:#3E4953;--line:rgba(28,35,43,.14);
-  --accent:#2F4353;--accent-fg:#FFFFFF;--gg-focus:#2F4353;--accent-soft:rgba(62,85,102,.14);--accent-ink:#2C3E4B;--ok:#2F7D5B;--warn:#A83A31;--amber:#B07A1F;--warn-soft:rgba(184,68,58,.12);--ok-soft:rgba(47,125,91,.12);--amber-soft:rgba(176,122,31,.14);--amber-ink:#7A5212;
-  --mgr:rgba(28,35,43,.10);--mgr-fg:#1C232B;--gg-tint:rgba(28,35,43,.07);--gg-ic-mix:78%;--gg-btn-bg:#5E6F7F;--gg-btn-fg:#FFFFFF;--gg-danger-bg:#F1E0DF;--gg-badge:#B8443A;
-  --gg-bg:linear-gradient(135deg,#EEF1F4 0%,#CFD7DE 50%,#AEB9C3 100%);--gg-surf:linear-gradient(160deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.55) 55%,rgba(255,255,255,.42) 100%);
-  --gg-rim:rgba(255,255,255,.60);--gg-rimd:rgba(28,35,43,.16);--gg-rim-soft:rgba(255,255,255,.90);--gg-field-rim:rgba(28,35,43,.60);--gg-hi:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));--gg-btn-hi:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));
-  --gg-out:0 1px 2px rgba(28,35,43,.12),0 12px 32px -8px rgba(28,35,43,.22);--gg-in:inset 0 1px 0 var(--gg-rim-soft),inset 0 -1px 0 rgba(28,35,43,.08);--gg-label:#3E4953;
-  --gg-drop:0 6px 14px -6px rgba(28,35,43,.35);--gg-press:inset 0 2px 6px rgba(28,35,43,.22);--gg-well:inset 0 2px 5px rgba(28,35,43,.12);--gg-lift:0 2px 6px rgba(28,35,43,.18);--gg-txt-sh:0 1px 1px rgba(0,0,0,.18);
-  --hw-ring:rgba(28,35,43,.16);--hw-glow:rgba(62,85,102,.16);--gg-hero-a:#FAFBFC;--gg-hero-b:#C3CCD4;--gg-hero:linear-gradient(160deg,var(--gg-hero-a) 0%,#DEE4E9 50%,var(--gg-hero-b) 100%);--gg-hero-fg:#1C232B;--gg-hero-sub:rgba(28,35,43,.80);--gg-hero-chip:rgba(28,35,43,.08);--gg-hero-bar:rgba(28,35,43,.14);--gg-hero-fill:linear-gradient(90deg,#3E5566,#7A91A3);
-  --gg-sheet:linear-gradient(160deg,#F5F7F9,#DCE2E7);--gg-dim:rgba(20,28,36,.45);--gg-menu-shadow:-12px 0 32px rgba(28,35,43,.28);--gg-sheet-shadow:0 -10px 40px rgba(28,35,43,.25);
-  --shadow:var(--gg-out);--app-grad:var(--gg-bg);color-scheme:light}
-@media (prefers-color-scheme:dark){html.gg.gg:not([data-theme="light"]){--bg:#1A2129;--surface:#2A3039;--surface-2:rgba(0,0,0,.22);--fg:#E8EDF1;--muted:#C4CDD5;--line:rgba(255,255,255,.12);
-  --accent:#7E95A8;--accent-fg:#0F1A22;--gg-focus:#B4C7D5;--accent-soft:rgba(159,182,199,.18);--accent-ink:#D3E0EA;--ok:#6CC59B;--warn:#EF8A7F;--amber:#E2B05A;--warn-soft:rgba(239,138,127,.16);--ok-soft:rgba(108,197,155,.16);--amber-soft:rgba(226,176,90,.18);--amber-ink:#F0CB8A;
-  --mgr:rgba(255,255,255,.12);--mgr-fg:#E8EDF1;--gg-tint:rgba(255,255,255,.10);--gg-ic-mix:55%;--gg-btn-bg:#3E5466;--gg-btn-fg:#F1F4F7;--gg-danger-bg:#3E1C1F;--gg-badge:#C8463C;
-  --gg-bg:linear-gradient(135deg,#121A22 0%,#2B3540 50%,#3A4651 100%);--gg-surf:linear-gradient(160deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.03) 100%);
-  --gg-rim:rgba(255,255,255,.10);--gg-rimd:rgba(0,0,0,.2);--gg-rim-soft:rgba(255,255,255,.18);--gg-field-rim:rgba(255,255,255,.40);--gg-hi:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0));--gg-btn-hi:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0));
-  --gg-out:0 1px 2px rgba(0,0,0,.15),0 12px 32px -8px rgba(0,0,0,.35);--gg-in:inset 0 1px 0 var(--gg-rim-soft),inset 0 -1px 0 rgba(0,0,0,.18);--gg-label:#E0E6EB;
-  --gg-drop:0 6px 14px -6px rgba(0,0,0,.50);--gg-press:inset 0 2px 6px rgba(0,0,0,.35);--gg-well:inset 0 2px 5px rgba(0,0,0,.30);--gg-lift:0 2px 6px rgba(0,0,0,.30);--gg-txt-sh:0 1px 1px rgba(0,0,0,.25);
-  --hw-ring:rgba(255,255,255,.15);--hw-glow:rgba(191,240,243,.28);--gg-hero-a:#3A4550;--gg-hero-b:#1B222A;--gg-hero:linear-gradient(160deg,var(--gg-hero-a) 0%,#262E37 55%,var(--gg-hero-b) 100%);--gg-hero-fg:#F1F4F7;--gg-hero-sub:rgba(241,244,247,.74);--gg-hero-chip:rgba(255,255,255,.10);--gg-hero-bar:rgba(255,255,255,.16);--gg-hero-fill:linear-gradient(90deg,#9FB6C7,#E8EDF1);
-  --gg-sheet:linear-gradient(160deg,#323A44,#1E252D);--gg-dim:rgba(8,12,16,.65);--gg-menu-shadow:-16px 0 48px rgba(0,0,0,.55);--gg-sheet-shadow:0 -10px 40px rgba(0,0,0,.40);color-scheme:dark}}
-html.gg.gg[data-theme="dark"]{--bg:#1A2129;--surface:#2A3039;--surface-2:rgba(0,0,0,.22);--fg:#E8EDF1;--muted:#C4CDD5;--line:rgba(255,255,255,.12);
-  --accent:#7E95A8;--accent-fg:#0F1A22;--gg-focus:#B4C7D5;--accent-soft:rgba(159,182,199,.18);--accent-ink:#D3E0EA;--ok:#6CC59B;--warn:#EF8A7F;--amber:#E2B05A;--warn-soft:rgba(239,138,127,.16);--ok-soft:rgba(108,197,155,.16);--amber-soft:rgba(226,176,90,.18);--amber-ink:#F0CB8A;
-  --mgr:rgba(255,255,255,.12);--mgr-fg:#E8EDF1;--gg-tint:rgba(255,255,255,.10);--gg-ic-mix:55%;--gg-btn-bg:#3E5466;--gg-btn-fg:#F1F4F7;--gg-danger-bg:#3E1C1F;--gg-badge:#C8463C;
-  --gg-bg:linear-gradient(135deg,#121A22 0%,#2B3540 50%,#3A4651 100%);--gg-surf:linear-gradient(160deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.03) 100%);
-  --gg-rim:rgba(255,255,255,.10);--gg-rimd:rgba(0,0,0,.2);--gg-rim-soft:rgba(255,255,255,.18);--gg-field-rim:rgba(255,255,255,.40);--gg-hi:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0));--gg-btn-hi:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0));
-  --gg-out:0 1px 2px rgba(0,0,0,.15),0 12px 32px -8px rgba(0,0,0,.35);--gg-in:inset 0 1px 0 var(--gg-rim-soft),inset 0 -1px 0 rgba(0,0,0,.18);--gg-label:#E0E6EB;
-  --gg-drop:0 6px 14px -6px rgba(0,0,0,.50);--gg-press:inset 0 2px 6px rgba(0,0,0,.35);--gg-well:inset 0 2px 5px rgba(0,0,0,.30);--gg-lift:0 2px 6px rgba(0,0,0,.30);--gg-txt-sh:0 1px 1px rgba(0,0,0,.25);
-  --hw-ring:rgba(255,255,255,.15);--hw-glow:rgba(191,240,243,.28);--gg-hero-a:#3A4550;--gg-hero-b:#1B222A;--gg-hero:linear-gradient(160deg,var(--gg-hero-a) 0%,#262E37 55%,var(--gg-hero-b) 100%);--gg-hero-fg:#F1F4F7;--gg-hero-sub:rgba(241,244,247,.74);--gg-hero-chip:rgba(255,255,255,.10);--gg-hero-bar:rgba(255,255,255,.16);--gg-hero-fill:linear-gradient(90deg,#9FB6C7,#E8EDF1);
-  --gg-sheet:linear-gradient(160deg,#323A44,#1E252D);--gg-dim:rgba(8,12,16,.65);--gg-menu-shadow:-16px 0 48px rgba(0,0,0,.55);--gg-sheet-shadow:0 -10px 40px rgba(0,0,0,.40);color-scheme:dark}
-html.gg body,html.gg #scroller{background:var(--gg-bg) fixed!important}
+html.gg.gg{--bg:#D6E1E5;--surface:#F1F5F6;--surface-2:#E1E9EC;--fg:#1C232B;--muted:#35424C;--line:rgba(28,35,43,.14);
+  --accent:#2F4353;--accent-fg:#FFFFFF;--gg-focus:#2F4353;--accent-soft:rgba(62,85,102,.14);--accent-ink:#2C3E4B;--ok:#1F6044;--warn:#9A332B;--amber:#B07A1F;--warn-soft:rgba(184,68,58,.12);--ok-soft:rgba(47,125,91,.12);--amber-soft:rgba(176,122,31,.14);--amber-ink:#6F4A10;
+  --mgr:rgba(28,35,43,.10);--mgr-fg:#1C232B;--gg-tint:rgba(28,35,43,.07);--gg-ic-mix:78%;--gg-btn-bg:#465564;--gg-btn-fg:#FFFFFF;--gg-badge:#B8443A;
+  --gg-bg:radial-gradient(130% 90% at 100% 0%,rgba(255,255,255,.24),rgba(255,255,255,.1) 45%,transparent 100%),radial-gradient(150% 90% at 0% 100%,rgba(120,180,188,.3),rgba(120,180,188,.12) 48%,transparent 100%),linear-gradient(160deg,#DDE3E8 0%,#CFDCE1 32%,#BBD1D7 66%,#9DBDC4 100%);--gg-surf:linear-gradient(160deg,rgba(255,255,255,.84),rgba(250,251,252,.6));
+  --gg-rimd:rgba(28,35,43,.16);--gg-rim-soft:rgba(255,255,255,.90);--gg-field-rim:rgba(28,35,43,.60);--gg-hi:linear-gradient(135deg,rgba(255,255,255,.5),transparent 36%);--gg-btn-hi:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0));
+  --gg-out:0 1px 2px rgba(28,35,43,.12),0 16px 34px -18px rgba(28,35,43,.46);--gg-in:inset 0 0 0 1px rgba(255,255,255,.72),inset 0 1px 0 #fff,inset 0 -12px 20px -16px rgba(62,76,88,.22);--gg-label:#3E4953;
+  --gg-well:inset 0 2px 5px rgba(28,35,43,.12);--gg-lift:0 2px 6px rgba(28,35,43,.18);
+  --hw-ring:rgba(28,35,43,.16);--hw-glow:rgba(62,85,102,.16);--gg-hero-a:#F8FAFB;--gg-hero-b:#B9CCD1;--gg-hero:linear-gradient(160deg,var(--gg-hero-a) 0%,#DCE6E9 50%,var(--gg-hero-b) 100%);--gg-hero-fg:#1C232B;--gg-hero-sub:rgba(28,35,43,.80);--gg-hero-chip:rgba(28,35,43,.08);--gg-hero-bar:rgba(28,35,43,.14);--gg-hero-fill:linear-gradient(90deg,#3E5566,#7A91A3);
+  --gg-sheet:linear-gradient(160deg,#F5F8F9,#D8E3E6);--gg-dim:rgba(20,28,36,.45);--gg-menu-shadow:-12px 0 32px rgba(28,35,43,.28);--gg-sheet-shadow:0 -10px 40px rgba(28,35,43,.25);
+  --shadow:var(--gg-out);--app-grad:var(--gg-bg);color-scheme:light;
+  /* рідке скло: lg-1/2 головна кнопка, q звичайна, d небезпечна, s обране, c чип */
+  --lg-1:rgba(44,58,70,.95);--lg-2:rgba(32,42,51,.94);--lg-fg:#FFFFFF;--lg-blik:rgba(255,255,255,.2);--lg-sheen:rgba(255,255,255,.06);--lg-sh:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -12px 18px -12px rgba(255,255,255,.2),0 0 0 1px rgba(26,33,41,.3),0 14px 24px -12px rgba(26,33,41,.62);--lg-sh-h:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -12px 18px -12px rgba(255,255,255,.3),0 0 0 1px rgba(26,33,41,.65),0 18px 30px -12px rgba(26,33,41,.72);--lg-q1:rgba(255,255,255,.88);--lg-q2:rgba(244,246,248,.56);--lg-q-blik:rgba(160,173,184,.24);--lg-q-sh:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(28,35,43,.17),0 8px 14px -8px rgba(28,35,43,.42);--lg-q-sh-h:inset 0 0 0 1px #fff,0 0 0 1px rgba(28,35,43,.38),0 12px 20px -8px rgba(28,35,43,.48);--lg-d1:rgba(255,244,242,.96);--lg-d2:rgba(253,235,232,.95);--lg-s1:#D9E1E5;--lg-s2:#C2CED4;--lg-s-sh:inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 1px rgba(28,35,43,.55),0 8px 14px -10px rgba(28,35,43,.6);--gg-late:#9A332B;--gg-ms:rgba(62,85,102,.14);--gg-ms-pm:var(--amber-soft);--lg-c-sh:inset 0 0 0 1px rgba(255,255,255,.75),0 0 0 1px var(--gg-rimd),0 4px 8px -6px rgba(28,35,43,.3);--gg-surf-in:var(--gg-surf);--lg-float:rgba(241,245,246,.95);--lg-press:inset 0 2px 7px rgba(9,11,13,.32),0 0 0 1px var(--gg-rimd)}
+@media (prefers-color-scheme:dark){html.gg.gg:not([data-theme="light"]){--bg:#17232A;--surface:#26353C;--surface-2:rgba(0,0,0,.22);--fg:#E8EDF1;--muted:#CAD3DA;--line:rgba(255,255,255,.12);
+  --accent:#7E95A8;--accent-fg:#0F1A22;--gg-focus:#B4C7D5;--accent-soft:rgba(159,182,199,.14);--accent-ink:#D3E0EA;--ok:#8AD7B0;--warn:#F7B3AA;--amber:#EBC27A;--warn-soft:rgba(60,20,22,.55);--ok-soft:rgba(108,197,155,.10);--amber-soft:rgba(226,176,90,.12);--amber-ink:#F0CB8A;
+  --mgr:rgba(255,255,255,.12);--mgr-fg:#E8EDF1;--gg-tint:rgba(255,255,255,.10);--gg-ic-mix:55%;--gg-btn-bg:#3E5466;--gg-btn-fg:#F1F4F7;--gg-badge:#C8463C;
+  --gg-bg:linear-gradient(160deg,#141B22 0%,#17272E 34%,#1A3138 68%,#1D383F 100%);--gg-surf:linear-gradient(160deg,rgba(214,222,229,.08),rgba(214,222,229,.05));
+  --gg-rimd:rgba(0,0,0,.26);--gg-rim-soft:rgba(255,255,255,.18);--gg-field-rim:rgba(255,255,255,.55);--gg-hi:linear-gradient(135deg,rgba(255,255,255,.04),transparent 36%);--gg-btn-hi:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));
+  --gg-out:0 1px 2px rgba(0,0,0,.22),0 16px 34px -18px rgba(9,11,13,.88);--gg-in:inset 1px 1px 0 rgba(232,237,241,.19),inset -1px -1px 0 rgba(232,237,241,.08);--gg-label:#E0E6EB;
+  --gg-well:inset 0 2px 5px rgba(0,0,0,.30);--gg-lift:0 2px 6px rgba(0,0,0,.30);
+  --hw-ring:rgba(255,255,255,.15);--hw-glow:rgba(191,240,243,.28);--gg-hero-a:#35474F;--gg-hero-b:#18232A;--gg-hero:linear-gradient(160deg,var(--gg-hero-a) 0%,#233239 55%,var(--gg-hero-b) 100%);--gg-hero-fg:#F1F4F7;--gg-hero-sub:rgba(241,244,247,.74);--gg-hero-chip:rgba(255,255,255,.10);--gg-hero-bar:rgba(255,255,255,.16);--gg-hero-fill:linear-gradient(90deg,#9FB6C7,#E8EDF1);
+  --gg-sheet:linear-gradient(160deg,#2A3B42,#18232A);--gg-dim:rgba(8,12,16,.65);--gg-menu-shadow:-16px 0 48px rgba(0,0,0,.55);--gg-sheet-shadow:0 -10px 40px rgba(0,0,0,.40);color-scheme:dark;
+  /* рідке скло: lg-1/2 головна кнопка, q звичайна, d небезпечна, s обране, c чип */
+  --lg-1:rgba(230,234,238,.95);--lg-2:rgba(164,177,188,.92);--lg-fg:#1A2129;--lg-blik:rgba(255,255,255,.45);--lg-sheen:rgba(255,255,255,.04);--lg-sh:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.7),0 14px 24px -12px rgba(9,11,13,.82);--lg-sh-h:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 1px 0 #fff,0 18px 30px -12px rgba(9,11,13,.92);--lg-q1:rgba(232,237,241,.08);--lg-q2:rgba(232,237,241,.05);--lg-q-blik:rgba(214,222,229,.06);--lg-q-sh:inset 1.5px 1.5px 1px -.5px rgba(240,243,246,.44),inset -1px -1px 1px rgba(240,243,246,.19),0 6px 10px -3px rgba(9,11,13,.42);--lg-q-sh-h:inset 1.5px 1.5px 1px -.5px rgba(240,243,246,.7),inset -1px -1px 1px rgba(240,243,246,.34),0 10px 16px -4px rgba(9,11,13,.56);--lg-d1:rgba(66,18,22,.9);--lg-d2:rgba(52,14,19,.88);--lg-s1:rgba(220,227,233,.26);--lg-s2:rgba(190,203,212,.19);--lg-s-sh:inset 0 0 0 1px rgba(226,232,237,.40),0 8px 14px -10px rgba(9,11,13,.82);--gg-late:#F7B3AA;--gg-ms:rgba(8,14,18,.24);--gg-ms-pm:linear-gradient(rgba(226,176,90,.10),rgba(226,176,90,.10)),rgba(8,14,18,.24);--lg-c-sh:inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 1px var(--gg-rimd),0 4px 8px -6px rgba(0,0,0,.3);--gg-surf-in:linear-gradient(160deg,rgba(214,222,229,.04),rgba(214,222,229,.02));--lg-float:rgba(38,53,60,.95);--lg-press:inset 0 2px 7px rgba(9,11,13,.5),0 0 0 1px var(--gg-rimd)}}
+html.gg.gg[data-theme="dark"]{--bg:#17232A;--surface:#26353C;--surface-2:rgba(0,0,0,.22);--fg:#E8EDF1;--muted:#CAD3DA;--line:rgba(255,255,255,.12);
+  --accent:#7E95A8;--accent-fg:#0F1A22;--gg-focus:#B4C7D5;--accent-soft:rgba(159,182,199,.14);--accent-ink:#D3E0EA;--ok:#8AD7B0;--warn:#F7B3AA;--amber:#EBC27A;--warn-soft:rgba(60,20,22,.55);--ok-soft:rgba(108,197,155,.10);--amber-soft:rgba(226,176,90,.12);--amber-ink:#F0CB8A;
+  --mgr:rgba(255,255,255,.12);--mgr-fg:#E8EDF1;--gg-tint:rgba(255,255,255,.10);--gg-ic-mix:55%;--gg-btn-bg:#3E5466;--gg-btn-fg:#F1F4F7;--gg-badge:#C8463C;
+  --gg-bg:linear-gradient(160deg,#141B22 0%,#17272E 34%,#1A3138 68%,#1D383F 100%);--gg-surf:linear-gradient(160deg,rgba(214,222,229,.08),rgba(214,222,229,.05));
+  --gg-rimd:rgba(0,0,0,.26);--gg-rim-soft:rgba(255,255,255,.18);--gg-field-rim:rgba(255,255,255,.55);--gg-hi:linear-gradient(135deg,rgba(255,255,255,.04),transparent 36%);--gg-btn-hi:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));
+  --gg-out:0 1px 2px rgba(0,0,0,.22),0 16px 34px -18px rgba(9,11,13,.88);--gg-in:inset 1px 1px 0 rgba(232,237,241,.19),inset -1px -1px 0 rgba(232,237,241,.08);--gg-label:#E0E6EB;
+  --gg-well:inset 0 2px 5px rgba(0,0,0,.30);--gg-lift:0 2px 6px rgba(0,0,0,.30);
+  --hw-ring:rgba(255,255,255,.15);--hw-glow:rgba(191,240,243,.28);--gg-hero-a:#35474F;--gg-hero-b:#18232A;--gg-hero:linear-gradient(160deg,var(--gg-hero-a) 0%,#233239 55%,var(--gg-hero-b) 100%);--gg-hero-fg:#F1F4F7;--gg-hero-sub:rgba(241,244,247,.74);--gg-hero-chip:rgba(255,255,255,.10);--gg-hero-bar:rgba(255,255,255,.16);--gg-hero-fill:linear-gradient(90deg,#9FB6C7,#E8EDF1);
+  --gg-sheet:linear-gradient(160deg,#2A3B42,#18232A);--gg-dim:rgba(8,12,16,.65);--gg-menu-shadow:-16px 0 48px rgba(0,0,0,.55);--gg-sheet-shadow:0 -10px 40px rgba(0,0,0,.40);color-scheme:dark;
+  /* рідке скло: lg-1/2 головна кнопка, q звичайна, d небезпечна, s обране, c чип */
+  --lg-1:rgba(230,234,238,.95);--lg-2:rgba(164,177,188,.92);--lg-fg:#1A2129;--lg-blik:rgba(255,255,255,.45);--lg-sheen:rgba(255,255,255,.04);--lg-sh:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.7),0 14px 24px -12px rgba(9,11,13,.82);--lg-sh-h:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 1px 0 #fff,0 18px 30px -12px rgba(9,11,13,.92);--lg-q1:rgba(232,237,241,.08);--lg-q2:rgba(232,237,241,.05);--lg-q-blik:rgba(214,222,229,.06);--lg-q-sh:inset 1.5px 1.5px 1px -.5px rgba(240,243,246,.44),inset -1px -1px 1px rgba(240,243,246,.19),0 6px 10px -3px rgba(9,11,13,.42);--lg-q-sh-h:inset 1.5px 1.5px 1px -.5px rgba(240,243,246,.7),inset -1px -1px 1px rgba(240,243,246,.34),0 10px 16px -4px rgba(9,11,13,.56);--lg-d1:rgba(66,18,22,.9);--lg-d2:rgba(52,14,19,.88);--lg-s1:rgba(220,227,233,.26);--lg-s2:rgba(190,203,212,.19);--lg-s-sh:inset 0 0 0 1px rgba(226,232,237,.40),0 8px 14px -10px rgba(9,11,13,.82);--gg-late:#F7B3AA;--gg-ms:rgba(8,14,18,.24);--gg-ms-pm:linear-gradient(rgba(226,176,90,.10),rgba(226,176,90,.10)),rgba(8,14,18,.24);--lg-c-sh:inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 1px var(--gg-rimd),0 4px 8px -6px rgba(0,0,0,.3);--gg-surf-in:linear-gradient(160deg,rgba(214,222,229,.04),rgba(214,222,229,.02));--lg-float:rgba(38,53,60,.95);--lg-press:inset 0 2px 7px rgba(9,11,13,.5),0 0 0 1px var(--gg-rimd)}
+html.gg body{background:var(--gg-bg)!important;background-attachment:fixed!important}
+html.gg #scroller{background:transparent!important}/* градієнт один, на body: два однакові шари перемальовувались би при гортанні */
+@supports (-webkit-touch-callout:none){html.gg:not(.hw) #scroller{background:var(--gg-bg)!important}}/* iPhone не вміє fixed: тло тримає сам #scroller, воно не їде разом із вмістом */
 html.gg body{font-variant-numeric:tabular-nums}
 html.gg #scroller{scrollbar-gutter:stable}
 /* ярлики: дрібний капс із розрідженням (шрифт застосунку) */
 html.gg .eyebrow,html.gg .t-lbl,html.gg .mz-sub,html.gg .flabel,html.gg .menu-lbl,html.gg th{text-transform:uppercase;letter-spacing:.12em!important;font-size:11px!important;font-weight:700!important;color:var(--gg-label)!important}
 /* скляна плашка: напівпрозорий градієнт поверхні, верхній блік-лінія, нижня внутрішня тінь, тонкий обідок, тінь об'єму, відблиск зверху (::before) */
 html.gg .card,html.gg .person,html.gg .stat,html.gg .rolecard,html.gg .tbl,html.gg .wk,html.gg .uk-tile{position:relative;isolation:isolate;background:var(--gg-surf)!important;border:0!important;border-radius:20px!important;box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd),var(--gg-out)!important}
-html.gg .card::before,html.gg .person::before,html.gg .stat::before,html.gg .rolecard::before,html.gg .uk-tile::before{content:"";position:absolute;inset:0 0 55% 0;pointer-events:none;background:var(--gg-hi);border-radius:inherit;z-index:-1}
-html.gg .card .card{box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd)!important}
+html.gg .card::before,html.gg .person::before,html.gg .stat::before,html.gg .rolecard::before,html.gg .uk-tile::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--gg-hi);border-radius:inherit;z-index:-1}
+html.gg .card .card{background:var(--gg-surf-in)!important;box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd)!important}
 /* привітання: та сама форма в обох темах; графіт у темній, срібло у світлій (токени --gg-hero-*). Кольорові KPI-плашки (.dz-k.hero) і хелловінський герой не чіпаються */
 html.gg.gg:not(.hw) .hero.hero2:not(.hw-hero){background:var(--gg-hero)!important;color:var(--gg-hero-fg)!important;border-radius:24px!important;box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd),var(--gg-out)!important}
 html.gg .hero2:not(.hw-hero) .eyebrow,html.gg .hero2:not(.hw-hero) .hero-brand,html.gg .hero2:not(.hw-hero) .hero-st,html.gg .hero2:not(.hw-hero) .hero-off{color:var(--gg-hero-sub)!important}
@@ -4048,44 +4056,96 @@ html.gg .pill,html.gg .tkst,html.gg .tktype,html.gg .zone-tag{border-radius:999p
 html.gg .pill,html.gg .ms,html.gg .tkst,html.gg .tktype,html.gg .zone-tag,html.gg .role{box-shadow:inset 0 1px 0 var(--gg-rim-soft),inset 0 0 0 1px var(--gg-rimd)}
 html.gg .role{background:var(--gg-tint)!important;color:var(--fg)!important}
 html.gg .badge{background:var(--gg-badge)!important;color:#fff;min-width:18px;height:18px;font-size:10.5px}
-/* кнопки «скло»: пігулка, обідок ≤ 1.5 px (0.5 px темна лінія всередині + 1 px світла зовні), блік зверху, темна лінія знизу; натиск утискає.
+/* кнопки «рідке скло» (будова з сайту Ideal Cleaning, кольори свої): прозора заливка, світла грань, блік під курсором (--mx, --my ставить скрипт біля applyGG).
+   Без backdrop-filter: під кнопкою рівний градієнт, розмиття нічого не дає, а телефон гальмує. scale/translate окремо від transform, щоб не зсунути кнопки, які ним розставлені.
    Кнопки з власним фірмовим кольором (.tg, .mt-pdf, .mt-own) не чіпаються */
-html.gg .btn:not(.tg):not(.mt-pdf):not(.mt-own),html.gg .iconbtn,html.gg .hbtn,html.gg header.top .me,html.gg .backbtn{border:0!important;border-radius:999px!important;background:var(--gg-hi),var(--gg-tint)!important;color:var(--fg)!important;box-shadow:inset 0 1px 0 var(--gg-rim-soft),inset 0 -1px 0 var(--gg-rimd),inset 0 0 0 .5px var(--gg-rimd),0 0 0 1px var(--gg-rim),var(--gg-drop)!important;transition:transform .15s ease-out,filter .15s ease-out,box-shadow .15s ease-out}
-html.gg .btn:not(.tg):not(.mt-pdf):not(.mt-own){background:var(--gg-btn-hi),var(--gg-btn-bg)!important;color:var(--gg-btn-fg)!important;font-weight:600;text-shadow:var(--gg-txt-sh)}
-html.gg .btn.ghost:not(.tg):not(.mt-pdf):not(.mt-own){background:var(--gg-hi),var(--gg-tint)!important;color:var(--fg)!important;text-shadow:none}
-html.gg .btn.danger:not(.tg):not(.mt-pdf):not(.mt-own){background:var(--gg-hi),var(--gg-danger-bg)!important;color:var(--warn)!important;text-shadow:none}
-html.gg :is(.btn,.iconbtn,.hbtn,.backbtn):hover:not(:disabled){filter:brightness(1.06)}
-html.gg :is(.btn,.iconbtn,.hbtn,.backbtn):active:not(:disabled){transform:translateY(1px);filter:none;box-shadow:var(--gg-press),inset 0 0 0 .5px var(--gg-rimd),0 0 0 1px var(--gg-rim)!important}
+@property --lg-r{syntax:'<percentage>';inherits:false;initial-value:62%}
+html.gg :is(button,.btn,a.card){transition:scale .5s cubic-bezier(.3,1.7,.45,1),translate .2s ease-out,--lg-r .3s ease-out,background-color .2s ease-out,color .2s ease-out,box-shadow .25s ease-out,transform .15s ease-out,opacity .2s ease-out}
+html.gg.gg :is(.uk-tile,button.card,a.card,.pcard){transition:scale .5s cubic-bezier(.3,1.7,.45,1),translate .2s ease-out,box-shadow .25s ease-out!important}
+html.gg.gg.gg :is(.btn:not(.tg,.mt-pdf,.mt-own),.iconbtn,.hbtn,.backbtn,.uk-go,.pc-ic:not(.tg),.tobottom,header.top .me){--f1:var(--lg-q1);--f2:var(--lg-q2);--bk:var(--lg-q-blik);border:0!important;color:var(--fg)!important;
+  background:linear-gradient(180deg,var(--lg-sheen),transparent 34%),radial-gradient(var(--lg-r,62%) 130% at var(--mx,50%) var(--my,0%),var(--bk),transparent 74%),linear-gradient(180deg,var(--f1),var(--f2))!important;box-shadow:var(--lg-q-sh)!important}
+html.gg :is(.btn:not(.tg,.mt-pdf,.mt-own),.iconbtn,.hbtn,.backbtn,.pc-ic,header.top .me){border-radius:999px!important}
+html.gg.gg.gg.gg .btn:not(.ghost,.danger,.tg,.mt-pdf,.mt-own){--f1:var(--lg-1);--f2:var(--lg-2);--bk:var(--lg-blik);color:var(--lg-fg)!important;font-weight:700;box-shadow:var(--lg-sh)!important}
+html.gg.gg.gg.gg :is(.btn,.iconbtn).danger:not(.tg,.mt-pdf,.mt-own){--f1:var(--lg-d1);--f2:var(--lg-d2);color:var(--warn)!important}
+/* плаваючі над чатом і картою: майже непрозорі, бо під ними вміст, а не градієнт */
+html.gg.gg.gg.gg :is(.tobottom,.mz-ctl .mz-ib){--f1:var(--lg-float);--f2:var(--lg-float)}
+/* чипи й дні: те саме скло, тихіша тінь; обране як головна кнопка */
+html.gg.gg.gg :is(.dz-chip,.tkchip:not([aria-checked="true"]),.qc,.pick .pk[aria-checked="false"],.sc-day,button.hi-chip,nav.tabs .side-me){--f1:var(--lg-q1);--f2:var(--lg-q2);border-color:transparent!important;background:radial-gradient(var(--lg-r,62%) 130% at var(--mx,50%) var(--my,0%),var(--lg-q-blik),transparent 74%),linear-gradient(180deg,var(--f1),var(--f2))!important;box-shadow:var(--lg-c-sh)!important}
+html.gg.gg.gg.gg :is(.dz-chip[aria-pressed="true"],.sc-day[aria-pressed="true"],.qc.on){--f1:var(--lg-1);--f2:var(--lg-2);--lg-q-blik:var(--lg-blik);color:var(--lg-fg)!important;box-shadow:var(--lg-sh)!important}
+html.gg.gg.gg.gg nav.tabs .side-me[aria-current="page"]{box-shadow:inset 0 0 0 2px var(--accent),var(--lg-c-sh)!important}
+html.gg.gg.gg.gg .composer .clip.open{background:var(--accent-soft)!important}
+html.gg :is(.dz-chip,.qc,.sc-day,.tkchip,.uk-go,.seg button):disabled{opacity:.45;cursor:not-allowed}
+html.gg .sc-day.we:not([aria-pressed="true"]) :is(small,b){color:var(--amber-ink)}
+html.gg .pick:not(.qc){padding:2px}
+html.gg.gg.gg.gg .sc-day.now:not([aria-pressed="true"]){box-shadow:inset 0 0 0 2px var(--accent),var(--lg-c-sh)!important}
+/* наведення: світло йде за курсором і ширшає, кнопка трохи підіймається */
+@media (hover:hover) and (pointer:fine){
+  html.gg.gg.gg :is(.btn:not(.tg,.mt-pdf,.mt-own),.iconbtn,.hbtn,.backbtn,.uk-go,.pc-ic:not(.tg),.tobottom):hover:not(:disabled){--lg-r:90%;translate:0 -1px;box-shadow:var(--lg-q-sh-h)!important}
+  html.gg.gg.gg.gg .btn:not(.ghost,.danger,.tg,.mt-pdf,.mt-own):hover:not(:disabled){box-shadow:var(--lg-sh-h)!important}
+  html.gg.gg.gg :is(.dz-chip,.tkchip,.qc,.pick .pk,.sc-day,button.hi-chip,nav.tabs .side-me):hover{--lg-r:90%}
+  html.gg :is(.tg,.mt-pdf):hover:not(:disabled){filter:brightness(1.06)}
+  html.gg.gg.gg :is(.uk-tile,button.card,a.card,.pcard):hover{transform:none!important;translate:0 -2px;background:radial-gradient(260px 200px at var(--mx,50%) var(--my,0%),var(--lg-q-blik),transparent 74%),var(--gg-surf)!important}
+}
+/* натиск: м'яко вдавлюється, відпускається з пружиною. Клас .tysk тримає скрипт, щоб рух було видно й від короткого дотику */
+html.gg.gg.gg.gg.gg.gg :is(button,.btn).tysk:not(:disabled){scale:.955;translate:0 1px;transition-duration:.14s}
+html.gg.gg.gg.gg.gg.gg :is(.card,.uk-tile,.person,.tg-h,nav.tabs button,.menu button).tysk:not(:disabled){scale:.98;translate:0 0}
+html.gg.gg.gg.gg.gg.gg.gg :is(.btn,.iconbtn,.hbtn,.backbtn,.pc-ic):is(.tysk,:active):not(:disabled){box-shadow:var(--lg-press)!important}
+html.gg.gg.gg :is(button,.btn,.person):active{transform:none}
+html.gg.gg.gg .pk-lock:active{transform:translateX(-50%)!important}/* ця кнопка стоїть на transform */
+@media (forced-colors:active){html.gg.gg.gg.gg.gg.gg :is(.btn,.iconbtn,.hbtn,.backbtn,.tobottom,.sc-day,.hi-chip,.side-me,.me){border:1px solid ButtonText!important}
+  html.gg :is([aria-pressed="true"],[aria-checked="true"],[aria-current="page"]){outline:2px solid Highlight;outline-offset:-2px}}
+/* картки людей, варіанти PNG і дрібні перемикачі: та сама скляна плашка */
+html.gg.gg .pcard{background:var(--gg-surf)!important;box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd),var(--gg-out)!important}
+html.gg .scx-vc{border:0;padding:13.5px;border-radius:20px;background:linear-gradient(180deg,var(--lg-q1),var(--lg-q2));box-shadow:var(--lg-c-sh)}
+html.gg .scx-vc[aria-checked="true"]{background:linear-gradient(180deg,var(--lg-s1),var(--lg-s2));box-shadow:var(--lg-s-sh)}html.gg .scx-vt{color:var(--accent-ink)}html.gg .scx-vt svg{overflow:visible}
+html.gg .iw-seg{border:0;border-radius:999px;box-shadow:var(--gg-well),inset 0 0 0 1px var(--gg-rimd)}html.gg .iw-sb{border-radius:999px}
+html.gg :is(.seg,.sg){border-radius:999px!important}html.gg :is(.seg button,.seg-b,.sg button){border-radius:999px!important}
+@media (max-width:639px){html.gg :is(.cs-tabs,.cs-rseg){border-radius:18px!important}html.gg :is(.cs-tabs,.cs-rseg) button{border-radius:14px!important}}
+html.gg.gg .mz-chip{opacity:1;border:0;color:var(--fg);background:linear-gradient(180deg,var(--lg-q1),var(--lg-q2));box-shadow:var(--lg-c-sh)}
+html.gg.gg .mz-chip[aria-pressed="true"]{background:linear-gradient(180deg,var(--lg-s1),var(--lg-s2));box-shadow:var(--lg-s-sh)}
+html.gg :is(.pc-t .online,.pf-seen.online){color:var(--ok)!important}
+html.gg .prog .bar{background:var(--gg-hero-bar)}
+html.gg .sc-now{color:var(--accent-ink)!important}html.gg .notes-chip.new .nc-t b::after{color:var(--amber-ink)!important}
+html.gg .tobottom svg{color:var(--accent-ink)}
+html.gg .msg:not(.mine) .bubble .who{color:var(--accent-ink)}
+/* заголовок групи задач: така сама скляна плашка */
+html.gg .tg-h{background:var(--gg-surf);border-radius:20px!important;box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd),var(--gg-out)}
+html.gg .tg-grp.late .tg-t b{color:var(--gg-late)}html.gg .tg-grp.late .tg-cal{background:var(--warn-soft);color:var(--gg-late)}
+/* години в рядку людини: заглиблені, рівної ширини, другий рядок не блідий */
+html.gg .ms span+span{opacity:1;font-weight:600}
+html.gg .person .ms{background:var(--gg-ms)!important}html.gg .person .ms.pm{background:var(--gg-ms-pm)!important}
+@media (min-width:401px){html.gg .person .sh.tiles .ms{min-width:62px}}
 html.gg :is(.btn,.iconbtn,.hbtn,.backbtn):disabled{opacity:.45;cursor:not-allowed}
 html.gg :focus-visible{outline:2px solid var(--gg-focus)!important;outline-offset:3px}
 html.gg .hbtn{width:48px!important;height:48px!important}html.gg header.top{gap:8px}
 @media (max-width:520px){html.gg .hbtn,html.gg .backbtn{width:40px!important;height:40px!important}html.gg header.top .me img{width:30px;height:30px}}
+html.gg ::placeholder{color:var(--muted);opacity:1}
 /* поля вводу: втоплені, з помітним обідком */
 html.gg input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),html.gg textarea,html.gg select{background:var(--surface-2)!important;border:0!important;border-radius:14px!important;box-shadow:var(--gg-well),inset 0 0 0 1px var(--gg-field-rim)!important;color:var(--fg)}
 /* перемикачі-сегменти */
 html.gg .seg{background:var(--surface-2)!important;border-radius:999px!important;box-shadow:var(--gg-well),inset 0 0 0 1px var(--gg-rimd)!important}
 html.gg .seg button{border-radius:999px!important}
-html.gg .seg button[aria-pressed="true"]{background:var(--gg-hi),var(--gg-tint)!important;color:var(--fg)!important;box-shadow:inset 0 1px 0 var(--gg-rim-soft),0 0 0 1px var(--gg-rimd),var(--gg-lift)!important}
+html.gg.gg.gg :is(.seg button[aria-pressed="true"],.seg-b[aria-pressed="true"],.sg button[aria-pressed="true"],.iw-sb[aria-checked="true"]:not(.ok,.bad,.remark,.pr-mid,.pr-high)){background:linear-gradient(180deg,var(--lg-s1),var(--lg-s2))!important;color:var(--fg)!important;box-shadow:var(--lg-s-sh)!important}
 /* шапка й нижня навігація: скло з розмиттям (там, де під ними є вміст) */
 html.gg header.top{background:color-mix(in srgb,var(--surface) 55%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--gg-rimd)!important}
 html.gg nav.tabs{background:color-mix(in srgb,var(--surface) 70%,transparent)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 var(--gg-rim-soft),0 0 0 1px var(--gg-rimd),var(--gg-out)!important}
 html.gg nav.tabs svg{stroke-width:1.6}
 html.gg nav.tabs button[aria-current="page"]{color:var(--fg)!important}
-html.gg .tab-ind{background:var(--gg-hi),var(--gg-tint)!important;box-shadow:inset 0 1px 0 var(--gg-rim-soft),0 0 0 1px var(--gg-rimd)!important}
+html.gg .tab-ind{background:linear-gradient(180deg,var(--lg-s1),var(--lg-s2))!important;box-shadow:var(--lg-s-sh)!important}
 /* меню: шторка справа на всю висоту, майже непрозора, з затемненням сторінки; скрол сторінки під нею заблоковано */
 html.gg .menu-bg{background:var(--gg-dim)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:ggFade .22s ease-out}
 html.gg .menu{top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(320px,85vw)!important;max-height:none!important;border-radius:0!important;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + var(--sab,0px))!important;overflow-y:auto;overscroll-behavior:contain;
   background:var(--gg-sheet)!important;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:inset 1px 0 0 var(--gg-rim-soft),-1px 0 0 var(--gg-rimd),var(--gg-menu-shadow)!important;animation:ggSlide .22s ease-out!important;transform-origin:right center}
 /* на телефоні шторка меню «плаває»: відступ від країв і заокруглені кути */
 @media (max-width:899px){html.gg .menu{top:calc(8px + env(safe-area-inset-top,0px))!important;right:8px!important;bottom:calc(8px + var(--sab,0px))!important;border-radius:28px!important;padding:16px 12px!important;box-shadow:inset 0 1px 0 var(--gg-rim-soft),0 0 0 1px var(--gg-rimd),var(--gg-menu-shadow)!important}}
-html.gg .menu button[aria-current="page"]{background:var(--gg-hi),var(--gg-tint)!important;color:var(--fg)!important;box-shadow:inset 0 1px 0 var(--gg-rim-soft),inset 0 0 0 1px var(--gg-rimd)}
+html.gg .menu button[aria-current="page"]{background:linear-gradient(180deg,var(--lg-s1),var(--lg-s2))!important;color:var(--fg)!important;box-shadow:var(--lg-s-sh)!important}
 html.gg body.menu-open #scroller{overflow:hidden!important}
 @keyframes ggSlide{from{transform:translateX(100%)}to{transform:none}}@keyframes ggFade{from{opacity:0}to{opacity:1}}
 /* шторки знизу: та сама майже непрозора поверхня */
 html.gg .sheet{background:var(--gg-sheet)!important;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd),var(--gg-sheet-shadow)!important;border-radius:28px 28px 0 0!important}
 @media (min-width:900px){html.gg .sheet{border-radius:28px!important}}
 html.gg .sheet-bg{background:var(--gg-dim)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-@media (prefers-reduced-motion:reduce){html.gg :is(.btn,.iconbtn,.hbtn,.backbtn){transition:none}html.gg :is(.btn,.iconbtn,.hbtn,.backbtn):active{transform:none}html.gg .menu{animation:ggFade .2s ease-out!important}}
+@media (prefers-reduced-motion:reduce){html.gg.gg.gg :is(button,.btn,a.card,.pcard){transition:none!important;scale:none!important;translate:none!important}html.gg .menu{animation:ggFade .2s ease-out!important}}
 /* Facility: скляні плитки модулів, графітовий герой з легким сталевим тонуванням, скляні іконки, круглі кнопки «›», розділювач однаковий */
 html.gg .uk-tile{padding:24px!important;border-radius:24px!important;overflow:visible!important}html.gg .uk-grid{gap:16px}
 @media (max-width:560px){html.gg .uk-tile{padding:16px!important}}
@@ -4115,9 +4175,9 @@ html.gg .sh-confirm .sheet-grab{display:none}html.gg .sh-confirm h2{font-size:19
 @media (prefers-reduced-motion:reduce){html.gg .sheet.sh-confirm{animation:ggFade .2s ease-out!important}}
 /* перемикачі з 4+ кнопками (на телефоні стають у два ряди): м'якший радіус замість пігулки */
 @media (max-width:560px){html.gg .seg:has(>:nth-child(4)){border-radius:18px!important}html.gg .seg:has(>:nth-child(4)) button{border-radius:14px!important}}
-/* чат: бульбашки скляні, мої — як основна кнопка (з власними токенами для часу, цитат, згадок) */
+/* чат: бульбашки скляні, мої — сталеві (з власними токенами для часу, цитат, згадок) */
 html.gg .bubble{background:var(--gg-surf)!important;box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd)!important}
-html.gg .msg.mine .bubble{background:var(--gg-btn-hi),var(--gg-btn-bg)!important;color:var(--gg-btn-fg)!important;--mine-bg:var(--gg-btn-bg);--mine-fg:var(--gg-btn-fg);--mine-meta:color-mix(in srgb,var(--gg-btn-fg) 70%,transparent);--mine-acc:#BFE3E7;--mine-q:rgba(255,255,255,.12)}
+html.gg .msg.mine .bubble{background:var(--gg-btn-hi),var(--gg-btn-bg)!important;color:var(--gg-btn-fg)!important;--mine-bg:var(--gg-btn-bg);--mine-fg:var(--gg-btn-fg);--mine-meta:color-mix(in srgb,var(--gg-btn-fg) 85%,transparent);--mine-acc:var(--gg-btn-fg);--mine-q:rgba(255,255,255,.12)}
 /* таблиці в картках: лише колір розділювача (ширина й виключення лишаються), наведення — тонована поверхня; сторінка PDF-звіту не чіпається */
 html.gg .tbl th,html.gg .tbl td{border-bottom-color:var(--gg-rimd)}
 @media (hover:hover){html.gg .tbl:not(.ip-mx) tbody tr:hover td{background:var(--gg-tint)}}
@@ -4128,8 +4188,8 @@ html.gg .uk-hero h2{color:var(--gg-hero-fg)!important}html.gg .uk-hero .eyebrow,
 html.gg .uk-head::before{content:"";position:absolute;inset:0 0 55% 0;pointer-events:none;background:var(--gg-hi);border-radius:inherit;z-index:-1}
 html.gg .uk-head p,html.gg .uk-head .eyebrow{color:var(--gg-hero-sub)!important}
 html.gg .uk-ic{background:linear-gradient(160deg,color-mix(in srgb,var(--c1) var(--gg-ic-mix),var(--surface)),color-mix(in srgb,var(--c2) calc(var(--gg-ic-mix) - 10%),var(--surface)))!important;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25);border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px var(--gg-rimd),var(--gg-lift)!important}
-html.gg .uk-tile:hover{filter:brightness(1.04)}html.gg .uk-tile:active{box-shadow:var(--gg-press),0 0 0 1px var(--gg-rimd)!important}
-html.gg .uk-tt .uk-go{width:32px!important;height:32px!important}html.gg .uk-go{background:var(--gg-btn-hi),var(--gg-tint)!important;color:var(--fg)!important;box-shadow:inset 0 1px 0 var(--gg-rim-soft),inset 0 0 0 .5px var(--gg-rimd),0 0 0 1px var(--gg-rim),var(--gg-drop)!important}
+
+html.gg .uk-tt .uk-go{width:32px!important;height:32px!important}
 html.gg .card.empty{padding:22px 16px!important}
 @media (prefers-contrast:more){html.gg.gg{--gg-surf:var(--surface);--gg-tint:var(--surface-2)}}
 
@@ -4656,6 +4716,13 @@ function applyV2(){document.documentElement.classList.toggle('v2',v2On());}
 /* Graphite Glass — основний дизайн для всіх (клас html.gg); у меню «Вигляд» кожен може повернути старий у своєму браузері (dl.gg='0') */
 function ggOn(){return true;}/* Graphite — єдиний дизайн (світла й темна теми) */
 function applyGG(){document.documentElement.classList.toggle('gg',ggOn());}
+/* Рідке скло: блік іде за курсором (на телефоні стає під палець), натиск видно й від короткого дотику */
+{const K='button,.btn,a.card',fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let b=null,t=0;
+ const at=e=>{const x=e.target.closest&&e.target.closest(K);if(!x)return null;const r=x.getBoundingClientRect();x.style.setProperty('--mx',Math.round(e.clientX-r.left)+'px');x.style.setProperty('--my',Math.round(e.clientY-r.top)+'px');return x;};
+ if(fine)addEventListener('pointermove',at,{passive:true});
+ addEventListener('pointerdown',e=>{if(e.button)return;if(b)b.classList.remove('tysk');b=at(e);t=performance.now();if(b)b.classList.add('tysk');},{passive:true});
+ const up=()=>{const x=b;b=null;if(x)setTimeout(()=>x.classList.remove('tysk'),Math.max(0,150-(performance.now()-t)));};
+ addEventListener('pointerup',up,{passive:true});addEventListener('pointercancel',up,{passive:true});}
 function toggleGG(){const on=!ggOn();try{localStorage.setItem('dl.gg',on?'1':'0');if(on)localStorage.setItem('dl.v2','0');}catch(e){}applyV2();applyGG();closeMenu();render();requestAnimationFrame(placeInd);toast(on?'Увімкнено новий дизайн':'Повернуто старий дизайн — лише в цьому браузері');}
 function ggBtn(){return el('button',{type:'button',role:'menuitem',onclick:toggleGG},svg('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/>'),el('span',{class:'grow',text:ggOn()?'Повернути старий дизайн':'Увімкнути новий дизайн'}));}
 function toggleV2(){const on=!v2On();try{localStorage.setItem('dl.v2',on?'1':'0');}catch(e){}applyV2();applyGG();closeMenu();render();requestAnimationFrame(placeInd);toast(on?'Новий дизайн увімкнено — бачите лише ви':'Повернуто поточний дизайн');}
