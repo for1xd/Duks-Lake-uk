@@ -77,6 +77,7 @@ async function pmMail(x,d){const to=[...new Set((x.notify||[]).concat(x.resp?[x.
 
 function ukStat(id){try{
   if(id==='water'){const per=wCurPer();if(!S.wPerD[per])return null;let f=0,t=0;S.wObj.forEach(o=>{const x=wStats(per,o.id);f+=x.filled;t+=x.total;});return [f+' / '+t,'показників · '+perLabel(per).split(' ')[0].toLowerCase()];}
+  if(id==='power'){pwLoad();if(!S.eLoaded)return ['…','завантаження'];const ps=pwPers();if(!ps.length)return ['немає даних','завантажте таблицю енергетика'];const D=pwData(ps[ps.length-1]);return [pwN(D.C.net,0)+' кВт·год',(D.open.length?'попереджень: '+D.open.length+' · ':'')+perLabel(D.per).split(' ')[0].toLowerCase()];}
   if(id==='park'){const rs=pkRows();if(!rs.length)return null;const b=rs.filter(r=>pkSt(r)!=='free').length;return [b+' / '+rs.length,'місць зайнято · '+(rs.length-b)+' вільних'];}
   if(id==='res'){const rs=invRows();if(!rs.length)return null;const d=invDoc();return [rs.length+' позицій','інвентар · '+(d.date?dm(d.date):'')];}
   if(id==='waste'){const per=wsCurPer();if(!S.ws[per]||!S.ws[per].rows)return null;const v=wsRows(per).reduce((a,r)=>a+(+r.vol||0),0);return [fl(v)+' л','вивезено · '+perLabel(per).split(' ')[0].toLowerCase()];}

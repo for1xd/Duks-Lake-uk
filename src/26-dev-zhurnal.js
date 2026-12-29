@@ -68,7 +68,7 @@ function bpmSheet(mod){mod=mod||'all';const mods=mod==='all'?['water','waste']:[
   const lines=Object.keys(by).sort().map(k=>{const [md,a,b]=k.split('|');return el('div',{class:'imp-r'},el('span',{text:name(md)+': '+perLabel(a)+' → '+perLabel(b)}),el('b',{text:String(by[k])}));});
   openSheet(el('h2',{text:'Перерахувати періоди'}),el('p',{class:'muted small',style:'margin:0',text:'Правило: дані від 1-го до N-го числа належать до попереднього місяця (вода — до '+bpN('water')+'-го, сміття — до '+bpN('waste')+'-го). Записи переносяться за датою зняття / внесення.'}),
     el('div',{class:'sg sm',role:'group','aria-label':'Модуль'},BPM_MODS.map(([k,l])=>el('button',{type:'button','aria-pressed':String(k===mod),onclick:()=>{closeSheet();bpmSheet(k);}},l))),
-    mod==='power'?el('p',{class:'muted',style:'margin:0',text:'В «Електроенергії» ще немає внесених даних — переносити нічого.'}):null,
+    mod==='power'?el('p',{class:'muted',style:'margin:0',text:'«Електроенергія» завантажується з таблиці енергетика цілим місяцем, місяць обирають під час імпорту. Переносити нічого.'}):null,
     el('div',{class:'imp-list'},lines.length?lines:el('div',{class:'imp-r'},el('span',{text:'Переносити нічого — усі датовані записи вже у своєму періоді'}),el('b',{text:'0'}))),
     P.unclear.length?el('div',{class:'imp-warn'},el('div',{},el('b',{text:'Потребує уточнення: '+P.unclear.length+' (не переносяться)'})),P.unclear.slice(0,12).map(u=>el('div',{text:name(u.mod)+' · '+perLabel(u.per)+' · '+u.label+' — '+u.why})),P.unclear.length>12?el('div',{text:'…і ще '+(P.unclear.length-12)}):null):null,
     P.moves.length?el('button',{class:'btn',type:'button',onclick:async()=>{
