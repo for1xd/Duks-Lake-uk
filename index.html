@@ -4473,7 +4473,7 @@ async function boot(){
   db.collection('dzSnap').onSnapshot(q=>{S.dzSnap={};q.docs.forEach(d=>{S.dzSnap[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},()=>{});
   db.collection('dz').onSnapshot(q=>{S.dz={};S.dzLoaded=true;q.docs.forEach(d=>{S.dz[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('wObjects').onSnapshot(q=>{S.wObj=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
-  db.collection('wMeters').onSnapshot(q=>{S.wMet=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
+  db.collection('wMeters').onSnapshot(q=>{S.wMet=wSort(q.docs.map(d=>({id:d.id,...d.data()})));if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('wPeriods').onSnapshot(q=>{S.wPerD={};q.docs.forEach(d=>{S.wPerD[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('poker').onSnapshot(q=>{S.pkT=q.docs.map(d=>({id:d.id,...d.data()}));try{pkProgress();}catch(e){}setTimeout(()=>pkClaimOwed(),400);setTimeout(()=>pkJanitor(),1500);if(S.tab==='fun'&&S.funGame==='poker')pkRefresh();},()=>{});
   db.collection('wallets').onSnapshot(q=>{S.wal={};q.docs.forEach(d=>{S.wal[d.id]=d.data();});if(S.tab==='fun'&&S.funGame==='poker')pkRefresh();},()=>{});
@@ -5554,6 +5554,9 @@ function wCurPer(){return S.wPer||billingPeriod(bpDay('water'),'water');}
 function wRead(per,mid){const d=S.wPerD[per];return d&&d.reads&&d.reads[mid]||null;}
 function wCons(per,mid){const r=wRead(per,mid);if(!r||r.s==null||r.e==null||r.s===''||r.e==='')return null;return Math.round((+r.e-+r.s)*1000)/1000;}
 function fm3(v){if(v==null)return '—';const r=Math.round(v*100)/100;return r.toLocaleString('uk-UA',{maximumFractionDigits:2});}
+/* порядок лічильників: будинок (частина, тип) → поверх → порядок додавання; рядок без поверху лишається біля попереднього
+   shortcut: орендар на кількох поверхах матиме окреме «Разом» на кожному (або жодного), підсумок по орендарю — коли такий з’явиться */
+function wSort(ms){const B={};let n=0;return ms.sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>{const k=[m.obj,m.section||'',m.kind].join('|'),b=B[k]=B[k]||{i:n++,f:0},f=parseInt(m.floor,10);if(!isNaN(f))b.f=f;return [b.i,b.f,m];}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);}
 function wStats(per,oid){const ms=S.wMet.filter(m=>m.obj===oid);const sum=a=>a.reduce((t,m)=>t+(wCons(per,m.id)||0),0);
   const main=ms.filter(m=>m.kind==='main'&&m.active!==false),res=ms.filter(m=>m.kind==='res');const withSerial=ms.filter(m=>m.serial);
   const filled=withSerial.filter(m=>{const r=wRead(per,m.id);return r&&r.e!=null&&r.e!=='';}).length;
@@ -9175,7 +9178,7 @@ let _xjP=null;function loadExcelJS(){if(window.ExcelJS)return Promise.resolve(wi
 function wExportData(per){const P=S.wPerD[per]||{};const n=v=>v==null||v===''||isNaN(+v)?null:+v;const d=new Date();
   return {period:{key:per,label:perLabel(per)},taken:bpRange(bpDates('water',per),true),generatedAt:pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes()),
     bill:{m3:n(P.bill),uah:n(P.billUah)},tolerancePct:n(P.tolPct)!=null?n(P.tolPct):5,
-    buildings:S.wObj.map(o=>({id:o.id,name:o.name,meters:S.wMet.filter(m=>m.obj===o.id).sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>{const r=wRead(per,m.id)||{};let s=n(r.s);const e=n(r.e);if(s==null&&e!=null)s=wPrevVal(per,m.id);
+    buildings:S.wObj.map(o=>({id:o.id,name:o.name,meters:S.wMet.filter(m=>m.obj===o.id).map(m=>{const r=wRead(per,m.id)||{};let s=n(r.s);const e=n(r.e);if(s==null&&e!=null)s=wPrevVal(per,m.id);
       return {id:m.id,type:m.kind==='main'?'common':'resident',active:m.active!==false,section:m.section||null,floor:m.floor||'',room:m.room||'',tenant:m.tenant||'',serial:m.serial||'',start:s,end:e};})})).filter(b=>b.meters.length)};}
 async function wExportX(per,mode){if(!S.wPerD[per]){toast('Період «'+perLabel(per)+'» ще не створено');return;}
   toast(mode==='full'?'Готую повний облік…':'Готую файл для бухгалтерії…');let EJ;try{EJ=await loadExcelJS();}catch(e){toast('Не вдалося завантажити модуль Excel — перевірте інтернет');return;}
@@ -9216,7 +9219,7 @@ async function wPhotoRun(per,files,sample,caps){const items=files.map((f,i)=>({i
     catch(e){const c=e&&e.code;chunk.forEach(it=>{it.err=c==='rate_limited'?'Ліміт запитів — спробуйте пізніше':c==='not_granted'?'Немає дозволу на розпізнавання':'Не вдалося розпізнати';});if(c==='not_granted')break;}}
   setP('Готово — перевірте результати',1);prog.classList.add('done');
   const used=()=>{const c={};items.forEach(x=>{if(x.on&&x.mid)c[x.mid]=(c[x.mid]||0)+1;});return c;};
-  const opts=[el('option',{value:'',text:'— оберіть лічильник —'}),...S.wObj.map(o=>{const g=el('optgroup',{label:o.name});S.wMet.filter(m=>m.obj===o.id&&(m.serial||m.kind==='main')).sort((a,b)=>(a.order||0)-(b.order||0)).forEach(m=>g.append(el('option',{value:m.id,text:(m.tenant||'Загальнобудинковий')+(m.serial?' · '+m.serial:'')})));return g;})];
+  const opts=[el('option',{value:'',text:'— оберіть лічильник —'}),...S.wObj.map(o=>{const g=el('optgroup',{label:o.name});S.wMet.filter(m=>m.obj===o.id&&(m.serial||m.kind==='main')).forEach(m=>g.append(el('option',{value:m.id,text:(m.tenant||'Загальнобудинковий')+(m.serial?' · '+m.serial:'')})));return g;})];
   const draw=()=>{const u=used();list.replaceChildren(...items.map(it=>{const m=it.mid&&S.wMet.find(x=>x.id===it.mid);const prev=m?wPrevVal(per,m.id):null;const d=prev!=null&&it.val!=null?Math.round((it.val-prev)*1000)/1000:null;
     const warn=it.err||(!it.mid?'Не знайдено лічильник — оберіть вручну':it.val==null?'Не прочитано показник — впишіть':d!=null&&d<0?'Менше за попередній ('+fm3(prev)+')':d!=null&&prev!=null&&d>Math.max(50,prev*0.5)?'Дуже велика витрата — перевірте':u[it.mid]>1?'Цей лічильник вибрано кілька разів':it.conf==='low'?(it.note||'Розпізнано з сумнівом'):'');
     const sel=el('select',{'aria-label':'Лічильник'},opts.map(o=>o.cloneNode(true)));sel.value=it.mid||'';sel.addEventListener('change',()=>{it.mid=sel.value||null;it.on=!!(it.mid&&it.val!=null);draw();});

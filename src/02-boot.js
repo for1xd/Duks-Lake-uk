@@ -39,7 +39,7 @@ async function boot(){
   db.collection('dzSnap').onSnapshot(q=>{S.dzSnap={};q.docs.forEach(d=>{S.dzSnap[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},()=>{});
   db.collection('dz').onSnapshot(q=>{S.dz={};S.dzLoaded=true;q.docs.forEach(d=>{S.dz[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('wObjects').onSnapshot(q=>{S.wObj=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
-  db.collection('wMeters').onSnapshot(q=>{S.wMet=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
+  db.collection('wMeters').onSnapshot(q=>{S.wMet=wSort(q.docs.map(d=>({id:d.id,...d.data()})));if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('wPeriods').onSnapshot(q=>{S.wPerD={};q.docs.forEach(d=>{S.wPerD[d.id]=d.data()||{};});if(S.tab==='uk'||S.tab==='meet')render();},e=>fail(e));
   db.collection('poker').onSnapshot(q=>{S.pkT=q.docs.map(d=>({id:d.id,...d.data()}));try{pkProgress();}catch(e){}setTimeout(()=>pkClaimOwed(),400);setTimeout(()=>pkJanitor(),1500);if(S.tab==='fun'&&S.funGame==='poker')pkRefresh();},()=>{});
   db.collection('wallets').onSnapshot(q=>{S.wal={};q.docs.forEach(d=>{S.wal[d.id]=d.data();});if(S.tab==='fun'&&S.funGame==='poker')pkRefresh();},()=>{});

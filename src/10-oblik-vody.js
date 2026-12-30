@@ -54,6 +54,9 @@ function wCurPer(){return S.wPer||billingPeriod(bpDay('water'),'water');}
 function wRead(per,mid){const d=S.wPerD[per];return d&&d.reads&&d.reads[mid]||null;}
 function wCons(per,mid){const r=wRead(per,mid);if(!r||r.s==null||r.e==null||r.s===''||r.e==='')return null;return Math.round((+r.e-+r.s)*1000)/1000;}
 function fm3(v){if(v==null)return '—';const r=Math.round(v*100)/100;return r.toLocaleString('uk-UA',{maximumFractionDigits:2});}
+/* порядок лічильників: будинок (частина, тип) → поверх → порядок додавання; рядок без поверху лишається біля попереднього
+   shortcut: орендар на кількох поверхах матиме окреме «Разом» на кожному (або жодного), підсумок по орендарю — коли такий з’явиться */
+function wSort(ms){const B={};let n=0;return ms.sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>{const k=[m.obj,m.section||'',m.kind].join('|'),b=B[k]=B[k]||{i:n++,f:0},f=parseInt(m.floor,10);if(!isNaN(f))b.f=f;return [b.i,b.f,m];}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);}
 function wStats(per,oid){const ms=S.wMet.filter(m=>m.obj===oid);const sum=a=>a.reduce((t,m)=>t+(wCons(per,m.id)||0),0);
   const main=ms.filter(m=>m.kind==='main'&&m.active!==false),res=ms.filter(m=>m.kind==='res');const withSerial=ms.filter(m=>m.serial);
   const filled=withSerial.filter(m=>{const r=wRead(per,m.id);return r&&r.e!=null&&r.e!=='';}).length;
