@@ -5,7 +5,7 @@
    Стиль «Графіт»: одна шкала графіту, бурштинова позначка на лідері або вибраному, червоний лише для боргу й від’ємної різниці.
    Кожна функція бере готові числа й повертає вузол. Стилі — .pwv-… */
 const PWV=(()=>{
-  const N=(v,k)=>pwN(v,k||0),P1=v=>(+v||0).toLocaleString('uk-UA',{minimumFractionDigits:1,maximumFractionDigits:1})+'%',PT=v=>N(v,1)+'%';/* P1 — у стовпцях, PT — у реченнях */
+  const N=(v,k)=>pwN(v,k||0),P1=v=>(+v||0).toLocaleString('uk-UA',{minimumFractionDigits:1,maximumFractionDigits:1}).replace('-','−')+'%',PT=v=>N(v,1)+'%';/* P1 — у стовпцях, PT — у реченнях */
   const NS='http://www.w3.org/2000/svg',se=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const x in a||{}){const v=a[x];if(v==null)continue;if(x.startsWith('on'))n.addEventListener(x.slice(2),v);else n.setAttribute(x,v);}n.append(...k);return n;};
   const dot=()=>el('span',{class:'pwv-dot','aria-hidden':'true'}),pct=(v,t)=>(v/(t||1)*100).toFixed(2)+'%';
   /* підказка: значення першим рядком, далі пояснення; працює і з клавіатури */
@@ -26,14 +26,14 @@ const PWV=(()=>{
   const Nums=o=>el('div',{class:'pwv-nums'},el('div',{},el('div',{class:'l'},el('span',{text:o.label}),...(o.btns||[]).filter(Boolean).map(([t,f,k])=>pwBtn('ghost sm',null,t,f,{'data-k':k}))),el('div',{class:'v'},o.v,el('small',{text:o.u}))),
     el('dl',{class:'f'+o.facts.length},o.facts.map(([v,t])=>el('div',{},el('dt',{text:t}),el('dd',{text:v})))));
 
-  /* карта: темніший (у темній темі світліший) будинок спожив більше. {items [{id, v, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
+  /* карта: кольорове фото, будинки підсвічено однією теплою шкалою — більше спожив, насиченіший колір. {items [{id, v, p — частка, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
      shortcut: знімок для телефона чи комп’ютера обираємо під час малювання; після повороту екрана він оновиться з наступним перемальовуванням */
   function CMap(o){const K=matchMedia('(max-width:640px)').matches?'m':'w',M=PW_MAP[K],mx=Math.max(1,...o.items.map(i=>i.v)),go=id=>pwPick(o.sel===id?'':id),at=id=>'left:'+pct(M.at[id][0],M.W)+';top:'+pct(M.at[id][1],M.H)+(M.at[id][0]/M.W>.85?';--sx:-62%':'');
     const img=PWS.img[K]=PWS.img[K]||el('img',{src:PW_IMG[K],alt:'',width:M.W,height:M.H});
-    const sv=se('svg',{viewBox:'0 0 '+M.W+' '+M.H,class:'pwv-svg','aria-hidden':'true'},...o.items.map(i=>tip(se('polygon',{class:'ar',points:M.p[i.id],style:'--o:'+(.16+.6*i.v/mx).toFixed(3),onclick:()=>go(i.id)}),i.tip)),...(o.sel?['a','b'].map(c=>se('polygon',{class:'ring '+c,points:M.p[o.sel]})):[]));
-    return el('div',{class:'pwv-map',role:'group','aria-label':'Карта будинків'},img,sv,o.items.map(i=>tip(el('button',{type:'button',class:'pwv-tag'+(i.id===o.hot?' hot':''),'data-k':'pwm-'+i.id,'aria-pressed':String(o.sel===i.id),'aria-label':PW_BY[i.id].sh+', '+N(i.v)+' кВт·год',style:at(i.id),onclick:()=>go(i.id)},i.id===o.hot?dot():null,K==='m'?PW_BY[i.id].sh.replace('Буд. ',''):PW_BY[i.id].sh),i.tip)),el('span',{class:'pwv-tag no',style:at('hotel'),text:'Готель'}));}
+    const sv=se('svg',{viewBox:'0 0 '+M.W+' '+M.H,class:'pwv-svg','aria-hidden':'true'},...o.items.map(i=>tip(se('polygon',{class:'ar'+(o.sel&&o.sel!==i.id?' dim':''),points:M.p[i.id],style:'--t:'+pct(Math.max(0,i.v),mx),onclick:()=>go(i.id)}),i.tip)),...(o.sel?['a','b'].map(c=>se('polygon',{class:'ring '+c,points:M.p[o.sel]})):[]));
+    return el('div',{class:'pwv-map',role:'group','aria-label':'Карта будинків'},img,sv,o.items.map(i=>tip(el('button',{type:'button',class:'pwv-tag'+(i.id===o.hot?' hot':''),'data-k':'pwm-'+i.id,'aria-pressed':String(o.sel===i.id),'aria-label':PW_BY[i.id].sh+' '+P1(i.p)+', '+N(i.v)+' кВт·год',style:at(i.id),onclick:()=>go(i.id)},i.id===o.hot?dot():null,K==='m'?PW_BY[i.id].sh.replace('Буд. ',''):PW_BY[i.id].sh,' ',el('small',{text:P1(i.p)})),i.tip)),el('span',{class:'pwv-tag no',style:at('hotel'),text:'Готель'}));}
 
-  /* смуги від однієї лінії: {rows [{k, n, t, v, p, tip, go, on}], hot, f — формат числа, cls: two — назва над смугою, w {n,t,v,p} — ширини стовпців} */
+  /* смуги від однієї лінії: {rows [{k, n, t, v, p, tip, go, on}], hot, f — формат числа, cls: two — назва над смугою, heat — кольори карти, w {n,t,v,p} — ширини стовпців} */
   function Bars(o){const mx=Math.max(...o.rows.map(r=>r.v),0)||1,F=o.f||N;return el('ul',{class:'pwv-bars '+(o.cls||''),style:Object.entries(o.w||{}).map(([k,v])=>'--'+k+':'+v+'px').join(';')||null},o.rows.map(r=>{const h=r.k===o.hot,w=r.v/mx*100;
       return el('li',{},row('r'+(h?' hot':''),{...r,k:'pwb-'+String(r.k).replace(/["\\]/g,'')},el('span',{class:'n'},r.n,r.t?' ':null,r.t?el('small',{text:r.t}):null),el('span',{class:'t',text:r.t||''}),el('span',{class:'k'},r.v>0?el('i',{style:'--w:'+w.toFixed(2)+'%'},h&&w>=18?dot():null):null),el('span',{class:'v',text:F(r.v)}),el('span',{class:'p',text:r.p==null?'':P1(r.p)})));}));}
 

@@ -4321,19 +4321,20 @@ window.DLS=(function(){var t0=performance.now(),root=document.getElementById('dl
 <style id="pw-dashboard-css">
 /* ===== Облік електроенергії: карта, графіки, «Орендарі», «Генератори», «Питання» =====
    Стиль «Графіт»: одна шкала графіту, бурштин — лише позначка лідера або вибраного, червоний — лише борг і від’ємна різниця.
+   Виняток — «Огляд»: карта й смуги будинків мають одну теплу шкалу --pwv-map-1 → --pwv-map-2 (більше спожив — насиченіший колір).
    Картки мають вигляд .card застосунку, тут лише розкладка й графіки. Усі назви з префіксом pwv-, щоб не зачепити інші модулі. */
 :root{--pwv-1:#9BAFBF;--pwv-2:#6D808F;--pwv-3:#3E5466;--pwv-4:#1A2129;--pwv-t1:#0C1116;--pwv-t2:#0C1116;--pwv-t3:#fff;--pwv-t4:#fff;/* шкала: більше — темніше; t — текст на ній */
   --pwv-bar:#627483;--pwv-top:#1A2129;--pwv-on:#fff;--pwv-mark:#C98A2B;--pwv-debt:#B23A31;--pwv-debt-t:#9A332B;--pwv-ok-t:#1F6044;
   --pwv-axis:rgba(28,35,43,.55);--pwv-hair:rgba(28,35,43,.13);--pwv-hov:rgba(28,35,43,.055);
-  --pwv-map-bg:#EEF2F4;--pwv-map-f:grayscale(1) contrast(.82) brightness(1.32);--pwv-map-ink:#1A2129;--pwv-map-edge:rgba(26,33,41,.75);--pwv-tag:rgba(255,255,255,.95);--pwv-tag-t:#1A2129;--pwv-tag-l:rgba(26,33,41,.22)}
+  --pwv-map-bg:#EEF2F4;--pwv-map-f:brightness(1.26) saturate(1.2);--pwv-map-1:#FFE08A;--pwv-map-2:#E0690A;--pwv-map-edge:rgba(74,36,8,.7);--pwv-ring-1:#1A2129;--pwv-ring-2:#fff;/* обвід вибраного однаковий в обох темах */--pwv-tag:rgba(255,255,255,.95);--pwv-tag-t:#1A2129;--pwv-tag-l:rgba(26,33,41,.22)}
 :root[data-theme="dark"]{--pwv-1:#5C6E7C;--pwv-2:#8C9EAD;--pwv-3:#AEC1D0;--pwv-4:#ECF1F5;--pwv-t1:#fff;--pwv-t2:#10161C;--pwv-t3:#10161C;--pwv-t4:#10161C;
   --pwv-bar:#899BAA;--pwv-top:#ECF1F5;--pwv-on:#10161C;--pwv-mark:#D9A23A;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
   --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);
-  --pwv-map-bg:#141B22;--pwv-map-f:grayscale(1) contrast(.95) brightness(.72);--pwv-map-ink:#DCE5EC;--pwv-map-edge:rgba(236,241,245,.65);--pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}
+  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-map-1:#8A5A2E;--pwv-map-2:#FFB22E;--pwv-map-edge:rgba(255,235,200,.7);--pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pwv-1:#5C6E7C;--pwv-2:#8C9EAD;--pwv-3:#AEC1D0;--pwv-4:#ECF1F5;--pwv-t1:#fff;--pwv-t2:#10161C;--pwv-t3:#10161C;--pwv-t4:#10161C;
   --pwv-bar:#899BAA;--pwv-top:#ECF1F5;--pwv-on:#10161C;--pwv-mark:#D9A23A;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
   --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);
-  --pwv-map-bg:#141B22;--pwv-map-f:grayscale(1) contrast(.95) brightness(.72);--pwv-map-ink:#DCE5EC;--pwv-map-edge:rgba(236,241,245,.65);--pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}}
+  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-map-1:#8A5A2E;--pwv-map-2:#FFB22E;--pwv-map-edge:rgba(255,235,200,.7);--pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}}
 .pwv{--pm:var(--muted);--ps:color-mix(in srgb,var(--fg) 6%,transparent);--pc:var(--surface);min-width:0;line-height:1.45}
 .pwv *{box-sizing:border-box}.pwv [hidden]{display:none!important}
 :where(.pwv) button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
@@ -4363,19 +4364,23 @@ window.DLS=(function(){var t0=performance.now(),root=document.getElementById('dl
 
 /* ---------- карта комплексу ---------- */
 .pwv-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:28px;margin-top:18px;padding-top:20px;border-top:1px solid var(--pwv-hair)}
-.pwv-map{position:relative;overflow:hidden;border-radius:14px;background:var(--pwv-map-bg);box-shadow:0 0 0 1px var(--pwv-hair)}
-.pwv-map img{display:block;width:100%;height:auto;filter:var(--pwv-map-f);opacity:.62}.pwv-map svg.pwv-svg{position:absolute;inset:0;width:100%;height:100%}
-.pwv-map .ar{fill:var(--pwv-map-ink);fill-opacity:var(--o);stroke:var(--pwv-map-edge);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .15s}.pwv-map .ar:hover{fill-opacity:calc(var(--o) + .12)}
-.pwv-map .ring{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}.pwv-map .ring.a{stroke:#1A2129;stroke-width:3.5}.pwv-map .ring.b{stroke:var(--pwv-mark);stroke-width:1.5}
+.pwv-map{container:pwvm/inline-size;position:relative;overflow:hidden;border-radius:14px;background:var(--pwv-map-bg);box-shadow:0 0 0 1px var(--pwv-hair)}
+.pwv-map img{display:block;width:100%;height:auto;filter:var(--pwv-map-f)}.pwv-map svg.pwv-svg{position:absolute;inset:0;width:100%;height:100%}
+.pwv-map .ar{fill:color-mix(in oklch,var(--pwv-map-2) var(--t),var(--pwv-map-1));fill-opacity:.62;stroke:var(--pwv-map-edge);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .15s}.pwv-map .ar.dim{fill-opacity:.16;stroke-opacity:.45}.pwv-map .ar:hover{fill-opacity:.76}
+.pwv-map .ring{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}.pwv-map .ring.a{stroke:var(--pwv-ring-1);stroke-width:3.5}.pwv-map .ring.b{stroke:var(--pwv-ring-2);stroke-width:1.5}.pwv-map .pwv-dot{box-shadow:0 0 0 1.5px var(--pwv-ring-1)}
 .pwv-map .pwv-tag{position:absolute;transform:translate(var(--sx,-50%),-50%)!important;display:flex;align-items:center;gap:8px;padding:4px 11px;border-radius:99px;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap;background:var(--pwv-tag);color:var(--pwv-tag-t);box-shadow:0 0 0 1px var(--pwv-tag-l)}
+.pwv-map .pwv-tag small{display:none;font-size:inherit;font-weight:500;color:color-mix(in srgb,currentColor 78%,transparent)}@container pwvm (min-width:560px){.pwv-map .pwv-tag small{display:inline}}
+.pwv-ramp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px}.pwv-ramp span{display:inline-flex;align-items:center;gap:8px}
+.pwv-ramp i{width:72px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--pwv-map-1),color-mix(in oklch,var(--pwv-map-2),var(--pwv-map-1)),var(--pwv-map-2));box-shadow:inset 0 0 0 1px var(--pwv-map-edge)}
 .pwv-map button.pwv-tag::before{content:"";position:absolute;inset:-9px -4px}.pwv-map button.pwv-tag:hover{text-decoration:underline;text-underline-offset:3px}
-.pwv-map .pwv-tag.hot{background:var(--pwv-top);color:var(--pwv-on);box-shadow:0 0 0 1.5px var(--pwv-tag)}.pwv-map .pwv-tag.no{background:color-mix(in srgb,var(--pwv-tag) 80%,transparent);color:var(--pm);font-weight:500;font-size:12px;pointer-events:none}
+.pwv-map .pwv-tag.hot{background:var(--pwv-top);color:var(--pwv-on);box-shadow:0 0 0 1.5px var(--pwv-tag)}.pwv-map .pwv-tag.no{background:color-mix(in srgb,var(--pwv-tag) 92%,transparent);color:var(--pm);font-weight:500;font-size:12px;pointer-events:none}
 
 /* ---------- смуги від однієї лінії ---------- */
 .pwv-bars{--n:120px;--t:0px;--v:66px;--p:54px}
 .pwv-bars .r{display:grid;width:100%;grid-template-columns:var(--n) var(--t) minmax(0,1fr) var(--v) var(--p);align-items:center;min-height:36px;font-variant-numeric:tabular-nums}
 .pwv-bars .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;padding-right:12px}.pwv-bars .n small{display:none;margin-left:6px;font-size:12px;font-weight:500;color:var(--pm)}.pwv-bars .t{overflow:hidden;white-space:nowrap;color:var(--pm);font-size:13px}
 .pwv-bars .k{align-self:stretch;display:flex;align-items:center;border-left:1px solid var(--pwv-axis)}.pwv-bars .k i{position:relative;display:block;height:18px;width:var(--w);min-width:2px;background:var(--pwv-bar);border-radius:0 4px 4px 0}.pwv-bars .hot .k i{background:var(--pwv-top)}
+.pwv-bars.heat .k i{background:color-mix(in oklch,var(--pwv-map-2) var(--w),var(--pwv-map-1));box-shadow:inset 0 0 0 1px var(--pwv-map-edge)}.pwv-bars.heat [aria-pressed=true] .k i{box-shadow:inset 0 0 0 1.5px var(--pwv-ring-1),0 0 0 1.5px var(--pwv-ring-2)}.pwv-bars.heat .pwv-dot{display:none}
 .pwv-bars .pwv-dot{position:absolute;right:7px;top:50%;margin-top:-4px}
 .pwv-bars .v{text-align:right;font-weight:600;white-space:nowrap}.pwv-bars .p{text-align:right;color:var(--pm);font-size:13px;white-space:nowrap}.pwv-bars .hot :is(.n,.v){font-weight:700}
 .pwv-bars.two .r{grid-template-columns:minmax(0,1fr) auto var(--p);grid-template-areas:"n v p" "k k k";row-gap:3px;padding:7px 0;min-height:48px}
@@ -6254,7 +6259,7 @@ function pwWarn(D){const {P,C,per}=D,R=P.rows,W=[];const chk=((S.eS||{}).checks|
 /* Карта комплексу: рендер і контури будинків із duckslake.com, номери — з розмітки карти на сайті (B1-1 — 1.1, B1-2 — 1.2, B1-3 — 1.3, B2 — 2, B4 — 4, RESTRAUNT — ресторан, HOTEL — готель).
    w — широкий кадр 1920×850, m — мобільний 800×631; p — контури, at — де стоїть підпис. «hotel» — готель, в обліку його ще немає; «x» — набережна, тут живуть усі, хто не закріплений за будинком. */
 const PW_MAP={
- w:{W:1920,H:850,at:{'1.1':[398,306],'1.2':[776,196],'1.3':[1200,162],'2':[318,424],'4':[912,452],'5':[1714,372],'hotel':[1522,118],'x':[1356,520]},p:{
+ w:{W:1920,H:850,at:{'1.1':[398,306],'1.2':[776,196],'1.3':[1200,162],'2':[318,424],'4':[912,452],'5':[1714,300],'hotel':[1575,118],'x':[1356,520]},p:{
   'x':'1180.5,609 1197,576 1201.5,555 1224,537 1251,529.5 1284,511.5 1314,490.5 1362,466.5 1392,459.6 1450.5,456.6 1464,474 1488,504 1510.5,531 1509,547.5 1488,553.5 1392,567 1272,589.5 1191,609',
   '4':'1049.12,244.22 928.27,286.01 928.84,311.42 750.39,374.67 719.89,356.6 558.39,411.94 574.77,512.46 552.74,521.49 579.67,543.03 583.78,596.94 615.68,621.84 656.66,604.63 702.39,641.21 702.39,656.46 680.84,667.01 676.59,669.1 742.48,720.83 1256.36,468.97 1268.22,331.19',
   '2':'702.39,641.21 656.66,604.63 615.68,621.84 585.49,597.54 579.67,543.03 552.74,521.49 547.2,524.23 545.4,519.23 523.38,502.86 519.42,467.28 360.74,353.21 119.61,428.32 176.65,636.69 311.61,790.29 351.71,771.09 372.6,793.11 451.66,756.97 492.88,801.02 651,723.66 645.92,684.13 702.39,656.46',
@@ -6277,7 +6282,7 @@ const PW_MAP={
    Стиль «Графіт»: одна шкала графіту, бурштинова позначка на лідері або вибраному, червоний лише для боргу й від’ємної різниці.
    Кожна функція бере готові числа й повертає вузол. Стилі — .pwv-… */
 const PWV=(()=>{
-  const N=(v,k)=>pwN(v,k||0),P1=v=>(+v||0).toLocaleString('uk-UA',{minimumFractionDigits:1,maximumFractionDigits:1})+'%',PT=v=>N(v,1)+'%';/* P1 — у стовпцях, PT — у реченнях */
+  const N=(v,k)=>pwN(v,k||0),P1=v=>(+v||0).toLocaleString('uk-UA',{minimumFractionDigits:1,maximumFractionDigits:1}).replace('-','−')+'%',PT=v=>N(v,1)+'%';/* P1 — у стовпцях, PT — у реченнях */
   const NS='http://www.w3.org/2000/svg',se=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const x in a||{}){const v=a[x];if(v==null)continue;if(x.startsWith('on'))n.addEventListener(x.slice(2),v);else n.setAttribute(x,v);}n.append(...k);return n;};
   const dot=()=>el('span',{class:'pwv-dot','aria-hidden':'true'}),pct=(v,t)=>(v/(t||1)*100).toFixed(2)+'%';
   /* підказка: значення першим рядком, далі пояснення; працює і з клавіатури */
@@ -6298,14 +6303,14 @@ const PWV=(()=>{
   const Nums=o=>el('div',{class:'pwv-nums'},el('div',{},el('div',{class:'l'},el('span',{text:o.label}),...(o.btns||[]).filter(Boolean).map(([t,f,k])=>pwBtn('ghost sm',null,t,f,{'data-k':k}))),el('div',{class:'v'},o.v,el('small',{text:o.u}))),
     el('dl',{class:'f'+o.facts.length},o.facts.map(([v,t])=>el('div',{},el('dt',{text:t}),el('dd',{text:v})))));
 
-  /* карта: темніший (у темній темі світліший) будинок спожив більше. {items [{id, v, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
+  /* карта: кольорове фото, будинки підсвічено однією теплою шкалою — більше спожив, насиченіший колір. {items [{id, v, p — частка, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
      shortcut: знімок для телефона чи комп’ютера обираємо під час малювання; після повороту екрана він оновиться з наступним перемальовуванням */
   function CMap(o){const K=matchMedia('(max-width:640px)').matches?'m':'w',M=PW_MAP[K],mx=Math.max(1,...o.items.map(i=>i.v)),go=id=>pwPick(o.sel===id?'':id),at=id=>'left:'+pct(M.at[id][0],M.W)+';top:'+pct(M.at[id][1],M.H)+(M.at[id][0]/M.W>.85?';--sx:-62%':'');
     const img=PWS.img[K]=PWS.img[K]||el('img',{src:PW_IMG[K],alt:'',width:M.W,height:M.H});
-    const sv=se('svg',{viewBox:'0 0 '+M.W+' '+M.H,class:'pwv-svg','aria-hidden':'true'},...o.items.map(i=>tip(se('polygon',{class:'ar',points:M.p[i.id],style:'--o:'+(.16+.6*i.v/mx).toFixed(3),onclick:()=>go(i.id)}),i.tip)),...(o.sel?['a','b'].map(c=>se('polygon',{class:'ring '+c,points:M.p[o.sel]})):[]));
-    return el('div',{class:'pwv-map',role:'group','aria-label':'Карта будинків'},img,sv,o.items.map(i=>tip(el('button',{type:'button',class:'pwv-tag'+(i.id===o.hot?' hot':''),'data-k':'pwm-'+i.id,'aria-pressed':String(o.sel===i.id),'aria-label':PW_BY[i.id].sh+', '+N(i.v)+' кВт·год',style:at(i.id),onclick:()=>go(i.id)},i.id===o.hot?dot():null,K==='m'?PW_BY[i.id].sh.replace('Буд. ',''):PW_BY[i.id].sh),i.tip)),el('span',{class:'pwv-tag no',style:at('hotel'),text:'Готель'}));}
+    const sv=se('svg',{viewBox:'0 0 '+M.W+' '+M.H,class:'pwv-svg','aria-hidden':'true'},...o.items.map(i=>tip(se('polygon',{class:'ar'+(o.sel&&o.sel!==i.id?' dim':''),points:M.p[i.id],style:'--t:'+pct(Math.max(0,i.v),mx),onclick:()=>go(i.id)}),i.tip)),...(o.sel?['a','b'].map(c=>se('polygon',{class:'ring '+c,points:M.p[o.sel]})):[]));
+    return el('div',{class:'pwv-map',role:'group','aria-label':'Карта будинків'},img,sv,o.items.map(i=>tip(el('button',{type:'button',class:'pwv-tag'+(i.id===o.hot?' hot':''),'data-k':'pwm-'+i.id,'aria-pressed':String(o.sel===i.id),'aria-label':PW_BY[i.id].sh+' '+P1(i.p)+', '+N(i.v)+' кВт·год',style:at(i.id),onclick:()=>go(i.id)},i.id===o.hot?dot():null,K==='m'?PW_BY[i.id].sh.replace('Буд. ',''):PW_BY[i.id].sh,' ',el('small',{text:P1(i.p)})),i.tip)),el('span',{class:'pwv-tag no',style:at('hotel'),text:'Готель'}));}
 
-  /* смуги від однієї лінії: {rows [{k, n, t, v, p, tip, go, on}], hot, f — формат числа, cls: two — назва над смугою, w {n,t,v,p} — ширини стовпців} */
+  /* смуги від однієї лінії: {rows [{k, n, t, v, p, tip, go, on}], hot, f — формат числа, cls: two — назва над смугою, heat — кольори карти, w {n,t,v,p} — ширини стовпців} */
   function Bars(o){const mx=Math.max(...o.rows.map(r=>r.v),0)||1,F=o.f||N;return el('ul',{class:'pwv-bars '+(o.cls||''),style:Object.entries(o.w||{}).map(([k,v])=>'--'+k+':'+v+'px').join(';')||null},o.rows.map(r=>{const h=r.k===o.hot,w=r.v/mx*100;
       return el('li',{},row('r'+(h?' hot':''),{...r,k:'pwb-'+String(r.k).replace(/["\\]/g,'')},el('span',{class:'n'},r.n,r.t?' ':null,r.t?el('small',{text:r.t}):null),el('span',{class:'t',text:r.t||''}),el('span',{class:'k'},r.v>0?el('i',{style:'--w:'+w.toFixed(2)+'%'},h&&w>=18?dot():null):null),el('span',{class:'v',text:F(r.v)}),el('span',{class:'p',text:r.p==null?'':P1(r.p)})));}));}
 
@@ -6371,7 +6376,7 @@ function pwPayP(D,b){const G=pwPayG(D,b),z={k:0,L:[]},no=[...(G.no||z).L,...(G.p
 function pwActs(D,b){const {N}=PWV,[,no,none]=pwPayP(D,b),R=[],nm=L=>{const U=[...new Set(L.map(o=>o.s))];return U.slice(0,3).join(', ')+(U.length>3?' і ще '+(U.length-3):'');};
   if(D.dzPer&&no.c)R.push({w:no.v,v:N(no.v),u:pwKwh,bad:1,n:'Нагадати про оплату: '+pwRez(no.c),s:nm(no.L),go:()=>pwGo('ten',{pwPay:'no'})});
   if(D.dzPer&&none.c){const y=[...new Set(none.L.map(o=>pwTx((pwE(o.c)||{}).why)))];R.push({w:none.v,v:N(none.v),u:pwKwh,n:'Виставити рахунки: '+pwRez(none.c),s:nm(none.L)+(y.length===1&&y[0]?'. '+pwCap(y[0]):''),go:()=>pwGo('ten',{pwPay:'none'})});}
-  D.open.filter(w=>!b||!w.b.length||w.b.includes(b)).forEach(w=>{const I=w.k==='input'?pwBal(D).filter(z=>w.b.includes(z.k)&&(!b||z.k===b)):[],bad=I.filter(z=>z.d<-1),mis=I.filter(z=>z.i==null),n=bad.length?[-pwAdd(bad,z=>z.d),pwKwh,(bad.length>1?'Звірити вводи будинків ':'Звірити ввід будинку ')+bad.map(z=>z.k).sort().join(' і '),(bad.length>1?'показують':'показує')+' менше, ніж спожили резиденти й МЗК'+(mis.length?'; ввід не вписано: '+mis.map(z=>z.k).join(', '):'')]:mis.length?[pwAdd(mis,z=>z.u),pwKwh,'Вписати ввід у таблицю: '+mis.map(z=>z.n.toLowerCase()).join(', '),'показники є, а споживання не пораховано']:w.n;
+  D.open.filter(w=>!b||!w.b.length||w.b.includes(b)).forEach(w=>{const I=w.k==='input'?pwBal(D).filter(z=>w.b.includes(z.k)&&(!b||z.k===b)):[],bad=I.filter(z=>z.d<-1),mis=I.filter(z=>z.i==null),n=bad.length?[-pwAdd(bad,z=>z.d),pwKwh,(bad.length>1?'Звірити вводи будинків ':'Звірити ввід будинку ')+bad.map(z=>z.k).sort().join(', ').replace(/, (?=[^,]*$)/,' і '),(bad.length>1?'показують':'показує')+' менше, ніж спожили резиденти й МЗК'+(mis.length?'; ввід не вписано: '+mis.map(z=>z.k).join(', '):'')]:mis.length?[pwAdd(mis,z=>z.u),pwKwh,'Вписати ввід у таблицю: '+mis.map(z=>z.n.toLowerCase()).join(', '),'показники є, а споживання не пораховано']:w.n;
     R.push({sh:w.sh,w:n&&n[1]===pwKwh?n[0]:0,v:n?N(n[0]):'1',u:n?n[1]:'питання',n:n?n[2]:w.t,s:n?n[3]:'',go:()=>pwGo(w.k==='input'&&bad.length?'net':'dq')});});return R.sort((x,y)=>y.w-x.w);}
 
 /* ---- Огляд ---- */
@@ -6380,9 +6385,9 @@ function pwHome(D){const {P,per,C}=D,out=[],{N,PT,Head,Card,Bars}=PWV,b=S.pwBld|
   /* скільки спожито й де */
   const rank=PW_B.map(x=>({...x,v:bv(x.id)})).sort((x,y)=>y.v-x.v),top=rank[0],hot=b||top.id,tipB=x=>()=>[N(x.v)+' '+pwKwh,x.n,PT(x.v/(C.net||1)*100)+' від усього',N(x.v/D.days)+' за добу',cnt(O.filter(o=>o.b===x.id))+' споживають'];
   const hero=Card(PWV.Nums({label:X?X.n+', '+mon:'Спожито за '+mon,btns:[b&&['Показати всі будинки',()=>pwPick(''),'pw-all']],v:N(v),u:pwKwh,facts:b?[[PT(v/(C.net||1)*100),'від усього спожитого'],[N(v/D.days),pwKwh+' за добу'],[cnt(A),'резидентів споживають'],[C.pct==null?'—':N(v*(1+C.pct/100)),pwKwh+' з транзитом']]:[[N(C.sup),pwKwh+' від мережі'],[N(v/D.days),pwKwh+' за добу'],[cnt(A),'резидентів споживають'],[C.pct==null?'—':PT(C.pct),'різниця з мережею']]}),
-    el('div',{class:'pwv-spread'},el('div',{},PWV.CMap({items:rank.map(x=>({id:x.id,v:x.v,tip:tipB(x)})),hot,sel:b}),el('p',{class:'pwv-note',text:'Що помітніший будинок, то більше він спожив. Готель не в обліку.'})),
+    el('div',{class:'pwv-spread'},el('div',{},PWV.CMap({items:rank.map(x=>({id:x.id,v:x.v,p:x.v/(C.net||1)*100,tip:tipB(x)})),hot,sel:b}),el('p',{class:'pwv-note pwv-ramp'},C.net?el('span',{role:'img','aria-label':'Колір будинку: частка спожитого від 0% до '+PWV.P1(top.v/C.net*100)},'Частка: 0%',el('i',{}),PWV.P1(top.v/C.net*100)):null,el('span',{text:'Готель не в обліку'}))),
       el('div',{},Head(!C.net?'За '+mon+' споживання немає':b?(b==='x'?'Споживачі поза будинками':X.n)+' на '+(rank.findIndex(x=>x.id===b)+1)+'-му місці: '+PT(v/(C.net||1)*100)+' усього':(top.id==='x'?'Споживачі поза будинками беруть ':top.n+' споживає ')+PWV.frac(top.v/C.net*100)+' всієї електроенергії',pwKwh+' за '+mon+' і частка від усього'),
-        Bars({hot,w:{n:86,v:66,p:54},rows:rank.map(x=>({k:x.id,n:x.sh,v:x.v,p:x.v/(C.net||1)*100,tip:tipB(x),go:()=>pwPick(b===x.id?'':x.id),on:b===x.id}))}))));
+        Bars({cls:'heat',hot,w:{n:86,v:66,p:54},rows:rank.map(x=>({k:x.id,n:x.sh,v:x.v,p:x.v/(C.net||1)*100,tip:tipB(x),go:()=>pwPick(b===x.id?'':x.id),on:b===x.id}))}))));
   /* що зробити */
   const Q=pwActs(D,b),Q4=Q.slice(0,4),act=Card(Head(Q.length?'Потребує уваги: '+Q.length+'\u00a0'+plural(Q.length,'справа','справи','справ'):'Потребує уваги'),Q.length?PWV.Act(Q4):el('p',{class:'pwv-note',text:'Усе гаразд: нічого не потребує уваги.'}));
   if(Q.length>4)act.append(el('div',{class:'pwv-foot'},el('span',{text:'Ще '+(Q.length-4)+': '+Q.slice(4).map(r=>r.sh||r.n).join(', ')}),el('button',{type:'button',class:'pwv-lnk','data-k':'pw-dq',text:'Усі питання',onclick:()=>pwGo('dq')})));
@@ -6458,7 +6463,7 @@ function pwNet(D){const {C}=D,{N,PT,Head,Card}=PWV,mon=pwMon(D.per),bad=C.sums.f
   /* найбільший мінус першим, без вводу — в кінці */
   const B=pwBal(D).sort((x,y)=>(x.d==null)-(y.d==null)||(x.d==null?y.u-x.u:x.d-y.d)),neg=B.filter(z=>z.d<-1),no=B.filter(z=>z.d==null),nv=pwAdd(no,z=>z.u),ext=B.filter(z=>z.ext.length);
   const top=C.sup==null?null:Card(PWV.Nums({label:C.sup<C.net?'Споживачі показали більше, ніж дала мережа':'Мережа дала більше, ніж записано за споживачами',v:N(Math.abs(C.sup-C.net)),u:pwKwh,facts:[[N(C.sup),pwKwh+' від мережі'],[N(C.net),pwKwh+' спожито'],[C.pct==null?'—':PT(C.pct),'різниця від спожитого']]}));
-  const bal=B.length?Card(Head(neg.length?(neg.length>1?'У будинках ':'У будинку ')+neg.map(z=>z.k).sort().join(' і ')+' ввід показав менше, ніж спожито':B.length>no.length?'Жоден ввід не показав менше, ніж спожито':'Вводи будинків не вписано',pwKwh+' за '+mon+'. МЗК — місця загального користування',PWV.Key([['in','Ввід'],['us','Спожито разом із МЗК']])),PWV.Bal(B,S.pwBld),
+  const bal=B.length?Card(Head(neg.length?(neg.length>1?'У будинках ':'У будинку ')+neg.map(z=>z.k).sort().join(', ').replace(/, (?=[^,]*$)/,' і ')+' ввід показав менше, ніж спожито':B.length>no.length?'Жоден ввід не показав менше, ніж спожито':'Вводи будинків не вписано',pwKwh+' за '+mon+'. МЗК — місця загального користування',PWV.Key([['in','Ввід'],['us','Спожито разом із МЗК']])),PWV.Bal(B,S.pwBld),
     el('p',{class:'pwv-note',text:'Мінус: спожито більше, ніж показав ввід, тож показники треба звірити.'+(ext.length?' '+ext.map(z=>PW_BY[z.k].n+' рахуємо разом із «'+z.ext.map(o=>o.s+'» ('+N(o.net)+')').join(', «')).join(', ')+': вони стоять поза будинками, але живляться звідти.':'')})):null;
   const blind=no.length?Card(Head(PT(Math.round(nv/(C.net||1)*100))+' спожитого звірити ні з чим','Не вписано ввід, '+pwKwh+' за '+mon),PWV.Bars({cls:'two',w:{p:54},rows:no.map(z=>({k:z.k,n:z.n,v:z.u,p:z.u/(C.net||1)*100}))}),el('p',{class:'pwv-note',text:'Поки ввід не вписано, різницю тут не порахувати.'})):null;
   const out=[pwW('pwv-in',top,el('div',{class:'pwv-g'},bal,el('div',{class:'pwv-in'},pwGapCard(D,1),blind))),el('h2',{class:'pwv-h2',text:'Щити й лічильники'}),el('p',{class:'muted small',style:'margin:0',text:'Числа — кВт·год нетто. «Різниця» = ввід − споживачі − МЗК. «—» — у таблиці немає даних.'}),el('div',{class:'pw-tree'},C.tree.map(t=>pwNode(D,t,0)),C.loose.map(t=>pwNode(D,t,0))),
