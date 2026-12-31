@@ -489,14 +489,10 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 @media (min-width:900px){#scroller{left:232px}body{padding-left:0}}
 header.top{top:0!important}
 /* motion */
-@keyframes inR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
-@keyframes inL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes fadeT{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes bgIn{from{background:rgba(6,20,24,0)}}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
-  #app.enter-r{animation:inR .24s cubic-bezier(.2,.8,.2,1)}
-  #app.enter-l{animation:inL .24s cubic-bezier(.2,.8,.2,1)}
   #pageTitle.tfade{animation:fadeT .2s ease-out}
   .sheet-bg{animation:bgIn .2s ease-out}
   .sheet{animation:up .26s cubic-bezier(.2,.8,.2,1)!important}
@@ -522,7 +518,7 @@ nav.tabs .in{max-width:540px!important;position:relative;z-index:1}
 nav.tabs button{min-height:54px!important;border-radius:24px;font-size:11px!important;background:transparent!important}
 nav.tabs button svg{width:23px!important;height:23px!important}
 .tab-ind{position:absolute;z-index:0;border-radius:24px;background:var(--glass-ind);box-shadow:inset 0 1px 0 var(--glass-hi),0 6px 16px -8px rgba(6,20,24,.45);pointer-events:none;opacity:0}
-@media (prefers-reduced-motion:no-preference){.tab-ind{transition:left .45s cubic-bezier(.34,1.4,.5,1),top .45s cubic-bezier(.34,1.4,.5,1),width .35s ease,height .35s ease,opacity .2s}}
+@media (prefers-reduced-motion:no-preference){.tab-ind{transition:left .36s cubic-bezier(.22,1,.36,1),top .36s cubic-bezier(.22,1,.36,1),width .36s cubic-bezier(.22,1,.36,1),height .36s cubic-bezier(.22,1,.36,1),opacity .2s}}
 .wrap{padding-bottom:calc(112px + var(--sab,0px))!important}
 .composer{bottom:calc(84px + var(--sab,0px))!important;left:max(12px,env(safe-area-inset-left,0px))!important;right:max(12px,env(safe-area-inset-right,0px))!important;
   border:1px solid var(--glass-brd)!important;border-radius:26px;background:var(--glass)!important;padding:8px!important;
@@ -1584,10 +1580,6 @@ html.hw .stat.ducks-stat b svg{--dk-b:#FFE3B8;--dk-w:#F6B76E;--dk-k:#FFD166;--dk
 .fc-t{display:flex;flex-direction:column;min-width:0}.fc-t b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fc-t span{font-size:12px;opacity:.65}
 .vidbox{width:min(300px,66vw)}.vidbox video{width:100%;max-height:380px;display:block;background:#000;border-radius:15px}
 /* ===== shifts control panel ===== */
-.sh-nav{display:flex;align-items:center;gap:8px;padding:8px!important}
-.sh-nav .iconbtn{box-shadow:none;background:var(--surface-2)}
-.sh-nav-c{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.25}
-.sh-nav-c b{font-size:16px;text-transform:capitalize}
 .sh-stats.four{grid-template-columns:repeat(4,1fr)}
 .sh-stats.four .card{padding:12px 10px}
 .sh-stats.four .muted{font-size:11.5px}
@@ -2026,9 +2018,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 /* ===== облік води ===== */
 .w-cell{display:block;min-width:0}.w-cell small{display:none;font-size:11px;font-weight:800;color:var(--muted);margin:0 0 3px 4px;text-transform:uppercase;letter-spacing:.04em}
 
-.w-per{display:flex;align-items:center;gap:8px;padding:8px!important}.w-per .iconbtn{box-shadow:none;background:var(--surface-2)}
-.w-per-c{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.25}.w-per-c b{font-size:16px}
-.bp-wrap{display:flex;flex-direction:column;gap:8px}.bp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px!important}.bp-d{display:flex;align-items:center;gap:8px;margin:0}.bp-d input{width:auto;min-height:40px}.bp-h{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.bp-warn{color:#b26b00}.bp-lnk{border:0;background:none;padding:0;font:inherit;color:var(--accent,#1F6F78);text-decoration:underline;cursor:pointer}.bp-imp{display:flex;flex-direction:column;gap:4px}.w-dt{display:block;font-size:11px;color:var(--muted)}
+.bp-lnk{border:0;background:none;padding:0;font:inherit;color:var(--fg);font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px;cursor:pointer}.bp-lnk:hover{text-decoration-color:currentColor}.bp-imp{display:flex;flex-direction:column;gap:4px}.w-dt{display:block;font-size:11px;color:var(--muted)}
 .w-drop{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#3E8FD6,#2BB3C9);flex:none}.w-drop svg{width:20px;height:20px}
 .w-drop.big{width:64px;height:64px;border-radius:20px}.w-drop.big svg{width:34px;height:34px}
 .w-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media (max-width:900px){.w-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2332,8 +2322,6 @@ html.hw .pf-cover{background:radial-gradient(120% 140% at 0% 0%,rgba(242,138,30,
 @media (max-width:380px){.pf-act{min-width:58px;padding:9px 4px}.pf-al{font-size:11px}.pf-row .btn{padding-inline:10px}}
 
 /* ===== графік ===== */
-.sc-now{color:var(--accent)!important;font-weight:700}
-.sc-bar{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .sc-seg{flex:0 1 auto}.sc-seg button svg{width:16px;height:16px}
 @media (max-width:620px){.sc-seg{flex:1}.sc-seg button{flex:1;justify-content:center}}
 .sc-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -2459,8 +2447,6 @@ html.strict.hw:not([data-theme="dark"]){--app-grad:radial-gradient(110% 50% at 5
 html.strict.hw .btn:not(.ghost):not(.danger):not(.sm){background:linear-gradient(135deg,#C96A1B,#E08A2E)!important;color:#fff!important}
 
 .composer::before{background:none!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
-@media (min-width:1200px){body.chatmode #app.enter-r,body.chatmode #app.enter-l{animation:fadeOnly .2s ease-out!important;transform:none!important}}
-@keyframes fadeOnly{from{opacity:.4}to{opacity:1}}
 
 /* ===== графік v2 ===== */
 .sc-wk{grid-template-columns:minmax(140px,1.1fr) repeat(var(--cols),minmax(124px,1fr)) minmax(76px,.5fr)!important;min-width:1060px!important}
@@ -3127,10 +3113,8 @@ html.ios .hero.hero2 .pill,html.ios .hero2 .hw-chip{background:var(--surface-2)!
 .w-tot.dev>span{display:flex;flex-direction:column;gap:3px;min-width:0}.w-dexp{color:var(--muted);font-weight:600;font-size:12.5px;line-height:1.35}.w-dmiss{color:var(--amber-ink);font-weight:700;font-size:12.5px;line-height:1.35}
 .pm-res{font-size:12px;font-weight:800}.pm-res.good{color:#1baf7a}.pm-res.bad{color:#d03b3b}
 /* ---------- Облік електроенергії ---------- */
-.pw-st{border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 10px;border-radius:999px}
-.pw-st i{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}.pw-st i.on{background:var(--ok)}
-.pw-per .w-per-c{text-align:center}:is(.pw-pay,.pw-c) .wb-h{flex-wrap:wrap;gap:2px 8px}
-.pw-kpi b{line-height:1.2}.pw-acts{display:flex;gap:8px;flex-wrap:wrap}.pw-acts .btn,.pw-foot .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}.pw-acts svg{width:18px;height:18px;flex:none}
+:is(.pw-pay,.pw-c) .wb-h{flex-wrap:wrap;gap:2px 8px}
+.pw-kpi b{line-height:1.2}.pw-foot .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .pw-tabs{align-self:flex-start}.pw-tabs button{flex-direction:row!important;gap:7px;white-space:nowrap}
 .seg.pw-tabs small,.pw-cnt{min-width:22px;padding:3px 7px;border-radius:999px;background:var(--amber-soft);color:var(--amber-ink);font-size:12px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2}
 .pw-ban{display:flex;align-items:center;gap:12px;padding:12px 16px!important}.pw-ban>span{flex:1;min-width:0}.pw-ban>svg{width:22px;height:22px;flex:none;color:var(--accent-ink)}
@@ -3191,14 +3175,14 @@ html.ios .hero.hero2 .pill,html.ios .hero2 .hw-chip{background:var(--surface-2)!
 .sheet:has(.pw-foot){padding-bottom:0!important}.sheet:has(.pw-foot)>*{flex:none}
 .sheet:has(.pw-foot) textarea{font-weight:500}.sheet:has(.pw-foot) textarea::placeholder{color:color-mix(in srgb,var(--muted) 78%,transparent)}
 .pw-foot{position:sticky;bottom:0;z-index:2;margin-inline:-24px;padding:14px 24px;border-radius:18px 18px 0 0;background:var(--surface);border-top:1px solid var(--line);flex-wrap:nowrap}@media (max-width:899px){.pw-foot{margin-inline:-16px;padding:12px 16px calc(12px + var(--sab,0px))}}.pw-cmp{flex-wrap:nowrap}.pw-cmp select{flex:1;min-width:0}.pw-g .pw-m{padding:6px 0}.pw-g:hover{transform:none}
-@media (hover:hover) and (pointer:fine){.pw-tr[type=button]:hover,.pw-li:hover,.pw-pl button:hover,button.pw-br:hover,.pw-st:hover,.pw-q>summary:hover,.pw-nd>summary:hover,.pw-chk>summary:hover{background:color-mix(in srgb,var(--muted) 9%,transparent)}.pw-prem:not(:disabled):hover{background:color-mix(in srgb,var(--muted) 14%,var(--surface))}.pw-lk:hover{text-decoration-color:currentColor}}
-:is(.pw-tr[type=button],.pw-li,.pw-pl button,button.pw-br,.pw-prem:not(:disabled),.pw-st,.pw-nd>summary,.pw-q>summary,.pw-chk>summary):active{background:color-mix(in srgb,var(--muted) 16%,transparent)}
+@media (hover:hover) and (pointer:fine){.pw-tr[type=button]:hover,.pw-li:hover,.pw-pl button:hover,button.pw-br:hover,.pw-q>summary:hover,.pw-nd>summary:hover,.pw-chk>summary:hover{background:color-mix(in srgb,var(--muted) 9%,transparent)}.pw-prem:not(:disabled):hover{background:color-mix(in srgb,var(--muted) 14%,var(--surface))}.pw-lk:hover{text-decoration-color:currentColor}}
+:is(.pw-tr[type=button],.pw-li,.pw-pl button,button.pw-br,.pw-prem:not(:disabled),.pw-nd>summary,.pw-q>summary,.pw-chk>summary):active{background:color-mix(in srgb,var(--muted) 16%,transparent)}
 html :is(.pw-tr,.pw-li,.pw-pl button,.pw-br,.pw-nd>summary,.pw-q>summary,.pw-chk>summary):focus-visible{outline-offset:-2px}
 html.gg .pw-nd.l0{background:var(--gg-surf);box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd),var(--gg-out)}html.gg :is(.pw-box,.pw-sum,.pw-pick){box-shadow:var(--gg-well),inset 0 0 0 1px var(--gg-rimd)}
-@media (max-width:620px){.pw-acts .btn:first-child{flex:1 1 100%}.pw-acts .btn{flex:1;min-height:44px}.pw-acts.sub{display:none}.pw-ban{flex-wrap:wrap}.pw-ban>span{flex:1 1 200px}.pw-tabs{align-self:stretch}.pw-cmp{flex-wrap:wrap}}
+@media (max-width:620px){.pw-ban{flex-wrap:wrap}.pw-ban>span{flex:1 1 200px}.pw-tabs{align-self:stretch}.pw-cmp{flex-wrap:wrap}}
 /* пігулки й посилання модуля: контраст AA на склі в обох темах */
 html.gg.gg .pw-pill{background:color-mix(in srgb,var(--pc) 10%,transparent)}html.gg.gg .pw-pill.t-ok{--pc:var(--ok)}html.gg.gg .pw-pill.t-warn{--pc:var(--amber-ink)}html.gg.gg .pw-pill.t-law{--pc:var(--warn)}html.gg.gg .pw-pill.t-mute{--pc:var(--muted)}html.gg .pw-a{color:var(--accent-ink)}.seg.pw-tabs button[aria-pressed="true"] small{color:var(--fg)}
-@media (max-width:620px){:is(.pw-st,.pw-lk,.pw-a){position:relative}:is(.pw-st,.pw-a)::after{content:"";position:absolute;inset:-6px 0}.pw-lk::after{content:"";position:absolute;inset:-8px 0}:is(.pw-qa,.pw-qb,.pw-m,.pw-cmp,.pw-ban) .btn.sm{min-height:44px}}
+@media (max-width:620px){:is(.pw-lk,.pw-a){position:relative}.pw-a::after{content:"";position:absolute;inset:-6px 0}.pw-lk::after{content:"";position:absolute;inset:-8px 0}:is(.pw-qa,.pw-qb,.pw-m,.pw-cmp,.pw-ban) .btn.sm{min-height:44px}}
 @media (prefers-reduced-motion:reduce){:is(.pw-nd,.pw-chk,.pw-q)>summary>svg{transition:none}}
 .pm-rems,.pm-quick{display:flex;flex-wrap:wrap;gap:6px}.pm-quick{margin-top:-4px}
 .pm-rem{border:0;font:inherit;font-weight:700;font-size:13.5px;color:var(--fg);padding:8px 12px;border-radius:999px;background:var(--surface-2);cursor:pointer;min-height:38px}
@@ -3658,10 +3642,7 @@ label.cl-bh{flex-direction:row!important;align-items:center!important;gap:10px!i
 @media (hover:hover) and (pointer:fine){.dk-acc:hover::after{opacity:1}}.dk-acc:focus-visible::after{opacity:1}
 .uk-tile:has(.dk-acc){overflow:visible!important}
 /* графік: перемикач вигляду і швидке заповнення — без обрізання на телефоні */
-.sc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sc-bar .sc-seg{flex:1 1 320px;min-width:0}
 .sc-seg button{gap:6px;min-height:40px}.sc-seg button span{white-space:nowrap}
-.sc-acts{display:flex;gap:8px;flex:0 0 auto}.sc-acts .btn{min-height:40px;white-space:nowrap}
 .sc-sh{display:none}
 .sc-tools{display:flex;flex-direction:column;gap:8px;padding:12px 14px}
 .sc-qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -3669,8 +3650,6 @@ label.cl-bh{flex-direction:row!important;align-items:center!important;gap:10px!i
 .sc-qa .btn svg{width:16px;height:16px;flex:none}
 .sc-qa .btn.ghost{background:var(--surface-2)!important;border:1px solid var(--line)!important}
 @media (max-width:600px){
-  .sc-bar .sc-seg{flex:1 1 100%}
-  .sc-acts{flex:1 1 100%}.sc-acts .btn{flex:1;justify-content:center}
   .sc-lg{display:none}.sc-sh{display:inline}
   .sc-qa .btn{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;min-height:58px;font-size:13px;white-space:normal;line-height:1.15;text-align:center;padding:4px 6px}
 }
@@ -4085,7 +4064,7 @@ html.gg.gg{--bg:#D6E1E5;--surface:#F1F5F6;--surface-2:#E1E9EC;--fg:#1C232B;--mut
   --gg-sheet:linear-gradient(160deg,#F5F8F9,#D8E3E6);--gg-dim:rgba(20,28,36,.45);--gg-menu-shadow:-12px 0 32px rgba(28,35,43,.28);--gg-sheet-shadow:0 -10px 40px rgba(28,35,43,.25);
   --shadow:var(--gg-out);--app-grad:var(--gg-bg);color-scheme:light;
   /* рідке скло: lg-1/2 головна кнопка, q звичайна, d небезпечна, s обране, c чип */
-  --lg-1:rgba(44,58,70,.95);--lg-2:rgba(32,42,51,.94);--lg-fg:#FFFFFF;--lg-blik:rgba(255,255,255,.2);--lg-sheen:rgba(255,255,255,.06);--lg-sh:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -12px 18px -12px rgba(255,255,255,.2),0 0 0 1px rgba(26,33,41,.3),0 14px 24px -12px rgba(26,33,41,.62);--lg-sh-h:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -12px 18px -12px rgba(255,255,255,.3),0 0 0 1px rgba(26,33,41,.65),0 18px 30px -12px rgba(26,33,41,.72);--lg-q1:rgba(255,255,255,.88);--lg-q2:rgba(244,246,248,.56);--lg-q-blik:rgba(160,173,184,.24);--lg-q-sh:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(28,35,43,.17),0 8px 14px -8px rgba(28,35,43,.42);--lg-q-sh-h:inset 0 0 0 1px #fff,0 0 0 1px rgba(28,35,43,.38),0 12px 20px -8px rgba(28,35,43,.48);--lg-d1:rgba(255,244,242,.96);--lg-d2:rgba(253,235,232,.95);--lg-s1:#D9E1E5;--lg-s2:#C2CED4;--lg-s-sh:inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 1px rgba(28,35,43,.55),0 8px 14px -10px rgba(28,35,43,.6);--gg-late:#9A332B;--gg-ms:rgba(62,85,102,.14);--gg-ms-pm:var(--amber-soft);--lg-c-sh:inset 0 0 0 1px rgba(255,255,255,.75),0 0 0 1px var(--gg-rimd),0 4px 8px -6px rgba(28,35,43,.3);--gg-surf-in:var(--gg-surf);--lg-float:rgba(241,245,246,.95);--lg-press:inset 0 2px 7px rgba(9,11,13,.32),0 0 0 1px var(--gg-rimd)}
+  --lg-1:rgba(44,58,70,.95);--lg-2:rgba(32,42,51,.94);--lg-fg:#FFFFFF;--lg-blik:rgba(255,255,255,.2);--lg-sheen:rgba(255,255,255,.06);--lg-sh:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -12px 18px -12px rgba(255,255,255,.2),0 0 0 1px rgba(26,33,41,.3),0 14px 24px -12px rgba(26,33,41,.62);--lg-sh-h:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -12px 18px -12px rgba(255,255,255,.3),0 0 0 1px rgba(26,33,41,.65),0 18px 30px -12px rgba(26,33,41,.72);--lg-q1:rgba(255,255,255,.88);--lg-q2:rgba(244,246,248,.56);--lg-q-blik:rgba(160,173,184,.24);--lg-q-sh:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(28,35,43,.17),0 8px 14px -8px rgba(28,35,43,.42);--lg-q-sh-h:inset 0 0 0 1px #fff,0 0 0 1px rgba(28,35,43,.38),0 12px 20px -8px rgba(28,35,43,.48);--lg-d1:rgba(255,244,242,.96);--lg-d2:rgba(253,235,232,.95);--lg-s1:#D9E1E5;--lg-s2:#C2CED4;--lg-s-sh:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px rgba(28,35,43,.55),0 8px 14px -10px rgba(28,35,43,.6);--gg-late:#9A332B;--gg-ms:rgba(62,85,102,.14);--gg-ms-pm:var(--amber-soft);--lg-c-sh:inset 0 0 0 1px rgba(255,255,255,.75),0 0 0 1px var(--gg-rimd),0 4px 8px -6px rgba(28,35,43,.3);--gg-surf-in:var(--gg-surf);--lg-float:rgba(241,245,246,.95);--lg-press:inset 0 2px 7px rgba(9,11,13,.32),0 0 0 1px var(--gg-rimd)}
 @media (prefers-color-scheme:dark){html.gg.gg:not([data-theme="light"]){--bg:#17232A;--surface:#26353C;--surface-2:rgba(0,0,0,.22);--fg:#E8EDF1;--muted:#CAD3DA;--line:rgba(255,255,255,.12);
   --accent:#7E95A8;--accent-fg:#0F1A22;--gg-focus:#B4C7D5;--accent-soft:rgba(159,182,199,.14);--accent-ink:#D3E0EA;--ok:#8AD7B0;--warn:#F7B3AA;--amber:#EBC27A;--warn-soft:rgba(60,20,22,.55);--ok-soft:rgba(108,197,155,.10);--amber-soft:rgba(226,176,90,.12);--amber-ink:#F0CB8A;
   --mgr:rgba(255,255,255,.12);--mgr-fg:#E8EDF1;--gg-tint:rgba(255,255,255,.10);--gg-ic-mix:55%;--gg-btn-bg:#3E5466;--gg-btn-fg:#F1F4F7;--gg-badge:#C8463C;
@@ -4156,7 +4135,7 @@ html.gg.gg.gg.gg .sc-day.now:not([aria-pressed="true"]){box-shadow:inset 0 0 0 2
 @media (hover:hover) and (pointer:fine){
   html.gg.gg.gg :is(.btn:not(.tg,.mt-pdf,.mt-own),.iconbtn,.hbtn,.backbtn,.uk-go,.pc-ic:not(.tg),.tobottom):hover:not(:disabled){--lg-r:90%;translate:0 -1px;box-shadow:var(--lg-q-sh-h)!important}
   html.gg.gg.gg.gg .btn:not(.ghost,.danger,.tg,.mt-pdf,.mt-own):hover:not(:disabled){box-shadow:var(--lg-sh-h)!important}
-  html.gg.gg.gg :is(.dz-chip,.tkchip,.qc,.pick .pk,.sc-day,button.hi-chip,nav.tabs .side-me):hover{--lg-r:90%}
+  html.gg.gg.gg :is(.dz-chip,.pwv-chip,.pwv-f,.tkchip,.qc,.pick .pk,.sc-day,button.hi-chip,nav.tabs .side-me):hover{--lg-r:90%}
   html.gg :is(.tg,.mt-pdf):hover:not(:disabled){filter:brightness(1.06)}
   html.gg.gg.gg :is(.uk-tile,button.card,a.card,.pcard):hover{transform:none!important;translate:0 -2px;background:radial-gradient(260px 200px at var(--mx,50%) var(--my,0%),var(--lg-q-blik),transparent 74%),var(--gg-surf)!important}
 }
@@ -4179,7 +4158,7 @@ html.gg.gg .mz-chip{opacity:1;border:0;color:var(--fg);background:linear-gradien
 html.gg.gg .mz-chip[aria-pressed="true"]{background:linear-gradient(180deg,var(--lg-s1),var(--lg-s2));box-shadow:var(--lg-s-sh)}
 html.gg :is(.pc-t .online,.pf-seen.online){color:var(--ok)!important}
 html.gg .prog .bar{background:var(--gg-hero-bar)}
-html.gg .sc-now{color:var(--accent-ink)!important}html.gg .notes-chip.new .nc-t b::after{color:var(--amber-ink)!important}
+html.gg .notes-chip.new .nc-t b::after{color:var(--amber-ink)!important}
 html.gg .tobottom svg{color:var(--accent-ink)}
 html.gg .msg:not(.mine) .bubble .who{color:var(--accent-ink)}
 /* заголовок групи задач: така сама скляна плашка */
@@ -4320,27 +4299,26 @@ window.DLS=(function(){var t0=performance.now(),root=document.getElementById('dl
 
 <style id="pw-dashboard-css">
 /* ===== Облік електроенергії: карта, графіки, «Орендарі», «Генератори», «Питання» =====
-   Стиль «Графіт»: одна шкала графіту, бурштин — лише позначка лідера або вибраного, червоний — лише борг і від’ємна різниця.
-   Виняток — «Огляд»: карта й смуги будинків мають одну голубу шкалу --pwv-map-1 → --pwv-map-2 (більше спожив — насиченіший колір).
-   Картки мають вигляд .card застосунку, тут лише розкладка й графіки. Усі назви з префіксом pwv-, щоб не зачепити інші модулі. */
-:root{--pwv-1:#9BAFBF;--pwv-2:#6D808F;--pwv-3:#3E5466;--pwv-4:#1A2129;--pwv-t1:#0C1116;--pwv-t2:#0C1116;--pwv-t3:#fff;--pwv-t4:#fff;/* шкала: більше — темніше; t — текст на ній */
-  --pwv-bar:#627483;--pwv-top:#1A2129;--pwv-on:#fff;--pwv-mark:#C98A2B;--pwv-debt:#B23A31;--pwv-debt-t:#9A332B;--pwv-ok-t:#1F6044;
-  --pwv-axis:rgba(28,35,43,.55);--pwv-hair:rgba(28,35,43,.13);--pwv-hov:rgba(28,35,43,.055);
-  --pwv-map-bg:#EEF2F4;--pwv-map-f:brightness(1.26) saturate(1.2);--pwv-map-1:#C4EAFB;--pwv-map-2:#1E8FDB;--pwv-map-edge:rgba(6,48,80,.7);
-  --pwv-gl-1:rgba(255,255,255,.92);--pwv-gl-2:rgba(228,243,252,.82);--pwv-gl-e:rgba(255,255,255,.9);--pwv-hot-1:rgba(30,66,94,.86);--pwv-hot-2:rgba(8,28,44,.8);--pwv-hot-e:rgba(190,228,250,.5);--pwv-gl-s:rgba(8,34,54,.5);--pwv-gl-h:rgba(255,255,255,.34);
-  --pwv-ring-1:#1A2129;--pwv-ring-2:#fff;/* обвід вибраного однаковий в обох темах */--pwv-tag:rgba(255,255,255,.95);--pwv-tag-t:#1A2129;--pwv-tag-l:rgba(26,33,41,.22)}
-:root[data-theme="dark"]{--pwv-1:#5C6E7C;--pwv-2:#8C9EAD;--pwv-3:#AEC1D0;--pwv-4:#ECF1F5;--pwv-t1:#fff;--pwv-t2:#10161C;--pwv-t3:#10161C;--pwv-t4:#10161C;
-  --pwv-bar:#899BAA;--pwv-top:#ECF1F5;--pwv-on:#10161C;--pwv-mark:#D9A23A;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
-  --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);
-  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-map-1:#2C5D7C;--pwv-map-2:#5CCBFA;--pwv-map-edge:rgba(205,236,255,.7);
-  --pwv-gl-1:rgba(54,80,99,.86);--pwv-gl-2:rgba(14,25,34,.84);--pwv-gl-e:rgba(200,230,250,.34);--pwv-hot-1:rgba(255,255,255,.94);--pwv-hot-2:rgba(204,234,250,.8);--pwv-hot-e:rgba(255,255,255,.9);--pwv-gl-s:rgba(0,0,0,.6);--pwv-gl-h:rgba(255,255,255,.2);
-  --pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pwv-1:#5C6E7C;--pwv-2:#8C9EAD;--pwv-3:#AEC1D0;--pwv-4:#ECF1F5;--pwv-t1:#fff;--pwv-t2:#10161C;--pwv-t3:#10161C;--pwv-t4:#10161C;
-  --pwv-bar:#899BAA;--pwv-top:#ECF1F5;--pwv-on:#10161C;--pwv-mark:#D9A23A;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
-  --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);
-  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-map-1:#2C5D7C;--pwv-map-2:#5CCBFA;--pwv-map-edge:rgba(205,236,255,.7);
-  --pwv-gl-1:rgba(54,80,99,.86);--pwv-gl-2:rgba(14,25,34,.84);--pwv-gl-e:rgba(200,230,250,.34);--pwv-hot-1:rgba(255,255,255,.94);--pwv-hot-2:rgba(204,234,250,.8);--pwv-hot-e:rgba(255,255,255,.9);--pwv-gl-s:rgba(0,0,0,.6);--pwv-gl-h:rgba(255,255,255,.2);
-  --pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}}
+   Одна мова вигляду. 1) Дані — голубе скло: більше спожив, насиченіший колір (--pwv-map-1 → --pwv-map-2), під смугою спокійна доріжка.
+   2) Плашка, на яку можна натиснути, скрізь однакова (.pwv-tile). 3) Вибране — графіт або сталь, решта даних блідне. 4) Червоний — лише борг і від’ємна різниця.
+   Чорних обводок, бурштину й подвійних рамок немає. Картки мають вигляд .card застосунку. Усі назви з префіксом pwv-. */
+:root{--pwv-1:#B5DFF6;--pwv-2:#7FC4EC;--pwv-3:#3D9ADB;--pwv-4:#0E6CBA;--pwv-t1:#0C1A26;--pwv-t2:#0C1A26;--pwv-t3:#07121B;--pwv-t4:#fff;/* вікна будинків: чотири сходинки, t — текст на них */
+  --pwv-map-1:#217FC4;--pwv-map-2:#0E6CBA;--pwv-p1:#1E7CC0;--pwv-p2:#0A5698;--pwv-g3:#5B7486;--pwv-debt:#B23A31;--pwv-debt-t:#9A332B;--pwv-ok-t:#1F6044;/* смуги: від найменшого до найбільшого; p1, p2 — дві міри поряд */
+  --pwv-axis:rgba(28,35,43,.4);--pwv-hair:rgba(28,35,43,.12);--pwv-hov:rgba(28,72,102,.07);
+  --pwv-tr:linear-gradient(180deg,rgba(28,72,102,.11),rgba(28,72,102,.05));--pwv-tr-s:inset 0 1px 2px rgba(20,52,76,.16),0 1px 0 rgba(255,255,255,.75);/* доріжка */
+  --pwv-gl:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 46%,transparent 62%);--pwv-gl-s:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -5px 7px -5px rgba(255,255,255,.42);/* скло: блік згори, світла грань, відсвіт знизу */
+  --pwv-map-bg:#EEF2F4;--pwv-map-f:brightness(1.2) saturate(1.12);
+  --pwv-w1:#E9F0F4;--pwv-w2:#CBD9E1;--pwv-w3:#A3B7C4;--pwv-off:rgba(70,89,106,.13);--pwv-d1:#5E7382;--pwv-d2:#9FB4C1;--pwv-ink:#1C232B;--pwv-tag:linear-gradient(180deg,rgba(255,255,255,.95),rgba(240,247,251,.78));--pwv-tag-s:0 6px 14px -6px rgba(8,30,48,.6)}/* будинок: фасад, його низ, бічна стіна, темне вікно */
+:root[data-theme="dark"]{--pwv-1:#2A5570;--pwv-2:#33739A;--pwv-3:#4FA6D6;--pwv-4:#8AD3FA;--pwv-t1:#fff;--pwv-t2:#fff;--pwv-t3:#07121B;--pwv-t4:#07121B;
+  --pwv-map-1:#2C6F9C;--pwv-map-2:#5CCBFA;--pwv-p1:#8AD3FA;--pwv-p2:#3D86B5;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
+  --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);--pwv-tr:linear-gradient(180deg,rgba(9,14,18,.4),rgba(9,14,18,.24));--pwv-tr-s:inset 0 1px 2px rgba(0,0,0,.4);
+  --pwv-gl:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 46%,transparent 62%);--pwv-gl-s:inset 0 1px 0 rgba(255,255,255,.3);
+  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-w1:#3A4852;--pwv-w2:#2A363F;--pwv-w3:#1B242B;--pwv-off:rgba(12,18,23,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pwv-1:#2A5570;--pwv-2:#33739A;--pwv-3:#4FA6D6;--pwv-4:#8AD3FA;--pwv-t1:#fff;--pwv-t2:#fff;--pwv-t3:#07121B;--pwv-t4:#07121B;
+  --pwv-map-1:#2C6F9C;--pwv-map-2:#5CCBFA;--pwv-p1:#8AD3FA;--pwv-p2:#3D86B5;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
+  --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);--pwv-tr:linear-gradient(180deg,rgba(9,14,18,.4),rgba(9,14,18,.24));--pwv-tr-s:inset 0 1px 2px rgba(0,0,0,.4);
+  --pwv-gl:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 46%,transparent 62%);--pwv-gl-s:inset 0 1px 0 rgba(255,255,255,.3);
+  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-w1:#3A4852;--pwv-w2:#2A363F;--pwv-w3:#1B242B;--pwv-off:rgba(12,18,23,.6)}}
 .pwv{--pm:var(--muted);--ps:color-mix(in srgb,var(--fg) 6%,transparent);--pc:var(--surface);min-width:0;line-height:1.45}
 .pwv *{box-sizing:border-box}.pwv [hidden]{display:none!important}
 :where(.pwv) button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
@@ -4353,86 +4331,106 @@ window.DLS=(function(){var t0=performance.now(),root=document.getElementById('dl
 .pwv-card{padding:20px 22px;min-width:0;display:flex;flex-direction:column;gap:0}
 .pwv-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:12px}
 .pwv-h h3{margin:0;font:700 18px/1.3 var(--body);letter-spacing:-.01em;text-wrap:balance}.pwv-h p{margin-top:2px;font-size:13px;line-height:1.45;color:var(--pm)}
-.pwv-h2{margin:22px 0 4px}
-.pwv-lnk{font-weight:700!important;color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.pwv-h2{margin:22px 0 4px 14px}.pwv-h2+p{margin-left:14px!important}
+.pwv-lnk:hover{text-decoration-color:currentColor!important}.pwv-lnk{font-weight:700!important;color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .pwv-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--pm)}.pwv-slim{padding-block:14px}.pwv-slim .pwv-note{margin:0}
-.pwv-foot{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;color:var(--pm);font-size:13px}.pwv-bars+.pwv-foot{border-top:1px solid var(--pwv-hair)}.pwv-act+.pwv-foot{padding-top:14px}
-/* бурштинова позначка завжди на графіті, тому її видно в обох темах */
-.pwv-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--pwv-mark);box-shadow:0 0 0 3px #1A2129}
+.pwv-foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;color:var(--pm);font-size:13px}
 
 /* ---------- велике число й показники ---------- */
 .pwv-nums>div:first-child{flex:1 1 320px;min-width:0}
 .pwv-nums{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 36px;flex-wrap:wrap}
 .pwv-nums .l{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font-weight:600;font-size:15px;color:var(--pm);min-height:40px;margin-top:-6px}
 .pwv-nums .v{font:600 clamp(44px,5.6cqi,64px)/1.05 var(--display);letter-spacing:-.04em;white-space:nowrap}.pwv-nums .v small{font:600 17px/1 var(--body);letter-spacing:0;color:var(--pm);margin-left:.6em}
-.pwv-nums dl{display:flex;margin-bottom:4px}.pwv-nums dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 22px;border-left:1px solid var(--pwv-axis)}.pwv-nums dl>div:last-child{padding-right:0}
-.pwv-nums dt{font-size:13px;line-height:1.4;color:var(--pm)}.pwv-nums dd{font:600 24px/1.2 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.pwv-facts{display:flex;margin-bottom:4px}.pwv-facts>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 22px;border-left:1px solid var(--pwv-hair)}.pwv-nums .pwv-facts>div:last-child{padding-right:0}
+.pwv-facts dt{font-size:13px;line-height:1.4;color:var(--pm)}.pwv-facts dd{font:600 24px/1.2 var(--display);letter-spacing:-.02em;white-space:nowrap}
+/* ті самі показники над одним будинком */
+.pwv-h+.pwv-facts{flex-wrap:wrap;gap:12px 0;margin:4px 0 18px}.pwv-h+.pwv-facts>div:first-child{padding-left:0;border-left:0}
+
+/* ---------- скло даних: одне для смуг, стовпчиків і вікон ---------- */
+.pwv :is(.k i,.pwv-stack .b i),.pwv .pwv-sh>i::before{background:var(--pwv-gl),radial-gradient(46px 100% at 100% 50%,rgba(255,255,255,.08),transparent),var(--c,var(--pwv-map-2));box-shadow:var(--pwv-gl-s),0 5px 9px -5px color-mix(in srgb,var(--c,var(--pwv-map-2)) 60%,transparent)}
+.pwv :is(.pwv-bars .k,.tk,.pwv-sh>i){background:var(--pwv-tr);box-shadow:var(--pwv-tr-s);border-radius:7px}
+/* плашка, на яку можна натиснути */
+.pwv .pwv-tile{border-radius:16px;background:linear-gradient(180deg,var(--lg-q1),var(--lg-q2));box-shadow:var(--lg-c-sh)}
 
 /* ---------- карта комплексу ---------- */
-.pwv-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:28px;margin-top:18px;padding-top:20px;border-top:1px solid var(--pwv-hair)}
+.pwv-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.66fr);gap:28px;align-items:center;margin-top:18px;padding-top:20px;border-top:1px solid var(--pwv-hair)}
 .pwv-map{container:pwvm/inline-size;position:relative;overflow:hidden;border-radius:14px;background:var(--pwv-map-bg);box-shadow:0 0 0 1px var(--pwv-hair)}
 .pwv-map img{display:block;width:100%;height:auto;filter:var(--pwv-map-f)}.pwv-map svg.pwv-svg{position:absolute;inset:0;width:100%;height:100%}
-.pwv-map .ar{fill:color-mix(in oklch,var(--pwv-map-2) var(--t),var(--pwv-map-1));fill-opacity:.62;stroke:var(--pwv-map-edge);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .15s}.pwv-map .ar.dim{fill-opacity:.16;stroke-opacity:.45}.pwv-map .ar:hover{fill-opacity:.76}
-.pwv-map .ring{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}.pwv-map .ring.a{stroke:var(--pwv-ring-1);stroke-width:3.5}.pwv-map .ring.b{stroke:var(--pwv-ring-2);stroke-width:1.5}.pwv-map .pwv-dot{background:var(--pwv-map-1);box-shadow:none}
-.pwv-map .pwv-tag{position:absolute;transform:translate(var(--sx,-50%),-50%)!important;display:flex;align-items:center;gap:8px;padding:4px 11px;border-radius:99px;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap;/* скло: заливка, світла грань, тінь; розмиття в застосунку вимкнено загальним правилом */background:linear-gradient(180deg,var(--pwv-gl-1),var(--pwv-gl-2));color:var(--pwv-tag-t);box-shadow:inset 0 0 0 1px var(--pwv-gl-e),0 0 0 1px var(--pwv-tag-l),0 8px 16px -8px var(--pwv-gl-s)}
+.pwv-map .ar{fill:color-mix(in oklch,var(--pwv-map-2) var(--mv-t),var(--pwv-3));fill-opacity:.6;stroke:rgba(255,255,255,.85);stroke-width:1.25;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .15s}.pwv-map .ar.dim{fill-opacity:.14;stroke-opacity:.5}.pwv-map .ar:hover{fill-opacity:.74}
+.pwv-map .ar.on{fill:var(--pwv-map-2);fill-opacity:.68;stroke:#fff;stroke-width:1.75}
+/* підпис на фото: чисте скло — заливка, світло на верхній грані, м’яка тінь; жодної рамки */
+.pwv-map .pwv-tag{position:absolute;transform:translate(var(--sx,-50%),-50%)!important;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap;color:var(--pwv-ink);background:var(--pwv-tag);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 10px -8px rgba(255,255,255,.9),var(--pwv-tag-s)}
 .pwv-map .pwv-tag small{display:none;font-size:inherit;font-weight:500;color:color-mix(in srgb,currentColor 90%,transparent)}@container pwvm (min-width:560px){.pwv-map .pwv-tag small{display:inline}}
-.pwv-ramp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px}.pwv-ramp span{display:inline-flex;align-items:center;gap:8px}
-.pwv-ramp i{width:72px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--pwv-map-1),color-mix(in oklch,var(--pwv-map-2),var(--pwv-map-1)),var(--pwv-map-2));box-shadow:inset 0 0 0 1px var(--pwv-map-edge)}
-.pwv-map button.pwv-tag::before{content:"";position:absolute;inset:-9px -4px}.pwv-map button.pwv-tag:hover{text-decoration:underline;text-underline-offset:3px}
-.pwv-map .pwv-tag.hot{--pwv-gl-1:var(--pwv-hot-1);--pwv-gl-2:var(--pwv-hot-2);--pwv-gl-e:var(--pwv-hot-e);color:var(--pwv-on)}.pwv-map .pwv-tag.no{color:color-mix(in srgb,var(--pwv-tag-t) 86%,transparent);font-weight:500;font-size:12px;pointer-events:none}
+.pwv-map button.pwv-tag::before{content:"";position:absolute;inset:-9px -4px}@media (hover:hover){.pwv-map button.pwv-tag:not([aria-pressed=true]):hover{background:linear-gradient(180deg,#fff,rgba(246,251,253,.92))}}
+.pwv-map .pwv-tag[aria-pressed=true]{color:var(--lg-fg);background:linear-gradient(180deg,var(--lg-1),var(--lg-2));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -8px 10px -8px rgba(255,255,255,.3),var(--pwv-tag-s)}.pwv-map .pwv-tag.no{padding:3px 10px;font-weight:500;font-size:12px;pointer-events:none}
 
 /* ---------- смуги від однієї лінії ---------- */
 .pwv-bars{--n:120px;--t:0px;--v:66px;--p:54px}
-.pwv-bars .r{display:grid;width:100%;grid-template-columns:var(--n) var(--t) minmax(0,1fr) var(--v) var(--p);align-items:center;min-height:36px;font-variant-numeric:tabular-nums}
+.pwv-bars{margin:0 -10px}.pwv-bars .r{display:grid;width:100%;padding:0 10px;border-radius:12px;grid-template-columns:var(--n) var(--t) minmax(0,1fr) var(--v) var(--p);align-items:center;min-height:36px;font-variant-numeric:tabular-nums}
 .pwv-bars .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;padding-right:12px}.pwv-bars .n small{display:none;margin-left:6px;font-size:12px;font-weight:500;color:var(--pm)}.pwv-bars .t{overflow:hidden;white-space:nowrap;color:var(--pm);font-size:13px}
-.pwv-bars .k{align-self:stretch;display:flex;align-items:center;border-left:1px solid var(--pwv-axis)}.pwv-bars .k i{position:relative;display:block;height:18px;width:var(--w);min-width:2px;background:var(--pwv-bar);border-radius:0 4px 4px 0}.pwv-bars .hot .k i{background:var(--pwv-top)}
-.pwv-bars.heat .k i{background:linear-gradient(180deg,var(--pwv-gl-h),transparent 60%) color-mix(in oklch,var(--pwv-map-2) var(--w),var(--pwv-map-1));box-shadow:inset 0 0 0 1px var(--pwv-map-edge)}.pwv-bars.heat [aria-pressed=true] .k i{box-shadow:inset 0 0 0 1.5px var(--pwv-ring-1),0 0 0 1.5px var(--pwv-ring-2)}.pwv-bars.heat .pwv-dot{display:none}
-.pwv-bars .pwv-dot{position:absolute;right:7px;top:50%;margin-top:-4px}
-.pwv-bars .v{text-align:right;font-weight:600;white-space:nowrap}.pwv-bars .p{text-align:right;color:var(--pm);font-size:13px;white-space:nowrap}.pwv-bars .hot :is(.n,.v){font-weight:700}
-.pwv-bars.two .r{grid-template-columns:minmax(0,1fr) auto var(--p);grid-template-areas:"n v p" "k k k";row-gap:3px;padding:7px 0;min-height:48px}
-.pwv-bars.two .n{grid-area:n;white-space:normal;line-height:1.3}.pwv-bars.two .v{grid-area:v}.pwv-bars.two .p{grid-area:p}.pwv-bars.two .k{grid-area:k;height:14px}.pwv-bars.two .k i{height:12px}.pwv-bars.two .t{display:none}
-@media (hover:hover){button.pwv-tr:hover{background:var(--ps)}button.pwv-day:hover,.pwv-bars button.r:hover,.pwv-act button.r:hover,.pwv-stack button.r:hover{background:var(--pwv-hov)}.pwv-bars button.r:hover .n,.pwv-act button.r:hover b,.pwv-stack button.r:hover .pwv-st,.pwv-mini:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
+.pwv-bars .k{height:16px}.pwv-bars .k i{--c:color-mix(in oklch,var(--pwv-map-2) var(--mv-w),var(--pwv-map-1));display:block;height:100%;width:var(--mv-w);min-width:6px;border-radius:7px}
+/* вибраний рядок: сталева скляна плашка, решта смуг блідне */
+.pwv-bars .r[aria-pressed=true]{background:linear-gradient(180deg,var(--lg-s1),var(--lg-s2));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 10px -7px rgba(28,35,43,.6)}.pwv-bars:has([aria-pressed=true]) [aria-pressed=false] .k i{opacity:.42}
+.pwv-bars .v{text-align:right;font-weight:600;white-space:nowrap}.pwv-bars .p{text-align:right;color:var(--pm);font-size:13px;white-space:nowrap}
+.pwv-bars.two .r{grid-template-columns:minmax(0,1fr) auto var(--p);grid-template-areas:"n v p" "k k k";row-gap:5px;padding-block:7px;min-height:52px}
+.pwv-bars.two .n{grid-area:n;white-space:normal;line-height:1.3}.pwv-bars.two .v{grid-area:v}.pwv-bars.two .p{grid-area:p}.pwv-bars.two .k{grid-area:k;height:12px}.pwv-bars.two .t{display:none}
+@media (hover:hover){button.pwv-tr:hover,button.pwv-day:hover,.pwv-bars button.r:not([aria-pressed=true]):hover,.pwv-stack button.r:hover{background:var(--pwv-hov)}.pwv .pwv-tile:hover{background:radial-gradient(240px 160px at var(--mx,50%) var(--my,0%),var(--lg-q-blik),transparent 74%),linear-gradient(180deg,var(--lg-q1),var(--lg-q2));box-shadow:var(--lg-q-sh-h)}}
+:is(.pwv-tile,.pwv-stack .r,.pwv-bars button.r):active{box-shadow:var(--lg-press)!important}
 
 /* ---------- одна смуга на 100% ---------- */
-.pwv-stack .b{display:flex;gap:2px;height:24px;margin:2px 0 6px}.pwv-stack .b i{display:block;min-width:3px;flex:var(--f) 1 0}.pwv-stack .b i:last-child{border-radius:0 4px 4px 0}
-.pwv-stack .c-ok{background:var(--pwv-3)}.pwv-stack .c-no{background:var(--pwv-debt)}.pwv-stack .c-none{background:repeating-linear-gradient(135deg,var(--pwv-bar) 0 2px,transparent 2px 5px)}.pwv-stack .c-abs{box-shadow:inset 0 0 0 1.5px var(--pwv-bar)}
-.pwv-stack .r{display:grid;width:100%;grid-template-columns:14px minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:54px;padding:6px 0;border-top:1px solid var(--pwv-hair);font-variant-numeric:tabular-nums}.pwv-stack li:first-child .r{border-top:0}
-.pwv-stack .q{width:14px;height:14px;border-radius:3px}.pwv-stack b{display:block;font:600 18px/1.3 var(--display)}.pwv-stack small{display:block;font-size:13px;color:var(--pm)}.pwv-stack .e{text-align:right}.pwv-stack .pwv-st.ok{color:var(--fg)}
-.pwv-st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap;color:var(--fg)}.pwv-st svg{width:15px;height:15px;flex:none}.pwv-st.ok{color:var(--pwv-ok-t)}.pwv-st:is(.no,.part){color:var(--pwv-debt-t)}
+.pwv-stack .b{display:flex;gap:3px;height:22px;margin:4px 0 10px}.pwv-stack .b i{display:block;min-width:8px;flex:var(--mv-f) 1 0;border-radius:7px}.pwv-stack .c-ok{--c:var(--pwv-map-2)}.pwv-stack .c-no{--c:var(--pwv-debt)}
+.pwv-stack .r{display:grid;width:calc(100% + 20px);margin:0 -10px;grid-template-columns:14px minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:56px;padding:6px 10px;border-radius:12px;font-variant-numeric:tabular-nums}
+.pwv-stack .q{width:14px;height:14px;border-radius:5px;background:var(--pwv-gl),var(--c);box-shadow:var(--pwv-gl-s)}.pwv-stack b{display:block;font:600 20px/1.3 var(--display)}.pwv-stack small{display:block;font-size:13px;color:var(--pm)}.pwv-stack .e{text-align:right}
+.pwv-st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap;color:var(--fg)}.pwv-st svg{stroke-linecap:round;width:15px;height:15px;flex:none}.pwv-st.ok{color:var(--pwv-ok-t)}.pwv-st:is(.no,.part){color:var(--pwv-debt-t)}
 
 /* ---------- рівність: від мережі − спожито = різниця ---------- */
 .pwv-eqv{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 12px;margin-bottom:8px;font-variant-numeric:tabular-nums}
 .pwv-eqv b{display:block;font:600 21px/1.25 var(--display);letter-spacing:-.02em;white-space:nowrap}.pwv-eqv small{display:block;font-size:13px;line-height:1.35;color:var(--pm)}.pwv-eqv .o{font-size:19px;line-height:1.4;color:var(--pm)}.pwv-eqv .bad b{color:var(--pwv-debt-t)}
 
 /* ---------- що зробити ---------- */
-.pwv-act{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 1px}.pwv-act li{border-left:1px solid var(--pwv-hair);padding:0 6px 0 10px}.pwv-act li:first-child{border-left:0;padding-left:0;margin-left:-8px}
-.pwv-act .r{display:grid;width:100%;height:100%;grid-template-columns:minmax(0,1fr) 16px;grid-template-areas:"v g" "x x";gap:4px 8px;align-content:start;padding:6px 8px;border-radius:10px}
+.pwv-act{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pwv-act .r{display:grid;width:100%;height:100%;grid-template-columns:minmax(0,1fr) 16px;grid-template-areas:"v g" "x x";gap:6px 8px;align-content:start;padding:14px 16px}
 .pwv-act .v{grid-area:v;font:600 22px/1.2 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.pwv-act .v small{font:500 13px/1 var(--body);letter-spacing:0;color:var(--pm);margin-left:6px}.pwv-act .bad .v{color:var(--pwv-debt-t)}
 .pwv-act .x{grid-area:x}.pwv-act b{display:block;font-weight:600;line-height:1.35;text-wrap:pretty}.pwv-act .x small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--pm)}.pwv-act svg{grid-area:g;width:16px;height:16px;color:var(--pm);align-self:center}
 
 /* ---------- кнопки будинків і фільтри ---------- */
 .pwv-bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 .pwv-chip{min-width:0;padding:9px 12px!important;border-radius:16px;background:var(--pc)!important;box-shadow:var(--shadow);line-height:1.22;transition:background .2s}
-.pwv-chip b{display:block;font-weight:700;font-size:15px;white-space:nowrap}.pwv-chip small i{font-style:normal}.pwv-chip small{font-size:12.5px;color:var(--pm);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pwv-chip b{display:block;font-weight:700;font-size:15px;white-space:nowrap}.pwv-chip small i,.pwv-mini i{font-style:normal}.pwv-chip small{font-size:12.5px;color:var(--pm);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pwv-chip[aria-pressed=true]{background:var(--fg)!important;color:var(--pc)!important}.pwv-chip[aria-pressed=true] small{color:inherit;opacity:.9}
 .pwv-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pwv-tools input{flex:1 1 280px;max-width:380px;width:auto;border-radius:99px;font-weight:600}
 .pwv-f{padding:8px 14px!important;border-radius:99px;background:var(--pc)!important;box-shadow:inset 0 0 0 1px var(--line);font-weight:600!important;font-size:14px!important;color:var(--fg);white-space:nowrap}
 .pwv-f[aria-pressed=true]{background:var(--fg)!important;color:var(--pc)!important;box-shadow:none}
 .pwv-hd{font-weight:600;color:var(--pm)}
-.pwv-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--pm)}.pwv-key span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.pwv-key i{width:14px;height:12px;border-radius:3px}
+.pwv-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--pm)}.pwv-key span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.pwv-key i{width:16px;height:12px;border-radius:4px}.pwv-key .rm{gap:2px}.pwv-key .rm i:first-of-type{margin-left:6px}.pwv-key .rm i:last-of-type{margin-right:6px}
 
-/* ---------- будинки по поверхах: шкала одна для всіх ---------- */
-.pwv .c1{background:var(--pwv-1)!important;color:var(--pwv-t1);box-shadow:inset 0 0 0 1px var(--pwv-bar)}.pwv .c2{background:var(--pwv-2)!important;color:var(--pwv-t2)}.pwv .c3{background:var(--pwv-3)!important;color:var(--pwv-t3)}.pwv .c4{background:var(--pwv-4)!important;color:var(--pwv-t4)}
-.pwv .c0{box-shadow:inset 0 0 0 1px var(--pwv-axis)}.pwv .cw{border:1.5px dashed var(--pwv-bar)!important}
-.pwv-minis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 20px}.pwv-mini{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding:8px 0 4px!important}
-.pwv-mini .fls{display:block;padding-bottom:3px;margin-bottom:9px;border-bottom:1px solid var(--pwv-axis)}.pwv-mini .fl{display:flex;gap:2px;height:15px;margin-top:2px}.pwv-mini .fl i{flex:1 1 0;min-width:0;border-radius:2px}
-.pwv-mini b{font-weight:600;line-height:1.35}.pwv-mini small{font-size:13px;color:var(--pm);font-variant-numeric:tabular-nums}.pwv-mini small i{font-style:normal}
-.pwv-house{display:flex;flex-direction:column;gap:2px}.pwv-floor{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:stretch}.pwv-floor>span{font-size:13px;color:var(--pm);align-self:center;line-height:1.2}
-.pwv-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:2px;padding-left:3px;border-left:1px solid var(--pwv-axis)}
-.pwv-cell{min-height:64px;border-radius:4px;padding:7px 9px!important;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.3;min-width:0}
-.pwv-cell>span{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap}.pwv-cell>span b{display:inline-flex;align-items:center;gap:8px;font:600 15px/1.2 var(--display);font-variant-numeric:tabular-nums}
-.pwv-cell em{font-style:normal;font-weight:600;font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;hyphens:auto}.pwv-cell:is(.c0,.cw){color:var(--pm)}.pwv-cell:is(.c0,.cw) em{font-weight:500}
-.pwv-cell.hl{outline:2px solid var(--fg);outline-offset:-1px;z-index:1}
+/* ---------- будинки по поверхах: вікна світяться сильніше, коли споживають більше; шкала одна для всіх ---------- */
+.pwv :is(.c1,.c2,.c3,.c4){background:linear-gradient(180deg,rgba(255,255,255,var(--sh,.2)),transparent 50%),var(--wc);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 var(--gw,0) color-mix(in srgb,var(--wc) 75%,transparent)}
+.pwv .c1{--wc:var(--pwv-1);color:var(--pwv-t1)}.pwv .c2{--wc:var(--pwv-2);--gw:4px;color:var(--pwv-t2)}.pwv .c3{--wc:var(--pwv-3);--gw:7px;color:var(--pwv-t3)}.pwv .c4{--wc:var(--pwv-4);--gw:10px;--sh:.09;color:var(--pwv-t4)}
+.pwv .c0{background:var(--pwv-off);box-shadow:inset 0 1px 2px rgba(28,45,58,.28);color:var(--pm)}/* світло вимкнено */
+.pwv .cw{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--wc) 34%,transparent) 0 3px,transparent 3px 7px),color-mix(in srgb,var(--wc) 20%,var(--pwv-w1));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wc) 45%,transparent);color:var(--pwv-ink)}/* те саме споживання, що в головному приміщенні */
+.pwv-minis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.pwv-mini{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding:16px 14px 14px!important}
+/* силует: дах, фасад із вікнами, бічна стіна, вхід, земля */
+.pwv-bl{position:relative;display:block;margin:auto 8px 12px 2px;padding:15px 9px 5px 0}
+.pwv-bl::before,.pwv-house::before{content:"";position:absolute;background:linear-gradient(90deg,var(--pwv-w3) 0 0) 24% 0/20% 7px no-repeat,linear-gradient(90deg,var(--pwv-w2) 0 0) 60% 3px/9% 5px no-repeat,linear-gradient(180deg,#fff,var(--pwv-w2)) 0 100%/100% 7px no-repeat;border-radius:2px}
+.pwv-bl::before{left:-3px;right:6px;top:0;height:15px}
+.pwv-bl::after,.pwv-house::after{content:"";position:absolute;left:-8px;right:-8px;bottom:0;height:5px;border-radius:99px;background:linear-gradient(180deg,rgba(60,84,100,.5),rgba(60,84,100,.12));box-shadow:0 6px 9px -3px rgba(28,45,58,.3)}
+.pwv-mini .fls{position:relative;display:flex;flex-direction:column;gap:5px;padding:6px 6px 0;background:linear-gradient(180deg,var(--pwv-w1),var(--pwv-w2))}
+.pwv-mini .fls::after,.pwv-bd::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:9px;background:linear-gradient(180deg,var(--pwv-w3),color-mix(in srgb,var(--pwv-w3) 86%,var(--pwv-ink)));clip-path:polygon(0 0,100% 7px,100% calc(100% - 4px),0 100%)}
+.pwv-mini .fl{display:flex;gap:3px;height:14px}.pwv-mini .fl i{flex:1 1 0;min-width:0;border-radius:2px}.pwv-mini .fl:last-child{height:19px;gap:2px}.pwv-mini .fl:last-child i{height:14px}
+.pwv-mini u{flex:none;width:7px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,var(--pwv-d1) 0 46%,var(--pwv-d2) 46% 54%,var(--pwv-d1) 54%)}
+.pwv-mini .h{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwv-mini .q{font:600 21px/1.3 var(--display);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}.pwv-mini .q small{font:500 13px/1 var(--body);letter-spacing:0;color:var(--pm);margin-left:5px}
+.pwv-mini .s{display:flex;justify-content:space-between;gap:8px;padding:4px 0 3px;border-top:1px solid var(--pwv-hair);font-size:13px;line-height:1.45;color:var(--pm);font-variant-numeric:tabular-nums}.pwv-mini .q+.s{margin-top:6px}.pwv-mini .s b{flex:none;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pwv-mini .s.w{display:block;padding-bottom:0}.pwv-mini .s.w b{display:block}
+.pwv-house{position:relative;padding:24px 14px 7px 0}.pwv-house::before{left:74px;right:10px;top:0;height:24px;background-size:14% 14px,7% 9px,100% 10px;background-position:14% 0,34% 5px,0 100%}.pwv-house::after{left:58px;right:-8px;height:7px}
+.pwv-bd{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px 0 0;margin-left:0;background:linear-gradient(180deg,var(--pwv-w1),var(--pwv-w2)) 78px 0/calc(100% - 78px) 100% no-repeat}.pwv-bd::after{width:14px;clip-path:polygon(0 0,100% 12px,100% calc(100% - 7px),0 100%)}
+.pwv-floor{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:stretch}.pwv-floor>span{font-size:13px;font-weight:600;color:var(--pm);align-self:center;line-height:1.2}
+.pwv-door{height:30px;margin-left:78px;background:linear-gradient(90deg,var(--pwv-d1) 0 47%,var(--pwv-d2) 47% 53%,var(--pwv-d1) 53%) 50% 100%/40px 26px no-repeat,linear-gradient(180deg,#fff,var(--pwv-w3)) 50% 0/72px 4px no-repeat}
+.pwv-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:8px;padding:0 12px}
+.pwv-cell{min-height:64px;border-radius:7px;padding:8px 11px!important;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.3;min-width:0}
+.pwv-cell>span{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap}.pwv-cell>span b{font:600 17px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.pwv-cell em{font-style:normal;font-weight:600;font-size:13.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;hyphens:auto}.pwv-cell:is(.c0,.cw) em{font-weight:500}.pwv-cell.cw{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--wc) 12%,transparent) 0 6px,transparent 6px 14px),color-mix(in srgb,var(--wc) 16%,var(--pwv-w1))}
+.pwv-cell.hl{outline:2px solid var(--fg);outline-offset:2px;z-index:1}
 
 /* ---------- список за номерами приміщень ---------- */
 .pwv-list{padding:6px 0 4px;overflow:hidden}
@@ -4444,7 +4442,7 @@ html.gg .pwv-map .pwv-tag:focus-visible,html.gg .pwv-cells .pwv-cell:focus-visib
 .pwv-tr .pp,.pwv-tr.th>:last-child:not(.r){padding-left:10px}.pwv-tr .r{text-align:right;font-variant-numeric:tabular-nums}.pwv-tr .big{font-weight:700;font-size:16px}
 .pwv-rm{font:600 15px/1.2 var(--display);letter-spacing:-.02em}.pwv-rm small{font:600 12px/1.2 var(--body);color:var(--pm);letter-spacing:0}
 .pwv-nm{min-width:0}.pwv-nm b{display:block;font-weight:700;line-height:1.25}.pwv-nm small{display:block;font-size:12.5px;color:var(--pm);font-weight:500;line-height:1.3;overflow-wrap:anywhere}
-.pwv-sh{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--pm);font-variant-numeric:tabular-nums}.pwv-sh i{height:10px;border-radius:0 4px 4px 0;background:linear-gradient(90deg,var(--pwv-bar) var(--w),var(--ps) var(--w))}
+.pwv-sh{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px;font-weight:600;color:var(--pm);font-variant-numeric:tabular-nums}.pwv-sh>i{height:10px;overflow:hidden}.pwv-sh>i::before{content:"";--c:color-mix(in oklch,var(--pwv-map-2) var(--mv-w),var(--pwv-map-1));display:block;width:var(--mv-w);min-width:5px;height:100%;border-radius:7px}
 .pwv-tr.off{color:var(--pm)}.pwv-tr.off .pwv-rm,.pwv-tr.off b{font-weight:600}
 .pwv-fl{padding:9px 20px 7px;font-weight:700;font-size:13.5px;color:var(--pm);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;background:var(--ps);font-variant-numeric:tabular-nums}.pwv-fl.b{color:var(--fg)}
 .pwv-tot{padding:13px 20px;border-top:2px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:700;font-variant-numeric:tabular-nums}.pwv-tot span{color:var(--pm);font-weight:600}
@@ -4453,19 +4451,19 @@ html.gg .pwv-map .pwv-tag:focus-visible,html.gg .pwv-cells .pwv-cell:focus-visib
 
 /* ---------- ввід проти спожитого ---------- */
 .pwv-bal{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
-.pwv-bal .r{display:grid;grid-template-columns:136px minmax(0,1fr) 116px;column-gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--pwv-hair);font-variant-numeric:tabular-nums}
-.pwv-bal .n b{display:flex;align-items:center;gap:10px;font-weight:600}.pwv-bal small{display:block;font-size:12.5px;line-height:1.4;color:var(--pm)}
-.pwv-bal .k{border-left:1px solid var(--pwv-axis);display:flex;flex-direction:column;gap:4px;padding:2px 0}.pwv-bal .k>div{display:flex;align-items:center;height:18px;font-size:13px;white-space:nowrap}
-.pwv-bal .k i{display:block;height:16px;width:calc((100% - 118px)*var(--w));min-width:2px;border-radius:0 4px 4px 0}.pwv-bal .k em{font-style:normal;margin-left:8px}.pwv-bal .k .no{color:var(--pm)}
-:is(.pwv-bal,.pwv-key) .in{background:var(--pwv-bar)}:is(.pwv-bal,.pwv-key) .us{background:var(--pwv-4)}
+.pwv-bal .r{display:grid;grid-template-columns:136px minmax(0,1fr) 116px;column-gap:16px;align-items:center;margin:0 -10px;padding:10px;border-radius:12px;font-variant-numeric:tabular-nums}
+.pwv-bal .n b{display:block;font-weight:600}.pwv-bal small{display:block;font-size:12.5px;line-height:1.4;color:var(--pm)}
+.pwv-bal .k{display:flex;flex-direction:column;gap:6px}.pwv-bal .k>div{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:10px;align-items:center;font-size:13px;line-height:1.3;white-space:nowrap}
+.pwv-bal .tk{height:14px}.pwv-bal .k i{display:block;height:100%;width:var(--mv-w);min-width:6px;border-radius:7px}.pwv-bal .k em{font-style:normal}.pwv-bal .k .no{color:var(--pm)}
+/* дві міри поряд: світліша й насичена голуба */
+.pwv :is(.in,.g2){--c:var(--pwv-p1)}.pwv :is(.us,.g1){--c:var(--pwv-p2)}.pwv .g3{--c:var(--pwv-g3)}.pwv-key :is(.in,.us,.g1,.g2,.g3){background:var(--pwv-gl),var(--c);box-shadow:var(--pwv-gl-s)}
 .pwv-bal .d{text-align:right}.pwv-bal .d b{display:block;font:600 20px/1.25 var(--display);letter-spacing:-.02em;white-space:nowrap}.pwv-bal .bad .d b{color:var(--pwv-debt-t)}
 
 /* ---------- генератори ---------- */
 .pwv-days{display:flex;flex:1 1 auto;margin-top:14px;overflow-x:auto}.pwv-day{flex:1 1 0;min-width:0;display:flex!important;flex-direction:column;text-align:center!important;font-variant-numeric:tabular-nums;border-radius:8px 8px 0 0}.pwv-days.many .pwv-day{min-width:38px}
 .pwv-day u{flex:1 1 auto;min-height:204px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-decoration:none;border-bottom:1px solid var(--pwv-axis)}.pwv-day b{font-weight:600;font-size:13px;line-height:1.3;margin:6px 0 4px}
-.pwv-day .pr{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;height:calc(var(--m)*168px)}.pwv-day .pr i{width:min(20px,38%);height:var(--y);border-radius:4px 4px 0 0}
-:is(.pwv-days,.pwv-key) .g1{background:var(--pwv-4)}:is(.pwv-days,.pwv-key) .g2{background:var(--pwv-bar)}:is(.pwv-days,.pwv-key) .g3{background:var(--pwv-1);box-shadow:inset 0 0 0 1px var(--pwv-bar)}
-.pwv-day span{padding:7px 0 5px;font-size:13px;font-weight:600}.pwv-day.z span{font-weight:500;color:var(--pm)}.pwv-days.has .pwv-day[aria-pressed=false] .pr{opacity:.55}.pwv-day[aria-pressed=true] span{text-decoration:underline;text-decoration-color:var(--pwv-top);text-decoration-thickness:3px;text-underline-offset:4px}
+.pwv-day .pr{display:flex;align-items:flex-end;justify-content:center;gap:3px;width:100%;height:calc(var(--m)*168px)}.pwv .pr i{width:min(20px,38%);height:var(--y);border-radius:6px 6px 0 0;background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.04) 45%,transparent 60%),var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset -4px 0 6px -4px rgba(255,255,255,.4)}
+.pwv-day span{padding:7px 0 5px;font-size:13px;font-weight:600}.pwv-day.z span{font-weight:500;color:var(--pm)}.pwv-days.has .pwv-day[aria-pressed=false] .pr{opacity:.55}.pwv-day[aria-pressed=true]{border-radius:12px;background:linear-gradient(180deg,transparent,var(--lg-s1) 70%,var(--lg-s2))}
 .pwv table.pwv-cmp{min-width:0;width:100%;border-collapse:collapse;font-size:14px}.pwv .pwv-cmp :is(th,td){padding:6px 0 6px 14px!important;border-top:1px solid var(--pwv-hair);text-align:right;background:none;font-weight:600;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;color:var(--fg)!important;white-space:nowrap;position:static}.pwv .pwv-cmp thead :is(th,td){border-top:0;padding-top:0!important}
 .pwv .pwv-cmp tbody th{text-align:left;font-weight:500!important;color:var(--pm)!important;white-space:normal;padding-left:0!important}
 .pwv-ck{flex-direction:row!important;align-items:center;gap:10px!important;color:var(--fg)!important;font-size:15px!important}.pwv-ck input{width:20px!important;height:20px!important;min-height:0!important;margin:0!important;flex:none}
@@ -4474,40 +4472,70 @@ html.gg .pwv-map .pwv-tag:focus-visible,html.gg .pwv-cells .pwv-cell:focus-visib
 
 /* ---------- питання ---------- */
 .pwv-q{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px 30px;align-items:start}.pwv-q h3{margin:0 0 8px;font:700 17px/1.35 var(--body)}.pwv-q p{margin:0 0 8px;color:var(--pm);line-height:1.5}
-.pwv-q .a{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--ps)}.pwv-q .a p{margin:2px 0 0;color:var(--fg);font-weight:600}.pwv-q .a textarea{width:100%}
+.pwv-q .a{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--ps)}.pwv-q .a p{margin:2px 0 0;color:var(--fg);font-weight:600}.pwv-q .a textarea{width:100%}html.gg.gg.gg .pwv-q .a textarea{background:var(--surface)!important}html.gg.gg.gg.gg.gg .pwv-tools input{border-radius:99px!important}.pw-nd.l0>.pw-nb>.pw-m{padding:8px 44px 8px 4px}
 .pwv-dn summary{min-height:44px;align-items:center;cursor:pointer;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:12px;list-style:none}.pwv-dn summary::-webkit-details-marker{display:none}.pwv-dn summary span{font-size:13.5px;font-weight:600}
 .pwv-fx{padding:10px 0;border-top:1px solid var(--line)}.pwv-fx:first-of-type{margin-top:12px}.pwv-fx b{display:block;font-weight:700}.pwv-fx p{margin:2px 0}.pwv-fx small{display:block;color:var(--pm);font-size:13.5px;line-height:1.45}
 
-.pwv-tip{position:fixed;z-index:95;left:0;top:0;pointer-events:none;max-width:270px;padding:10px 13px;border-radius:12px;background:#1A2129;color:#F4F7F9;font-size:13px;line-height:1.45;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 14px 30px -12px rgba(0,0,0,.6);opacity:0;transition:opacity .12s}.pwv-tip.on{opacity:1}.pwv-tip b{display:block;font-size:15px;font-weight:600}.pwv-tip span{display:block;color:#C6D0D8}
+/* підказка: те саме скло, що й підписи на карті, тільки щільніше */
+.pwv-tip{position:fixed;z-index:95;left:0;top:0;pointer-events:none;max-width:270px;padding:10px 13px;border-radius:12px;background:linear-gradient(180deg,#fff,#EEF4F7);color:var(--pwv-ink);font-size:13px;line-height:1.45;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(28,35,43,.1),0 16px 32px -12px rgba(12,34,50,.5);opacity:0;transition:opacity .12s}.pwv-tip.on{opacity:1}.pwv-tip b{display:block;font-size:15px;font-weight:600}.pwv-tip span{display:block;opacity:.88}
 
-/* під липкою шапкою тут карта й темні смуги: шапка щільніша */
-html.gg:has(.pwv) header.top{background:color-mix(in srgb,var(--surface) 86%,transparent)!important}
-/* кнопки «Генераторів»: на телефоні переносяться, а не ховаються */
-.pwv-acts{display:flex;flex-wrap:wrap;gap:8px}
+/* під липкою шапкою тут карта й смуги: шапка щільніша */
+html.gg:has(.pwv) header.top{background:color-mix(in srgb,var(--surface) 95%,transparent)!important}
 
 /* Ширину рахуємо від самого модуля, а не від вікна: збоку меню застосунку */
 .pwv-w{container-type:inline-size;container-name:pwv;min-width:0}
-@container pwv (min-width:901px){.pwv-g>.pwv-card>.pwv-bars:not(.two){flex:1 1 auto;display:flex;flex-direction:column}.pwv-g>.pwv-card>.pwv-bars:not(.two)>li{flex:1 1 auto;display:flex;max-height:52px}}
-@container pwv (max-width:1100px){.pwv-tr{grid-template-columns:96px minmax(0,1.4fr) minmax(110px,1fr) 92px 130px 128px;gap:12px}.pwv-tr .tz{display:none}.pwv-chip small i{display:none}.pwv-nums dl>div{padding:0 16px}.pwv-nums dd{font-size:21px}}
+@container pwv (min-width:901px){.pwv-nums .l{width:max-content}.pwv-g>.pwv-card>.pwv-bars:not(.two){flex:1 1 auto;display:flex;flex-direction:column}.pwv-g>.pwv-card>.pwv-bars:not(.two)>li{flex:1 1 auto;display:flex;max-height:52px}}
+@container pwv (max-width:1100px){.pwv-tr{grid-template-columns:96px minmax(0,1.4fr) minmax(110px,1fr) 92px 130px 128px;gap:12px}.pwv-tr .tz{display:none}.pwv-chip small i{display:none}.pwv-facts>div{padding:0 16px}.pwv-facts dd{font-size:21px}}
 @container pwv (max-width:900px){.pwv-g,.pwv-spread{grid-template-columns:minmax(0,1fr)}.pwv-spread{gap:18px}.pwv-q{grid-template-columns:1fr}.pwv-bar{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.pwv-chip small i{display:inline}.pwv-minis{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pwv-act{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.pwv-act li:nth-child(odd){border-left:0;padding-left:0;margin-left:-8px}.pwv-act li:last-child:nth-child(odd){grid-column:1/-1}
+  .pwv-act{grid-template-columns:repeat(2,minmax(0,1fr));}.pwv-act li:last-child:nth-child(odd){grid-column:1/-1}
   .pwv-tr{grid-template-columns:78px minmax(104px,1.5fr) minmax(60px,.8fr) 78px 104px 122px;gap:10px}.pwv-tr.g{grid-template-columns:78px minmax(104px,1.5fr) minmax(60px,.8fr) 90px 80px 100px}}
-@container pwv (max-width:660px){.pwv-g,.pwv-in{gap:12px}.pwv-card{padding:17px 15px}.pwv-list{padding:0 0 4px}.pwv-tr.th+.pwv-fl{border-top:0}.pwv-fl{flex-wrap:wrap;gap:2px 12px}.pwv-fl>:last-child{margin-left:auto;text-align:right}.pwv-tools input{flex:1 1 100%;max-width:none}.pwv-f,.pwv-q .btn,:is(.pwv-foot,.pwv-fx) .pwv-lnk{min-height:44px}
-  .pwv-nums{display:block}.pwv-nums .l{min-height:0;margin:0 0 2px}.pwv-nums .v{font-size:48px}.pwv-nums .v small{font-size:15px;margin-left:.5em}.pwv-nums dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 0;margin:14px 0 0}.pwv-nums dl.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.pwv-nums dl>div{padding:0 8px 0 10px}.pwv-nums dd{font-size:19px}.pwv-nums dt{font-size:12.5px}
+@container pwv (max-width:660px){.pwv-g,.pwv-in{gap:12px}.pwv-card{padding:17px 15px}.pwv-list{padding:0 0 4px}.pwv-tr.th+.pwv-fl{border-top:0}.pwv-fl{flex-wrap:wrap;gap:2px 12px}.pwv-fl>:last-child{margin-left:auto;text-align:right}.pwv-tools input{flex:1 1 100%;max-width:none}.pwv-f,.pwv-q .btn,:is(.pwv-foot,.pwv-fx,.pwv-note) .pwv-lnk,.pwv-nums .btn{min-height:44px}.pwv-map button.pwv-tag::before{inset:-12px -4px}
+  .pwv-nums{display:block}.pwv-nums .l{min-height:0;margin:0 0 2px}.pwv-nums .v{font-size:48px}.pwv-nums .v small{font-size:15px;margin-left:.5em}.pwv .pwv-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 0;margin:14px 0 0}.pwv .pwv-facts.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.pwv .pwv-facts>div{padding:0 8px 0 10px;border-left:1px solid var(--pwv-hair)}.pwv-facts dd{font-size:19px}.pwv-facts dt{font-size:12.5px}.pwv .pwv-h+.pwv-facts{margin:2px 0 16px}.pwv .pwv-facts>div:first-child,.pwv :is(.pwv-h+.pwv-facts,.pwv-facts.f4)>div:nth-child(odd){padding-left:0;border-left:0}
   .pwv-map .pwv-tag{font-size:12px;padding:2px 8px;gap:7px}.pwv-bars .r{min-height:44px}.pwv-key{gap:4px 12px}
-  .pwv-bars.auto .r{grid-template-columns:minmax(0,1fr) auto var(--p);grid-template-areas:"n v p" "k k k";row-gap:3px;padding:7px 0;min-height:48px}.pwv-bars.auto .n{grid-area:n}.pwv-bars.auto .n small{display:inline}.pwv-bars.auto .v{grid-area:v}.pwv-bars.auto .p{grid-area:p}.pwv-bars.auto .k{grid-area:k;height:14px}.pwv-bars.auto .k i{height:12px}.pwv-bars.auto .t{display:none}
+  .pwv-bars.auto .r{grid-template-columns:minmax(0,1fr) auto var(--p);grid-template-areas:"n v p" "k k k";row-gap:5px;padding-block:7px;min-height:52px}.pwv-bars.auto .n{grid-area:n}.pwv-bars.auto .n small{display:inline}.pwv-bars.auto .v{grid-area:v}.pwv-bars.auto .p{grid-area:p}.pwv-bars.auto .k{grid-area:k;height:12px}.pwv-bars.auto .t{display:none}
   .pwv-eqv{gap:6px 8px}.pwv-eqv b{font-size:17px}.pwv-eqv small{font-size:12px}.pwv-eqv .o{font-size:16px;line-height:1.33}
-  .pwv-act{grid-template-columns:minmax(0,1fr);row-gap:0}.pwv-act li{border-left:0;padding:0!important;margin:0!important;border-top:1px solid var(--pwv-hair)}.pwv-act li:first-child{border-top:0}.pwv-act .r{grid-template-columns:78px minmax(0,1fr) 16px;grid-template-areas:"v x g";column-gap:12px;align-items:center;padding:10px 0;border-radius:0}.pwv-act .v{font-size:17px;text-align:right}.pwv-act .v small{display:block;font-size:12px;line-height:1.35;margin:0}
-  .pwv-floor{grid-template-columns:1fr;gap:3px;margin-top:6px}.pwv-cells{padding-left:0;border-left:0;grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}
+  .pwv-act{grid-template-columns:minmax(0,1fr);gap:8px}.pwv-act .r{padding:12px 14px;gap:4px 8px}
+  .pwv-floor{grid-template-columns:1fr;gap:5px}.pwv-floor>span{padding-left:10px}.pwv-cells{padding:0 8px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.pwv-house{padding-right:8px}.pwv-house::before{left:-3px;right:5px}.pwv-house::after{left:-6px;right:-4px}.pwv-bd{background-position:0 0;background-size:100% 100%}.pwv-bd::after{width:8px}.pwv-door{margin-left:0}
   .pwv-tr,.pwv-tr.g{grid-template-columns:minmax(0,1fr) 124px;gap:3px 12px;padding:11px 14px!important}.pwv-tr.th{display:none}.pwv-tr .pwv-rm{grid-column:1;grid-row:1}.pwv-tr .pwv-nm{grid-column:1;grid-row:2}.pwv-tr .pwv-sh{grid-column:1;grid-row:3;margin-top:3px}
   .pwv-tr .big{grid-column:2;grid-row:1}.pwv-tr .pwv-av,.pwv-tr .kw{grid-column:2;grid-row:2;font-size:13px}.pwv-tr .pp{grid-column:2;grid-row:3;justify-self:end;margin-top:3px}.pwv-tr.g .pwv-av{display:none}.pwv-tr.off .pwv-av,.pwv-tr.off .kw,.pwv-tr.off .big{display:none}.pwv-tr.off .pp{grid-row:1/3;align-self:center}
   .pwv-tr .r[data-l]::after{content:" " attr(data-l);font-size:12px;font-weight:600;color:var(--pm)}.pwv-fl,.pwv-tot{padding-inline:14px}
-  .pwv-bar{gap:6px}.pwv-chip{padding:7px 4px 8px!important;border-radius:13px;text-align:center!important}.pwv-chip b{font-size:12.5px}.pwv-chip small{font-size:11.5px}.pwv-chip small i{display:none}
-  .pwv-minis{gap:12px 14px}.pwv-mini .fl{height:12px}.pwv-mini small i{display:none}
+  .pwv-bar{gap:6px}.pwv-chip{padding:7px 4px 8px!important;border-radius:13px;text-align:center!important}.pwv-chip b{font-size:12.5px}.pwv-chip small{font-size:12px}.pwv-chip small i{display:none}
+  .pwv-minis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pwv-mini{padding:14px 11px 12px!important}.pwv-mini .h{font-size:14.5px}.pwv-mini .q{font-size:19px}
   .pwv-bal .r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n d" "k k";row-gap:8px}.pwv-bal .n{grid-area:n}.pwv-bal .k{grid-area:k}.pwv-bal .d{grid-area:d}
   .pwv-day{min-width:28px}.pwv-day u{min-height:176px}.pwv-day .pr{height:calc(var(--m)*140px)}.pwv-day :is(b,span){font-size:12px}}
-@media (pointer:coarse){.pwv-f,.pwv-bars button.r{min-height:44px}}
+@media (pointer:coarse){.pwv-none .pwv-lnk,.pwv-det summary{display:inline-flex;align-items:center;min-height:44px}.pwv-f,.pwv-bars button.r{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.pwv *,.pwv *::before,.pwv *::after,.pwv-tip{transition:none!important;animation:none!important}}
+
+.pwv-stack .pwv-st.ok{color:var(--fg)}.pwv-stack .pwv-st.no svg{stroke-width:2.8}
+/* ===== Спільна шапка розділу (Shapka у shapka.js) ===== */
+.shp{container:shp/inline-size;position:relative;min-width:0}.shp:has([aria-expanded=true]){z-index:6}
+.shp-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"per in m main" "row row row row";align-items:center;gap:12px 16px;padding:12px!important}
+.shp-per{grid-area:per;display:flex;align-items:center;padding:2px;border-radius:99px;background:var(--surface-2);box-shadow:var(--gg-well),inset 0 0 0 1px var(--gg-rimd)}.shp-per b{min-width:132px;padding:0 8px;text-align:center;font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}.shp-per .iconbtn{flex:none;width:44px;height:44px}.shp-per [aria-disabled=true]{opacity:.45;cursor:default}.shp-row :is(button,input):focus-visible{outline-offset:-2px!important}
+.shp-c:not(:has(.shp-row)){grid-template-areas:"per in m main"}
+.shp-in{grid-area:in;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;font-size:13px;line-height:1.4;color:var(--muted)}.shp-sub{font-variant-numeric:tabular-nums}
+.shp-st{display:inline-flex;align-items:baseline;gap:8px;border:0;background:none;padding:2px 0;font:700 14px/1.35 var(--body);color:var(--fg);text-align:left}.shp-st i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--muted)}.shp-st.warn i{background:var(--amber)}.shp-st.ok i{background:var(--ok)}.shp-st.back i{display:none}
+button.shp-st{position:relative;cursor:pointer}button.shp-st::after{content:"";position:absolute;inset:-11px -8px}button.shp-st span{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}button.shp-st:hover span{text-decoration-color:currentColor}
+.shp-m{grid-area:m;position:relative}.shp-acts{display:flex;gap:8px}.shp-main{grid-area:main}.shp .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;white-space:nowrap}.shp .btn svg{flex:none;width:18px;height:18px}.shp-more,.shp-main .s{display:none!important}
+.shp-row{grid-area:row;display:flex;min-width:0}.shp-row>*{min-width:0;max-width:100%}.shp .shp-row .seg.pw-tabs{display:inline-flex!important;width:fit-content;max-width:100%;overflow-x:auto!important;padding:4px!important;gap:4px!important;border-radius:99px!important}.shp .shp-row .seg.pw-tabs>button{flex:0 0 auto!important;min-height:44px!important;padding:6px 20px!important;border-radius:99px!important;font-size:15px;white-space:nowrap}
+.shp .shp-row .seg.pw-tabs small{min-width:22px;height:auto;padding:3px 7px;border-radius:99px;background:var(--amber-soft)!important;color:var(--amber-ink)!important;font-size:12px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.shp-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:0 4px;font-size:13px;color:var(--muted)}.shp-f label{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0}.shp-f input{width:auto;min-height:44px}.shp-f>span{flex:0 1 auto}.shp-f .bp-warn{color:var(--amber-ink)}.shp-f .bp-lnk{display:inline;position:relative;min-height:0;padding:0;text-align:left}.shp-f .bp-lnk::after{content:"";position:absolute;inset:-13px 0}
+/* тихих дій понад дві, а на телефоні понад одну — під «Ще» */
+.shp-pop .shp-more{display:inline-flex!important}.shp-pop .shp-acts{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:2;flex-direction:column;gap:4px;min-width:230px;padding:8px;border-radius:20px;background:var(--gg-sheet);box-shadow:var(--gg-in),0 0 0 1px var(--gg-rimd),0 20px 40px -14px rgba(28,35,43,.5)}
+.shp-pop .shp-more[aria-expanded=true]+.shp-acts{display:flex}html.gg.gg.gg.gg.gg .shp-pop .shp-acts .btn{justify-content:flex-start;gap:10px;width:100%;border-radius:12px!important;background:none!important;box-shadow:none!important}html.gg.gg.gg.gg.gg .shp-pop .shp-acts .btn:not(:disabled):hover{background:var(--pwv-hov)!important}
+@container shp (max-width:760px){.shp-c{display:flex;flex-wrap:wrap;gap:10px;padding:10px!important}.shp-per{flex:1 1 calc(100% - 120px)}.shp-in{order:2;flex:1 1 170px}.shp-main{order:3}.shp-row{order:4;flex:0 0 100%}
+  .shp-per b{flex:1;min-width:0;font-size:16px}.shp-in{padding-left:6px}.shp-sub span{display:none}
+  .shp-main .l{display:none}.shp-main .s{display:inline!important}.shp-row .dz-chip{min-height:44px}.shp-row .dz-chips{flex-wrap:nowrap;overflow-x:auto;padding-right:30px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);scrollbar-width:none}.shp .shp-row .seg.pw-tabs>button{padding:6px 13px!important}.shp .shp-row .seg.pw-tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.shp .shp-row .seg.pw-tabs.less{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.shp .shp-row .seg.pw-tabs.less.more{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+  .shp-f{gap:8px;padding:0 0 0 6px}.shp-f>span{flex:1 1 150px}.shp-f .bp-warn{order:1;flex-basis:100%}.shp-c:not(:has(.shp-main)) .shp-m{order:3}}
+/* плавні переходи (mvPre, mvPost) */
+@property --mv-w{syntax:'<percentage>';inherits:true;initial-value:0%}
+@property --mv-t{syntax:'<percentage>';inherits:true;initial-value:0%}
+@property --mv-f{syntax:'<number>';inherits:true;initial-value:0}
+#app:has(>.mv-ghost){position:relative}
+.mv-ghost{position:absolute;left:0;right:0;display:flex;flex-direction:column;gap:12px;pointer-events:none}
+html.gg.gg.gg.gg.gg.gg .mv-run>[aria-pressed=true]{position:relative;isolation:isolate;background:none!important;box-shadow:none!important}
+.mv-pill{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
+/* у вкладках повзунок їде під назвами сусідів, а не поверх них */
+.mv-run:is(.seg,.sg){isolation:isolate}html.gg.gg.gg.gg.gg.gg .mv-run:is(.seg,.sg)>[aria-pressed=true]{isolation:auto;z-index:auto}
 </style>
 <script>
 
@@ -4770,8 +4798,9 @@ function render(){{const fe=document.fullscreenElement||document.webkitFullscree
   if(WIDE2.matches&&['today','profile','person'].includes(S.tab)){const i=arr.findIndex(n=>n&&n.classList&&n.classList.contains('split'));
     if(i>0)arr=[el('div',{class:'cols2'},el('div',{class:'stack colA'},...arr.slice(0,i)),el('div',{class:'stack colB'},...arr.slice(i)))];}
   const ae=document.activeElement;const fk=ae&&ae.dataset&&ae.dataset.k;const fv=fk?ae.value:null;
-  app.replaceChildren(...arr);
+  const mv=mvPre();app.replaceChildren(...arr);
   if(fk){const n=app.querySelector('[data-k="'+fk+'"]');if(n){n.value=fv;n.focus({preventScroll:true});}}
+  mvPost(mv);
   const bb=document.getElementById('backBtn');bb.hidden=WIDE.matches?!(S.tab==='person'||S.tab==='ticket'||(S.tab==='uk'&&(S.ukSec||S.fg))||(S.tab==='chat'&&S.room&&!WIDE2.matches)):!(canBack()&&(S.hist.length>0||!BAR.includes(S.tab)||(S.tab==='chat'&&S.room)));bb.onclick=back;document.body.classList.toggle('hasback',!bb.hidden);
   const chatOn=S.tab==='chat'&&(!!S.room||WIDE2.matches);document.body.classList.toggle('chatmode',chatOn);
   document.getElementById('composer').hidden=!(chatOn&&myStaff());
@@ -4818,7 +4847,51 @@ window.addEventListener('resize',()=>requestAnimationFrame(placeComposer));
 function drawFab(){const b=document.getElementById('toBottom');if(!b)return;const show=S.tab==='chat'&&!S.chatStick;b.hidden=!show;
   b.replaceChildren(...[svg('<path d="M12 5v14M6 13l6 6 6-6"/>'),S.belowNew?el('span',{class:'badge',text:String(S.belowNew)}):null].filter(Boolean));}
 function snap(){return {tab:S.tab,sid:S.viewSid,tk:S.viewTicket,room:S.room,uk:S.ukSec,wo:S.wObjSel,fg:S.fg,ab:S.arB,af:S.arF,at:S.arT,iw:S.inspW,ir:S.inspR,ia:S.inspA};}
-function animIn(dir){const a=document.getElementById('app');a.style.transition='';a.style.transform='';a.style.opacity='';a.classList.remove('enter-l','enter-r');void a.offsetWidth;a.classList.add(dir>0?'enter-r':'enter-l');
+/* ---- Плавні переходи: рухається лише те, що змінилося (час і криві — навичка plavni-perekhody) ----
+   render() будує екран заново. Перед ним mvPre запам'ятовує старий стан, після нього mvPost програє рух від старого до нового:
+   повзунок у вкладках, data-mv — смуга чи фігура (змінні --mv-w, --mv-t, --mv-f), data-mn — число (перший текст усередині), data-mx — напис чи блок, що м'яко проявляється, коли змінився (data-mxv, якщо порівнювати не текст), зміна сторінки чи вкладки — старе гасне, нове підіймається.
+   Оновлення з бази без дії людини нічого не рухає, крім чисел і смуг, які справді змінилися */
+const MV={E:'cubic-bezier(.22,1,.36,1)',V:['--mv-w','--mv-t','--mv-f'],SEG:':is(.seg,.sg,.pwv-bar,.pwv-tools,.shp .dz-chips)',at:-9e9,y:0,off:()=>matchMedia('(prefers-reduced-motion:reduce)').matches};
+const mvAll=q=>[...document.querySelectorAll('#app '+q)].filter(n=>!n.closest('.mv-ghost'));
+const mvKey=s=>[...s.children].map(b=>([...b.childNodes].find(n=>n.nodeType===3)||b).textContent).join('|');
+const mvScr=()=>[S.tab,S.viewSid,S.viewTicket,S.ukSec,S.wObjSel,S.fg,S.arB,S.clR,S.inspR,!!S.inspW,S.inspA].join('|');
+const MV_N=/[−-]?\d[\d\s\u00a0\u202f]*(,\d+)?/;
+function mvNum(t){const m=MV_N.exec(t||'');return m?+m[0].replace(/[\s\u00a0\u202f]/g,'').replace('−','-').replace(',','.'):null;}
+const mvX=n=>n.dataset.mx==='h'?'h'+[...document.querySelectorAll('#app [data-mx=h]')].indexOf(n):n.dataset.mx;
+const mvTxt=n=>[...n.childNodes].find(c=>c.nodeType===3);
+function mvPre(){const app=document.getElementById('app'),M={y:SC().scrollTop,h:app.offsetHeight,old:[...app.children].filter(n=>!n.matches('.mv-ghost')),seg:{},mv:{},mn:{},mx:{}};if(MV.off())return M;
+  mvAll(MV.SEG).forEach(s=>{const b=s.querySelector(':scope>[aria-pressed=true]');if(!b)return;const r=(b.querySelector(':scope>.mv-pill')||b).getBoundingClientRect(),o=s.getBoundingClientRect();M.seg[mvKey(s)]={x:r.left-o.left+s.scrollLeft,y:r.top-o.top,w:r.width,h:r.height};});
+  mvAll('[data-mv]').forEach(n=>{const c=getComputedStyle(n);M.mv[n.dataset.mv]=[...MV.V.map(v=>c.getPropertyValue(v)),c.fillOpacity];});
+  mvAll('[data-mx]').forEach(n=>{M.mx[mvX(n)]=n.dataset.mxv||n.textContent;});
+  mvAll('[data-mn]').forEach(n=>{const t=mvTxt(n);M.mn[n.dataset.mn]=n._mv!=null?n._mv:t?mvNum(t.data):null;});return M;}
+function mvCount(n,a){const x=mvTxt(n),t=x&&x.data,m=MV_N.exec(t||''),b=mvNum(t);if(a==null||b==null||a===b)return;const s=m[0].trimEnd(),d=m[1]?m[1].length-1:0,i=m.index,t0=performance.now();
+  const f=()=>{if(!n.isConnected)return;const p=Math.min(1,(performance.now()-t0)/450);if(p===1){x.data=t;n._mv=null;return;}n._mv=a+(b-a)*(1-Math.pow(1-p,4));x.data=t.slice(0,i)+n._mv.toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−')+t.slice(i+s.length);requestAnimationFrame(f);};f();}
+/* блоки з'являються один за одним; run — скільки мс появи вже минуло, якщо база оновилась посеред неї */
+function mvIn(L,ms,y,run){const H=innerHeight;let i=0;for(const n of L){const r=n.getBoundingClientRect();if(!r.height||r.top>H||r.bottom<0)continue;
+  n.animate([{opacity:0,...(y?{translate:'0 '+y+'px'}:{})},{opacity:1,...(y?{translate:'0 0'}:{})}],{duration:ms,delay:60+Math.min(i++,5)*35,easing:MV.E,fill:'backwards'}).currentTime=run;}}
+/* старий вміст гасне там, де його бачили; dy — наскільки з того часу зсунулась прокрутка */
+function mvGhost(L,top){const app=document.getElementById('app');L=L.filter(n=>!n.isConnected);if(!L.length||app.style.transform)return;const g=el('div',{class:'mv-ghost','aria-hidden':'true',inert:true,style:'top:'+top+'px'},L);app.append(g);
+  g.animate([{opacity:1},{opacity:0}],{duration:120,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=()=>g.remove();}
+/* коротший вміст не смикає сторінку: стара висота тримається, доки рух не завершився, а прокрутка доїжджає сама */
+function mvHold(M){const app=document.getElementById('app'),sc=SC();clearTimeout(MV.hT);app.style.minHeight='';const short=app.offsetHeight<M.h,max=sc.scrollHeight-sc.clientHeight;if(short)app.style.minHeight=M.h+'px';if(sc.scrollTop!==M.y)sc.scrollTop=M.y;
+  if(short){if(M.y>max+1)sc.scrollTo({top:max,behavior:MV.off()?'auto':'smooth'});MV.hT=setTimeout(()=>{app.style.minHeight='';},620);}}
+function mvPost(M){const app=document.getElementById('app'),sc=SC(),now=performance.now(),scr=mvScr(),sub=S.ukSec==='power'?S.pwTab||'home':'',page=MV.scr!=null&&MV.scr!==scr,tab=!page&&MV.sub!=null&&MV.sub!==sub,was=MV.y;MV.scr=scr;MV.sub=sub;MV.y=M.y;
+  if(S.tab==='chat'&&page){clearTimeout(MV.hT);app.style.minHeight='';}
+  if(S.tab==='chat')return page&&!MV.off()?mvIn([...app.children],200,0,0):null;
+  const head=()=>[...app.children].findIndex(n=>n.matches('.pw-tabs')||n.querySelector('.pw-tabs'));
+  if(page)clearTimeout(MV.hT),app.style.minHeight='';else mvHold(M);
+  if(MV.off())return;
+  if(page){MV.at=now;MV.k=0;mvGhost(M.old,M.y-was);}
+  if(tab){MV.at=now;MV.k=1;const i=head(),k=M.old.findIndex(n=>n.matches('.pw-tabs')||n.querySelector('.pw-tabs'));if(i>=0&&k>=0){const h=app.children[i],a=app.getBoundingClientRect().top;mvGhost(M.old.slice(k+1),h.getBoundingClientRect().bottom-a+parseFloat(getComputedStyle(app).rowGap||0)+M.y-was);}}
+  const run=now-MV.at;if(run<500){const all=[...app.children].filter(n=>!n.matches('.mv-ghost')).flatMap((n,i)=>MV.k&&i<=head()?[]:n.matches('.pwv-w')?[...n.firstChild.children]:[n]);mvIn(all,MV.k?280:340,MV.k?8:10,run);}
+  mvAll(MV.SEG).forEach(s=>{const b=s.querySelector(':scope>[aria-pressed=true]'),o=M.seg[mvKey(s)];if(!b||!o)return;const r=b.getBoundingClientRect(),q=s.getBoundingClientRect(),x=o.x-(r.left-q.left+s.scrollLeft),y=o.y-(r.top-q.top);if(Math.abs(x)+Math.abs(y)<2)return;
+    const c=getComputedStyle(b),p=el('i',{class:'mv-pill','aria-hidden':'true',style:'background:'+c.background+';box-shadow:'+c.boxShadow+';border-radius:'+c.borderRadius});s.classList.add('mv-run');b.prepend(p);
+    p.animate([{translate:x+'px '+y+'px',width:o.w+'px',height:o.h+'px'},{translate:'0 0',width:r.width+'px',height:r.height+'px'}],{duration:360,easing:MV.E}).onfinish=()=>{p.remove();s.classList.remove('mv-run');};});
+  mvAll('[data-mv]').forEach(n=>{const c=getComputedStyle(n),o=M.mv[n.dataset.mv]||(run<500?null:['0%','0%','0',c.fillOpacity]),k=[...MV.V,'fillOpacity'],e=[...MV.V.map(v=>c.getPropertyValue(v)),c.fillOpacity],A={},B={};if(!o)return;k.forEach((v,i)=>{if(o[i]!==e[i]){A[v]=o[i];B[v]=e[i];}});if(Object.keys(A).length)n.animate([A,B],{duration:450,easing:MV.E});});
+  mvAll('[data-mn]').forEach(n=>mvCount(n,M.mn[n.dataset.mn]));
+  if(run>=500)mvAll('[data-mx]').forEach(n=>{const o=M.mx[mvX(n)];if(o!=null&&o!==(n.dataset.mxv||n.textContent))n.animate([{opacity:0},{opacity:1}],{duration:280,easing:MV.E});});}
+document.getElementById('scroller').addEventListener('scroll',()=>{MV.y=SC().scrollTop;},{passive:true});
+function animIn(dir){const a=document.getElementById('app');a.style.transition='';a.style.transform='';a.style.opacity='';
   const t=document.getElementById('pageTitle');t.classList.remove('tfade');void t.offsetWidth;t.classList.add('tfade');}
 function go(id,opt){if(id==='uk'&&S.tab==='uk'&&(S.ukSec||S.fg)){closeMenu();S.hist=S.hist.filter(h=>h.tab!=='uk');S.ukSec=null;S.wObjSel=null;S.fg=null;S.arB=null;S.inspW=null;S.inspR=null;S.inspA=false;S.inspDone=null;SC().scrollTop=0;render();animIn(-1);return;}
   if(id==='chat'&&S.tab==='chat'&&S.room&&!WIDE2.matches){closeMenu();S.hist=S.hist.filter(h=>h.tab!=='chat');S.room=null;SC().scrollTop=0;render();animIn(-1);return;}
@@ -5200,16 +5273,14 @@ function shCfgSheet(){const i=el('input',{id:'tsD',type:'date',value:trackStart(
   openSheet(el('h2',{text:'Дата початку обліку'}),el('p',{class:'muted',style:'margin:0',text:'Відмітки, план і пропуски до цієї дати не рахуються в статистиці. Самі дані не видаляються.'}),el('label',{for:'tsD'},'Облік з',i),
     el('div',{class:'btn-pair end'},el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'),el('button',{class:'btn',type:'button',onclick:()=>{if(!i.value){toast('Оберіть дату');return;}closeSheet();
       write(()=>S.db.doc('settings/main').set({...(S.cfg||{}),trackingStartDate:i.value,updatedAt:Date.now(),updatedBy:S.myId||''}),'Облік змін ведеться з '+dm(i.value));}},'Зберегти')));}
-function shManagerView(){const out=[];const today=ymd(new Date());const D=S.shDay||today;const setDay=d=>{S.shDay=d;S.shF=null;render();};const dl=parseYmd(D);const lbl=DAYS[(dl.getDay()+6)%7]+', '+dm(D);
-  out.push(el('div',{class:'sh-nav card'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній день',onclick:()=>setDay(addDays(D,-1))},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'sh-nav-c'},el('b',{text:lbl}),el('span',{class:'muted small',text:D===today?'сьогодні':(D<today?'минулий день':'майбутній день')})),
-    D!==today?el('button',{class:'btn ghost sm',type:'button',onclick:()=>setDay(today)},'Сьогодні'):null,
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний день',onclick:()=>setDay(addDays(D,1))},svg('<path d="m9 5 7 7-7 7"/>'))));
+function shDayNav(D,today,set,add){const n=parseYmd(D),w=DAYS[(n.getDay()+6)%7];return Shapka({t:w[0].toUpperCase()+w.slice(1)+', '+dm(D),unit:'день',k:'sh',prev:{go:()=>set(addDays(D,-1))},next:{go:()=>set(addDays(D,1))},
+  st:D===today?{t:'Сьогодні',tone:'ok'}:{t:'До сьогодні',tone:'back',go:()=>set(today)},sub:D===today?'':D<today?'минулий день':'майбутній день',
+  main:canPlan()?{t:'Додати відмітку',s:'Відмітка',ic:'<path d="M12 5v14M5 12h14"/>',go:add}:null,acts:[el('button',{class:'btn ghost sm',type:'button',onclick:()=>pickWorker('Чий екран показати?',previewAs)},svg(IC.eye),' Як бачить працівник')]});}
+function shManagerView(){const out=[];const today=ymd(new Date());const D=S.shDay||today;const setDay=d=>{S.shDay=d;S.shF=null;render();};
+  out.push(shDayNav(D,today,setDay,()=>shiftEdit(null,{date:D,manualReason:true})));
   const g=shGroups(D);const F=S.shF||null;
   const card=(k,lbl,n,cls)=>el('button',{type:'button',class:'card sh-sum'+(cls?' '+cls:''),'aria-pressed':String(F===k),onclick:()=>{S.shF=F===k?null:k;render();}},el('span',{class:'muted small',text:lbl}),el('b',{text:String(n)}));
   out.push(el('div',{class:'sh-stats four'},card('on','На зміні зараз',g.on.length,'ok'),card('late','Запізнюються',g.late.length,g.late.length?'warn':''),card('later',D>today?'Заплановано':'Пізніше сьогодні',(D>today?g.plan:g.later).length,''),card('off','Вихідні',g.off.length,'')));
-  out.push(el('div',{class:'sh-tools'},canPlan()?el('button',{class:'btn ghost sm',type:'button',onclick:()=>shiftEdit(null,{date:D,manualReason:true})},'+ Додати відмітку'):null,
-    el('button',{class:'btn ghost sm',type:'button',onclick:()=>pickWorker('Чий екран показати?',previewAs)},svg(IC.eye),' Як бачить працівник')));
   const stale=S.shifts.filter(x=>!x.endAt&&Date.now()-x.startAt>=20*3600e3);
   if(stale.length)out.push(el('div',{class:'card stack sh-list'},el('span',{class:'t-lbl',style:'padding-top:8px;color:var(--warn)',text:'Не завершені вчасно · '+stale.length}),stale.map(x=>shiftRow(x,true))));
   const tlRows=[...g.late,...g.on,...g.later,...g.done,...g.plan].filter(([,s])=>planMins(s.v).length||s.xs.length);if(tlRows.length)out.push(shTimeline(D,tlRows));
@@ -5228,24 +5299,19 @@ function viewShift(){const m=myStaff();const out=[];
   const today=ymd(new Date());const D=S.shDay||today;const wk0=mondayOf(parseYmd(D));const wk1=addDays(wk0,6);
   const earners=sortedStaff().filter(earns);const sts=earners.map(w=>[w,dayStatus(w,D)]);
   const setDay=d=>{S.shDay=d;render();};
-  const dl=parseYmd(D);const lbl=DAYS[(dl.getDay()+6)%7]+', '+dm(D);
-  out.push(el('div',{class:'sh-nav card'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній день',onclick:()=>setDay(addDays(D,-1))},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'sh-nav-c'},el('b',{text:lbl}),el('span',{class:'muted small',text:D===today?'сьогодні':(D<today?'минулий день':'майбутній день')})),
-    D!==today?el('button',{class:'btn ghost sm',type:'button',onclick:()=>setDay(today)},'Сьогодні'):null,
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний день',onclick:()=>setDay(addDays(D,1))},svg('<path d="m9 5 7 7-7 7"/>'))));
+  
+  out.push(shDayNav(D,today,setDay,()=>shiftEdit(null,{date:D})));
   const cnt=k=>sts.filter(([,s])=>k.includes(s.k)).length;const lateN=sts.filter(([,s])=>s.late!=null&&s.late>5).length;
   out.push(el('div',{class:'sh-stats four'},
     el('div',{class:'card'},el('span',{class:'muted small',text:'На зміні'}),el('b',{class:'ok',text:String(cnt(['on']))})),
     el('div',{class:'card'},el('span',{class:'muted small',text:'Завершили'}),el('b',{text:String(cnt(['done']))})),
     el('div',{class:'card'},el('span',{class:'muted small',text:'Запізнились'}),el('b',{class:lateN?'amber':'',text:String(lateN)})),
     el('div',{class:'card'},el('span',{class:'muted small',text:'Не відмітились'}),el('b',{class:cnt(['nochk','miss'])?'warn':'',text:String(cnt(['nochk','miss']))}))));
-  out.push(el('div',{class:'sh-tools'},canPlan()?el('button',{class:'btn ghost sm',type:'button',onclick:()=>shiftEdit(null,{date:D})},'+ Додати відмітку'):null,
-    el('button',{class:'btn ghost sm',type:'button',onclick:()=>pickWorker('Чий екран показати?',previewAs)},svg(IC.eye),' Як бачить працівник')));
   const stale=S.shifts.filter(x=>!x.endAt&&Date.now()-x.startAt>=20*3600e3);
   if(stale.length)out.push(el('div',{class:'card stack sh-list'},el('span',{class:'t-lbl',style:'padding-top:8px;color:var(--warn)',text:'Не завершені вчасно · '+stale.length}),stale.map(x=>shiftRow(x,true))));
   const order={on:0,nochk:1,late:1,wait:2,done:3,miss:1,plan:4,off:9};
   const vis=sts.filter(([,s])=>s.k!=='off').sort((a,b)=>order[a[1].k]-order[b[1].k]);const offs=sts.filter(([,s])=>s.k==='off');
-  out.push(el('h2',{text:D===today?'Сьогодні':lbl}));
+  out.push(el('h2',{text:D===today?'Сьогодні':dm(D)}));
   out.push(vis.length?el('div',{class:'card stack sh-list'},vis.map(([w,st])=>{const h=st.xs.reduce((a,x)=>a+shiftHours(x),0);const first=st.xs[0],last=st.xs[st.xs.length-1];
       return el('div',{class:'sh-row ed',role:'button',tabindex:'0',onclick:()=>workerWeek(w,wk0)},avatarP(w),
         el('div',{class:'grow'},el('b',{text:w.name}),stChip(st),first?el('span',{class:'muted small',text:st.xs.map(x=>hm(x.startAt)+' – '+(x.endAt?hm(x.endAt):'зараз')).join('  ·  ')}):null),
@@ -5717,19 +5783,52 @@ function bpRange(ds,long,noYear){if(!ds.length)return '';const a=ds[0],b=ds[ds.l
   const y=noYear?'':'.'+b.slice(0,4);if(a===b)return dm(a)+y;return (a.slice(0,7)===b.slice(0,7)?a.slice(8,10):dm(a))+'–'+dm(b)+y;}
 function bpWord(mod){return mod==='waste'?'внесено':'знято';}
 /* перемикач місяця: показує період споживання + коли знято дані; під ним (для тих, хто вносить) — дата зняття й підказка правила */
-function bpBar(mod,per,exists,setPer){const ds=bpDates(mod,per);const w=mod==='waste';
+/* ---------- Спільна шапка розділу: місяць або тиждень, стан, дії, вкладки ----------
+   Shapka({
+     t     — що відкрито: «Листопад 2026», «29 грудня – 4 січня»
+     prev, next — {go, off} : перейти назад / вперед; off:true — далі нічого немає
+     unit  — 'місяць' (типово) або 'тиждень', для читача екрана
+     k     — початок data-k стрілок: 'pw' → pwp, pwn (за ним рух упізнає кнопку)
+     st    — стан, необов’язково: {t: 'Чернетка · версія 1', tone: 'ok' | 'warn' | 'back' (посилання без крапки) | '', go}
+     sub   — пояснення одним рядком; long — його хвіст, який на телефоні ховаємо
+     main  — одна головна дія: {t, s — коротко для телефона, ic, go, k}
+     acts  — тихі дії: готові кнопки; до двох стоять у рядок, більше або на телефоні — під «Ще»; одна без головної завжди на видноті
+     row   — нижній рядок: вкладки (shTabs), чипи чи поля; необов’язково
+   }) */
+let shOut=null,shBox=null,shNar=innerWidth<=800;const SH_EV=['pointerdown','keydown','focusin'];
+function Shapka(o){const K=o.k||'sh',few=(o.acts||[]).filter(Boolean).length+(o.main?1:0)>1,u=o.unit||'місяць',A=(o.acts||[]).filter(Boolean),arr=(s,l,d,p)=>el('button',{class:'iconbtn',type:'button','aria-label':l+' '+u,'data-k':(o.k||'sh')+s,'aria-disabled':p.off?'true':null,onclick:p.off?null:p.go},svg(d)),
+    st=o.st&&el(o.st.go?'button':'span',{class:'shp-st '+(o.st.tone||''),...(o.st.go?{type:'button',onclick:o.st.go}:{})},el('i'),el('span',{text:o.st.t})),
+    more=A.length?el('button',{class:'btn ghost sm shp-more',type:'button','data-k':(o.k||'sh')+'m','aria-expanded':'false',onclick:()=>set(more.getAttribute('aria-expanded')!=='true')},svg('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'),'Ще'):null,
+    box=el('div',{class:'shp'+(A.length>2||few&&shNar?' shp-pop':'')},el('section',{class:'card shp-c'},
+      el('div',{class:'shp-per'},arr('p','Попередній','<path d="M15 5l-7 7 7 7"/>',o.prev),el('b',{text:o.t}),arr('n','Наступний','<path d="m9 5 7 7-7 7"/>',o.next)),
+      el('div',{class:'shp-in'},st||null,o.sub?el('span',{class:'shp-sub'},o.sub,o.long?el('span',{text:' · '+o.long}):null):null),
+      A.length?el('div',{class:'shp-m'},more,el('div',{class:'shp-acts',onclick:()=>{set(false);if(more.offsetWidth)more.focus();}},A)):null,
+      o.main?el('button',{class:'btn sm shp-main',type:'button','aria-label':o.main.t,'data-k':o.main.k,onclick:o.main.go},o.main.ic?svg(o.main.ic):null,el('span',{class:'l',text:o.main.t}),el('span',{class:'s',text:o.main.s||o.main.t})):null,
+      o.row?el('div',{class:'shp-row'},o.row):null));
+  const out=e=>{if(e.type==='keydown'?e.key==='Escape':!box.contains(e.target)||!e.target.closest('.shp-m')){set(false);if(e.type==='keydown')more.focus();}};
+  /* вузько — тихі дії під «Ще»; через кадр, інакше браузер пише помилку в журнал */
+  if(few&&A.length&&A.length<3)new ResizeObserver(e=>{const w=e[0].contentRect.width;if(w)requestAnimationFrame(()=>{shNar=w<=760;box.classList.toggle('shp-pop',shNar);});}).observe(box);
+  /* відкрите меню переживає перемальовування: ключ у S.shpOpen, слухач завжди один */
+  function set(on){more.setAttribute('aria-expanded',String(on));S.shpOpen=on?K:null;for(const t of SH_EV){if(shOut)document.removeEventListener(t,shOut,true);if(on)document.addEventListener(t,out,true);}shOut=on?out:null;shBox=on?box:null;}
+  if(more&&S.shpOpen===K&&shBox&&shBox.isConnected)set(true);
+  shSay(o.k||'sh',o.t);return box;}
+/* зміну періоду вголос каже один постійний рядок: сама шапка щоразу малюється заново */
+function shSay(k,t){let s=document.getElementById('shpSay');if(!s){s=el('span',{id:'shpSay',class:'sr-only',role:'status'});document.body.append(s);}const same=s.dataset.k===k;if(same&&s.dataset.t!==t)s.textContent=t;s.dataset.k=k;s.dataset.t=t;}
+/* вкладки: {L: [[ключ, назва, лічильник]], sel, go(ключ), k — початок data-k, label}. Обрана сама стає в поле зору */
+function shTabs(o){const seg=el('div',{class:'seg pw-tabs',role:'group','aria-label':o.label},o.L.map(([k,n,c])=>el('button',{type:'button','data-k':o.k+k,'aria-pressed':String(o.sel===k),onclick:()=>o.go(k)},n,c?el('small',{text:String(c),'aria-label':'відкритих: '+c}):null)));
+  requestAnimationFrame(()=>{const a=seg.querySelector('[aria-pressed=true]');if(a&&seg.scrollWidth>seg.clientWidth)seg.scrollLeft+=a.getBoundingClientRect().left-seg.getBoundingClientRect().left-(seg.clientWidth-a.offsetWidth)/2;m();});
+  /* край вкладок тане з того боку, де є ще */
+  const m=()=>{seg.classList.toggle('more',seg.scrollLeft+seg.clientWidth<seg.scrollWidth-4);seg.classList.toggle('less',seg.scrollLeft>4);};seg.addEventListener('scroll',m,{passive:true});return seg;}
+
+function bpBar(mod,per,exists,setPer,o){const ds=bpDates(mod,per);const w=mod==='waste';
   const sub=!exists?'ще не створено':ds.length?(w?'вивезення · дані внесено ':'споживання · показники знято ')+bpRange(ds):bpRecs(mod,per).length?(w?'вивезення':'споживання'):'дані ще не внесено';
-  const bar=el('div',{class:'w-per card'},
-    el('button',{class:'iconbtn',type:'button','aria-label':'Попередній місяць',onclick:()=>{setPer(perShift(per,-1));render();}},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'w-per-c'},el('b',{text:perLabel(per)}),el('span',{class:'muted small',text:sub})),
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний місяць',onclick:()=>{setPer(perShift(per,1));render();}},svg('<path d="m9 5 7 7-7 7"/>')));
-  if(!canW())return bar;
+  const go=n=>()=>{setPer(perShift(per,n));render();},bar=row=>Shapka({t:perLabel(per),k:mod,prev:{go:go(-1)},next:{go:go(1)},sub,row,...o});
+  if(!canW())return bar();
   const d=bpDay(mod),bp=billingPeriod(d,mod);
-  const di=el('input',{type:'date',value:d,max:bpToday(),'aria-label':w?'Дата внесення даних':'Дата зняття показників'});
+  const di=el('input',{type:'date','data-k':'bpd',value:d,max:bpToday(),'aria-label':w?'Дата внесення даних':'Дата зняття показників'});
   di.addEventListener('change',()=>{let v=di.value||bpToday();if(v>bpToday()){v=bpToday();toast('Дата не може бути в майбутньому');}S.bpDate={...(S.bpDate||{}),[mod]:v};setPer(billingPeriod(v,mod));render();});
-  return el('div',{class:'bp-wrap'},bar,el('div',{class:'card bp-row'},
-    el('label',{class:'bp-d'},el('span',{class:'muted small',text:w?'Дата внесення':'Дата зняття'}),di),
-    el('div',{class:'bp-h'},el('span',{class:'small',text:bpHint(d,mod)}),bp!==per?el('span',{class:'bp-warn small'},'Зараз відкрито '+perLabel(per).toLowerCase()+' · ',el('button',{type:'button',class:'bp-lnk',onclick:()=>{setPer(bp);render();}},'перейти до '+perLabel(bp).toLowerCase())):null),
+  return bar(el('div',{class:'shp-f'},el('label',{},w?'Дата внесення':'Дата зняття',di),el('span',{text:bpHint(d,mod)}),
+    bp!==per?el('span',{class:'bp-warn'},'Ви дивитесь '+perLabel(per).toLowerCase()+' · ',el('button',{type:'button',class:'bp-lnk',onclick:()=>{setPer(bp);render();}},'відкрити '+perLabel(bp).toLowerCase())):null,
     el('button',{class:'btn ghost sm',type:'button',title:'Правило періоду',onclick:bpEdit},'до '+bpN(mod)+'-го')));}
 /* правило N-го числа: одне спільне + за потреби окремо для модуля */
 function bpEdit(){if(!canW()){toast('Змінювати правило можуть керівники');return;}const c=(S.cfg&&S.cfg.billDay)||{};
@@ -6285,12 +6384,12 @@ const PW_MAP={
   'hotel':'693.87,108.08 694.86,103.96 617.13,86.17 574.15,99.35 562.95,179.46 559.49,181.19 551.09,177.74 545.22,180.05 543.19,197.83 547.47,199.97 546.81,210.01 607.08,233.56 673.12,200.13 682.67,157.81 688.44,154.68 697.99,109.39'}}};
 
 /* ---------- Облік електроенергії: графіки ----------
-   Стиль «Графіт»: одна шкала графіту, бурштинова позначка на лідері або вибраному, червоний лише для боргу й від’ємної різниці.
+   Одна голуба шкала для всіх даних: більше спожив, насиченіший колір. Червоний лише для боргу й від’ємної різниці.
    Кожна функція бере готові числа й повертає вузол. Стилі — .pwv-… */
 const PWV=(()=>{
   const N=(v,k)=>pwN(v,k||0),P1=v=>(+v||0).toLocaleString('uk-UA',{minimumFractionDigits:1,maximumFractionDigits:1}).replace('-','−')+'%',PT=v=>N(v,1)+'%';/* P1 — у стовпцях, PT — у реченнях */
   const NS='http://www.w3.org/2000/svg',se=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const x in a||{}){const v=a[x];if(v==null)continue;if(x.startsWith('on'))n.addEventListener(x.slice(2),v);else n.setAttribute(x,v);}n.append(...k);return n;};
-  const dot=()=>el('span',{class:'pwv-dot','aria-hidden':'true'}),pct=(v,t)=>(v/(t||1)*100).toFixed(2)+'%';
+  const pct=(v,t)=>(v/(t||1)*100).toFixed(2)+'%';
   /* підказка: значення першим рядком, далі пояснення; працює і з клавіатури */
   let box=null,own=null;const hide=()=>{own=null;if(box)box.classList.remove('on');};
   function tip(n,f){const show=e=>{const L=f().filter(Boolean);if(!L.length)return;if(!box){box=el('div',{class:'pwv-tip','aria-hidden':'true'});document.body.append(box);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();},true);document.addEventListener('pointermove',v=>{if(own&&(!own.isConnected||!own.contains(v.target)))hide();},true);addEventListener('scroll',hide,true);}
@@ -6298,53 +6397,58 @@ const PWV=(()=>{
     n.addEventListener('pointermove',show);n.addEventListener('focus',()=>{if(n.matches(':focus-visible'))show({});});n.addEventListener('pointerleave',hide);n.addEventListener('blur',hide);n.addEventListener('click',hide);return n;}
   /* рядок графіка: кнопка, якщо є дія */
   const row=(cls,o,...k)=>{const e=el(o.go?'button':'div',{...(o.go?{type:'button',onclick:o.go,'data-k':o.k,'aria-pressed':o.on==null?null:String(!!o.on)}:{}),class:cls},...k);return o.tip?tip(e,o.tip):e;};
-  const Head=(t,s,x)=>el('div',{class:'pwv-h'},el('div',{},el('h3',{text:t}),s?el('p',{text:s}):null),x||null);
+  const Head=(t,s,x)=>el('div',{class:'pwv-h'},el('div',{},el('h3',{'data-mx':'h',text:t}),s?el('p',{text:s}):null),x||null);
   const Card=(...k)=>el('section',{class:'card pwv-card'},...k);
   /* частка словом, коли вона близька до простого дробу */
   const frac=p=>{const f=[[50,'половину'],[100/3,'третину'],[25,'чверть']].find(x=>Math.abs(p-x[0])<=1.6);return f?(p<f[0]-.4?'майже ':'')+f[1]:PT(p);};
   /* скільки найбільших дають половину суми: {n, p} */
   const half=(L,v,tot)=>{let c=0,i=0;while(i<L.length&&c<tot/2)c+=v(L[i++]);return {n:i,w:c/(tot||1)<.525?'половину':'більше половини'};};
 
+  /* ряд показників: [[число, підпис]] */
+  const Facts=L=>el('dl',{class:'pwv-facts f'+L.length},L.map(([v,t])=>el('div',{},el('dt',{text:t}),el('dd',{'data-mn':'f'+t,text:v}))));
   /* велике число й ряд показників: {label, btns, v, u, facts [[число, підпис]]} */
-  const Nums=o=>el('div',{class:'pwv-nums'},el('div',{},el('div',{class:'l'},el('span',{text:o.label}),...(o.btns||[]).filter(Boolean).map(([t,f,k])=>pwBtn('ghost sm',null,t,f,{'data-k':k}))),el('div',{class:'v'},o.v,el('small',{text:o.u}))),
-    el('dl',{class:'f'+o.facts.length},o.facts.map(([v,t])=>el('div',{},el('dt',{text:t}),el('dd',{text:v})))));
+  const Nums=o=>el('div',{class:'pwv-nums'},el('div',{},el('div',{class:'l'},el('span',{text:o.label}),...(o.btns||[]).filter(Boolean).map(([t,f,k])=>pwBtn('ghost sm',null,t,f,{'data-k':k}))),el('div',{class:'v','data-mn':'nums'},o.v,el('small',{text:o.u}))),Facts(o.facts));
 
-  /* карта: кольорове фото, будинки підсвічено однією голубою шкалою — більше спожив, насиченіший колір. {items [{id, v, p — частка, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
+  /* карта: кольорове фото, будинки підсвічено однією голубою шкалою — більше спожив, насиченіший колір. {items [{id, v, p — частка, tip}], sel}. Картинка одна на весь час роботи, щоб не блимала.
      shortcut: знімок для телефона чи комп’ютера обираємо під час малювання; після повороту екрана він оновиться з наступним перемальовуванням */
   function CMap(o){const K=matchMedia('(max-width:640px)').matches?'m':'w',M=PW_MAP[K],mx=Math.max(1,...o.items.map(i=>i.v)),go=id=>pwPick(o.sel===id?'':id),at=id=>'left:'+pct(M.at[id][0],M.W)+';top:'+pct(M.at[id][1],M.H)+(M.at[id][0]/M.W>.85?';--sx:-62%':'');
     const img=PWS.img[K]=PWS.img[K]||el('img',{src:PW_IMG[K],alt:'',width:M.W,height:M.H});
-    const sv=se('svg',{viewBox:'0 0 '+M.W+' '+M.H,class:'pwv-svg','aria-hidden':'true'},...o.items.map(i=>tip(se('polygon',{class:'ar'+(o.sel&&o.sel!==i.id?' dim':''),points:M.p[i.id],style:'--t:'+pct(Math.max(0,i.v),mx),onclick:()=>go(i.id)}),i.tip)),...(o.sel?['a','b'].map(c=>se('polygon',{class:'ring '+c,points:M.p[o.sel]})):[]));
-    return el('div',{class:'pwv-map',role:'group','aria-label':'Карта будинків'},img,sv,o.items.map(i=>tip(el('button',{type:'button',class:'pwv-tag'+(i.id===o.hot?' hot':''),'data-k':'pwm-'+i.id,'aria-pressed':String(o.sel===i.id),'aria-label':PW_BY[i.id].sh+' '+P1(i.p)+', '+N(i.v)+' кВт·год',style:at(i.id),onclick:()=>go(i.id)},i.id===o.hot?dot():null,K==='m'?PW_BY[i.id].sh.replace('Буд. ',''):PW_BY[i.id].sh,' ',el('small',{text:P1(i.p)})),i.tip)),el('span',{class:'pwv-tag no',style:at('hotel'),text:'Готель'}));}
+    const sv=se('svg',{viewBox:'0 0 '+M.W+' '+M.H,class:'pwv-svg','aria-hidden':'true'},...o.items.map(i=>tip(se('polygon',{class:'ar'+(!o.sel?'':o.sel===i.id?' on':' dim'),points:M.p[i.id],'data-mv':'m'+i.id,style:'--mv-t:'+pct(Math.max(0,i.v),mx),onclick:()=>go(i.id)}),i.tip)));
+    return el('div',{class:'pwv-map',role:'group','aria-label':'Карта будинків'},img,sv,o.items.map(i=>tip(el('button',{type:'button',class:'pwv-tag','data-k':'pwm-'+i.id,'aria-pressed':String(o.sel===i.id),'aria-label':PW_BY[i.id].sh+' '+P1(i.p)+', '+N(i.v)+' кВт·год',style:at(i.id),onclick:()=>go(i.id)},K==='m'?PW_BY[i.id].sh.replace('Буд. ',''):PW_BY[i.id].sh,' ',el('small',{text:P1(i.p)})),i.tip)),el('span',{class:'pwv-tag no',style:at('hotel')+';--sx:-36%'},'Готель ',el('small',{text:'не в обліку'})));}
 
-  /* смуги від однієї лінії: {rows [{k, n, t, v, p, tip, go, on}], hot, f — формат числа, cls: two — назва над смугою, heat — кольори карти, w {n,t,v,p} — ширини стовпців} */
-  function Bars(o){const mx=Math.max(...o.rows.map(r=>r.v),0)||1,F=o.f||N;return el('ul',{class:'pwv-bars '+(o.cls||''),style:Object.entries(o.w||{}).map(([k,v])=>'--'+k+':'+v+'px').join(';')||null},o.rows.map(r=>{const h=r.k===o.hot,w=r.v/mx*100;
-      return el('li',{},row('r'+(h?' hot':''),{...r,k:'pwb-'+String(r.k).replace(/["\\]/g,'')},el('span',{class:'n'},r.n,r.t?' ':null,r.t?el('small',{text:r.t}):null),el('span',{class:'t',text:r.t||''}),el('span',{class:'k'},r.v>0?el('i',{style:'--w:'+w.toFixed(2)+'%'},h&&w>=18?dot():null):null),el('span',{class:'v',text:F(r.v)}),el('span',{class:'p',text:r.p==null?'':P1(r.p)})));}));}
+  /* смуги від однієї лінії: {rows [{k, n, t, v, p, tip, go, on}], f — формат числа, cls: two — назва над смугою; cls і номер рядка — ключ руху (mvPost): смуга росте чи меншає на своєму місці, w {n,t,v,p} — ширини стовпців} */
+  function Bars(o){const mx=Math.max(...o.rows.map(r=>r.v),0)||1,F=o.f||N;return el('ul',{class:'pwv-bars '+(o.cls||''),style:Object.entries(o.w||{}).map(([k,v])=>'--'+k+':'+v+'px').join(';')||null},o.rows.map((r,i)=>{const w=r.v/mx*100,m=(o.mk||o.cls||'b')+i;
+      return el('li',{},row('r',{...r,k:'pwb-'+String(r.k).replace(/["\\]/g,'')},el('span',{class:'n','data-mx':m},r.n,r.t?' ':null,r.t?el('small',{text:r.t}):null),el('span',{class:'t',text:r.t||''}),el('span',{class:'k'},r.v>0?el('i',{'data-mv':m,style:'--mv-w:'+w.toFixed(2)+'%'}):null),el('span',{class:'v','data-mn':m,text:F(r.v)}),el('span',{class:'p','data-mn':m+'p',text:r.p==null?'':P1(r.p)})));}));}
 
   /* одна смуга на 100%: {parts [{k, n, v, s, go, tip}], u} */
-  function Stack(o){const A=o.parts.filter(p=>p.v>0),t=pwAdd(A,p=>p.v);return el('div',{class:'pwv-stack'},el('div',{class:'b','aria-hidden':'true'},A.map(p=>tip(el('i',{class:'c-'+p.k,style:'--f:'+p.v}),p.tip))),
-    el('ul',{},A.map(p=>el('li',{},row('r',{go:p.go,k:'pwp-'+p.k},el('i',{class:'q c-'+p.k}),el('span',{},pwTag(p.k,p.n),el('small',{text:p.s})),el('span',{class:'e'},el('b',{text:P1(p.v/t*100)}),el('small',{text:N(p.v)+' '+o.u})))))));}
+  function Stack(o){const A=o.parts.filter(p=>p.v>0),t=pwAdd(A,p=>p.v);return el('div',{class:'pwv-stack'},el('div',{class:'b','aria-hidden':'true'},A.map(p=>tip(el('i',{class:'c-'+p.k,'data-mv':'s'+p.k,style:'--mv-f:'+(p.v/t*100).toFixed(2)}),p.tip))),
+    el('ul',{},A.map(p=>el('li',{},row('r',{go:p.go,k:'pwp-'+p.k},el('i',{class:'q c-'+p.k}),el('span',{},pwTag(p.k,p.n),el('small',{text:p.s})),el('span',{class:'e'},el('b',{'data-mn':'s'+p.k,text:P1(p.v/t*100)}),el('small',{'data-mn':'sv'+p.k,text:N(p.v)+' '+o.u})))))));}
 
   /* рівність a − b = c: parts [[число, підпис, bad]], ops */
   const Eq=(parts,ops)=>el('div',{class:'pwv-eqv'},parts.flatMap(([v,t,bad],i)=>[i?el('span',{class:'o',text:ops[i-1]}):null,el('div',{class:bad?'bad':null},el('b',{text:v}),el('small',{text:t}))]));
 
   /* справи: [{v, u, n, s, bad, go}] */
-  const Act=L=>el('ul',{class:'pwv-act'},L.map((r,i)=>el('li',{class:r.bad?'bad':null},row('r',{go:r.go,k:'pwa-'+i},el('span',{class:'v'},r.v,el('small',{text:r.u})),el('span',{class:'x'},el('b',{text:r.n}),r.s?el('small',{text:r.s}):null),r.go?svg('<path d="m9 6 6 6-6 6"/>'):null))));
+  const Act=L=>el('ul',{class:'pwv-act'},L.map((r,i)=>el('li',{class:r.bad?'bad':null},row('r'+(r.go?' pwv-tile':''),{go:r.go,k:'pwa-'+i},el('span',{class:'v'},r.v,el('small',{text:r.u})),el('span',{class:'x'},el('b',{text:r.n}),r.s?el('small',{text:r.s}):null),r.go?svg('<path d="m9 6 6 6-6 6"/>'):null))));
 
-  /* ввід проти спожитого разом із МЗК на одній шкалі: rows [{k, n, i, u, c, d}] */
-  function Bal(rows,hot){const mx=Math.max(1,...rows.flatMap(r=>[r.i||0,r.u+(r.c||0)])),w=v=>'--w:'+(v/mx).toFixed(5);return el('ul',{class:'pwv-bal'},rows.map(r=>{const bad=r.d!=null&&r.d<-1,u=r.u+(r.c||0);return el('li',{class:bad?'bad':null},el('div',{class:'r'},el('div',{class:'n'},el('b',{},r.n,r.k===hot?dot():null),el('small',{text:'МЗК '+(r.c==null?'не вписано':N(r.c))})),
-      el('div',{class:'k'},el('div',{},...(r.i==null?[el('em',{class:'no',text:'ввід не вписано'})]:[el('i',{class:'in',style:w(r.i)}),el('em',{text:'ввід '+N(r.i)})])),el('div',{},el('i',{class:'us',style:w(u)}),el('em',{text:'спожито '+N(u)}))),
+  /* ввід проти спожитого разом із МЗК на одній шкалі: rows [{k, n, i, u, c, d}], sel — вибраний будинок */
+  function Bal(rows,sel){const mx=Math.max(1,...rows.flatMap(r=>[r.i||0,r.u+(r.c||0)])),bar=(c,v)=>{const w=v/mx*100;return el('div',{class:'tk'},el('i',{class:c,style:'--mv-w:'+w.toFixed(2)+'%'}));};return el('ul',{class:'pwv-bal'},rows.map(r=>{const bad=r.d!=null&&r.d<-1,u=r.u+(r.c||0);return el('li',{class:[bad?'bad':'',r.k===sel?'on':''].join(' ').trim()||null},el('div',{class:'r'},el('div',{class:'n'},el('b',{text:r.n}),el('small',{text:'МЗК '+(r.c==null?'не вписано':N(r.c))})),
+      el('div',{class:'k'},el('div',{},...(r.i==null?[el('em',{class:'no',text:'ввід не вписано'})]:[bar('in',r.i),el('em',{text:'ввід '+N(r.i)})])),el('div',{},bar('us',u),el('em',{text:'спожито '+N(u)}))),
       el('div',{class:'d'},el('b',{text:r.d==null?'—':(r.d>0?'+':'')+N(r.d)}),el('small',{text:r.d==null?'не порахувати':bad?'ввід менший':r.d>1?'ввід більший':'зійшлось'}))));}));}
   const Key=L=>el('div',{class:'pwv-key'},L.map(([c,t])=>el('span',{},el('i',{class:c}),t)));
 
   /* шкала одна для всіх будинків: кВт·год за добу */
   const STEP=[50,150,400],step=v=>v<=0?0:1+STEP.filter(s=>v>s).length;
-  const Leg=()=>Key([['c1','до 50'],['c2','50–150'],['c3','150–400'],['c4','понад 400'],['c0','не споживає'],['cw','разом з іншим']]);
-  /* будинок по поверхах: поверхи зверху вниз, приміщення зліва направо. Кілька приміщень — повне споживання в першому, решта контуром. o: mini, mon, hot, open(x) */
+  const Leg=()=>el('div',{class:'pwv-key'},el('span',{class:'rm'},'До 50',[1,2,3,4].map(i=>el('i',{class:'c'+i})),'понад '+STEP[2]+' кВт·год за добу'),el('span',{},el('i',{class:'c0'}),'не споживає'),el('span',{},el('i',{class:'cw c2'}),'разом з іншим'));
+  /* будинок по поверхах: поверхи зверху вниз, приміщення зліва направо. Кілька приміщень — повне споживання в першому, решта штриховкою. o: mini — силует, mon, open(x) */
   function House(L,o){const F=new Map(),add=(f,c)=>{if(!F.has(f))F.set(f,[]);F.get(f).push(c);};L.forEach(x=>{if(x.terr)add(-1,{x,k:9e4,l:''});else if(x.rm.length)x.rm.forEach((r,i)=>add(pwFlr(r),{x,k:pwRk(r),l:/^\d{1,2}$/.test(r)?r+' пов.':'№ '+r,many:x.rm.length>1,w:i?x.rm[0]:''}));else add(x.fl||0,{x,k:9e3,l:x.fl?'без номера':'будинок'});});
-    const ord=[...F.keys()].sort((a,b)=>b-a),by=f=>F.get(f).sort((a,b)=>a.k-b.k),cls=c=>c.w&&c.x.on?'cw':'c'+step(c.x.a);if(o.mini)return el('span',{class:'fls','aria-hidden':'true'},ord.filter(f=>f>=0).map(f=>el('span',{class:'fl'},by(f).map(c=>el('i',{class:cls(c)})))));
-    const host=el('div',{class:'pwv-house'});const hl=(id,on)=>host.querySelectorAll('[data-id]').forEach(n=>n.classList.toggle('hl',on&&n.dataset.id===id));
-    host.append(...ord.map(f=>el('div',{class:'pwv-floor'},el('span',{text:f===-1?'Територія':f===0?'Увесь будинок':f+' поверх'}),el('div',{class:'pwv-cells'},by(f).map(c=>{const x=c.x;const n=tip(el(x.c?'button':'div',{...(x.c?{type:'button',onclick:()=>o.open(x)}:{}),class:'pwv-cell '+cls(c),'data-id':x.id},el('span',{},c.l||'№ немає',el('b',{},x.on&&!c.w&&x.id===o.hot?dot():null,!x.on?'—':c.w?'':N(x.a,x.a<10?1:0))),el('em',{text:c.w&&x.on?'разом з № '+c.w:x.s})),
-      ()=>x.on?[N(x.a,1)+' кВт·год за добу',x.full,c.many?'Разом на приміщення '+x.rm.join(', '):x.rm.length?'Приміщення '+x.rm[0]:null,N(x.net)+' кВт·год за '+o.mon]:['Ще не споживає',x.full]);n.addEventListener('pointerenter',()=>hl(x.id,true));n.addEventListener('pointerleave',()=>hl(x.id,false));return n;})))));return host;}
+    const ord=[...F.keys()].sort((a,b)=>b-a),by=f=>F.get(f).sort((a,b)=>a.k-b.k),cls=c=>(c.w&&c.x.on?'cw ':'')+'c'+step(c.x.a);
+    /* силует: двері посередині нижнього поверху */
+    if(o.mini)return el('span',{class:'pwv-bl','aria-hidden':'true'},el('span',{class:'fls'},ord.filter(f=>f>=0).map((f,j,G)=>{const W=by(f).map(c=>el('i',{class:cls(c)}));if(j===G.length-1)W.splice(Math.ceil(W.length/2),0,el('u'));return el('span',{class:'fl'},W);})));
+    const bd=el('div',{class:'pwv-bd'}),host=el('div',{class:'pwv-house','data-mx':'house','data-mxv':L[0].b},bd);const hl=(id,on)=>host.querySelectorAll('[data-id]').forEach(n=>n.classList.toggle('hl',on&&n.dataset.id===id));
+    bd.append(...ord.map(f=>el('div',{class:'pwv-floor'},el('span',{text:f===-1?'Територія':f===0?'Увесь будинок':f+' поверх'}),el('div',{class:'pwv-cells'},by(f).map(c=>{const x=c.x;const n=tip(el(x.c?'button':'div',{...(x.c?{type:'button',onclick:()=>o.open(x)}:{}),class:'pwv-cell '+cls(c),'data-id':x.id},el('span',{},c.l||'№ немає',el('b',{text:x.on&&!c.w?N(x.a,x.a<10?1:0):''})),el('em',{text:c.w&&x.on?'разом з № '+c.w:x.s}),x.on?null:el('small',{text:'не споживає'})),
+      ()=>x.on?[N(x.a,1)+' кВт·год за добу',x.full,c.many?'Разом на приміщення '+x.rm.join(', '):x.rm.length?'Приміщення '+x.rm[0]:null,N(x.net)+' кВт·год за '+o.mon]:['Ще не споживає',x.full]);n.addEventListener('pointerenter',()=>hl(x.id,true));n.addEventListener('pointerleave',()=>hl(x.id,false));return n;})))),el('div',{class:'pwv-door','aria-hidden':'true'}));return host;}
+  /* картка будинку: силует і головне — скільки, частка, хто споживає. {id, n, v, a — за добу, p — частка, cnt, top, L, go} */
+  const Mini=o=>el('button',{type:'button',class:'pwv-mini pwv-tile','data-k':'pwh-'+o.id,onclick:o.go},House(o.L,{mini:1}),el('b',{class:'h',text:o.n}),el('span',{class:'q'},N(o.v),el('small',{text:'кВт·год'})),[['за добу',N(o.a)],['частка',P1(o.p)],['споживає',o.cnt]].map(([t,v])=>el('span',{class:'s'},t,el('b',{text:v}))),o.top?el('span',{class:'s w'},'найбільше споживає',el('b',{text:o.top})):null);
 
   /* кнопки будинків у рядок: [[id, назва, підпис]] */
   const Bar=L=>el('div',{class:'pwv-bar',role:'group','aria-label':'Вибір будинку'},L.map(([id,t,s])=>el('button',{type:'button',class:'pwv-chip','data-k':'pwc-'+(id||'all'),'aria-pressed':String((S.pwBld||'')===id),onclick:()=>pwPick(id)},el('b',{text:t}),el('small',{},s,el('i',{text:' кВт·год'})))));
@@ -6352,7 +6456,7 @@ const PWV=(()=>{
   /* дні роботи: по стовпчику на генератор, висота — години. {days [{d, h, g [години]}], gens, sel, go(d)} */
   function Days(o){const mx=Math.max(.01,...o.days.flatMap(x=>x.g));return el('div',{class:'pwv-days'+(o.days.length>16?' many':'')+(o.sel?' has':''),role:'group','aria-label':'Дні роботи генераторів'},o.days.map(x=>{const m=Math.max(...x.g),d=+x.d.slice(8);if(!m)return el('div',{class:'pwv-day z'},el('u'),el('span',{text:d},el('i',{class:'sr-only',text:', не працювали'})));
       return tip(el('button',{type:'button',class:'pwv-day','data-k':'pwd-'+d,'aria-pressed':String(o.sel===x.d),'aria-label':d+' '+pwDm(x.d).replace(/^\d+\s*/,'')+': '+x.g.map((h,i)=>'генератор '+o.gens[i].n+' — '+pwHt(h)).join(', '),onclick:()=>o.go(x.d)},el('u',{},el('b',{text:pwHm(m)}),el('i',{class:'pr',style:'--m:'+(m/mx).toFixed(4)},x.g.map((h,i)=>el('i',{class:'g'+(i%3+1),style:'--y:'+pct(h,m)})))),el('span',{text:d})),()=>[pwHt(m),pwDm(x.d),...x.g.map((h,i)=>'Генератор '+o.gens[i].n+': '+pwHt(h))]);}));}
-  return {N,P1,PT,Head,Card,frac,half,Nums,CMap,Bars,Stack,Eq,Act,Bal,Key,Leg,House,Bar,Days,big:STEP[2]};
+  return {N,P1,PT,Head,Card,frac,half,Facts,Nums,CMap,Bars,Stack,Eq,Act,Bal,Key,Leg,House,Mini,Bar,Days,big:STEP[2]};
 })();
 /* вибір будинку один на весь модуль */
 function pwPick(b){S.pwBld=b;render();}
@@ -6370,7 +6474,7 @@ function pwBal(D){if(D.bal)return D.bal;const M={};[...D.C.tree.flatMap(t=>t.kid
 /* куди поділася різниця між мережею і споживачами */
 function pwGap(D){const {C}=D;if(C.sup==null)return null;const t=C.sup-C.net,c=pwAdd(D.P.rows.filter(r=>r.t==='common'),r=>r.n),Q=D.W.filter(w=>w.k==='early'&&w.n),q=pwAdd(Q,w=>w.n[0]);return {t,L:[['un','Не пояснено',t-c-q],['mz','Місця загального користування',c],['q',(Q.length===1?Q[0].sh:'Показники знято раніше')+', ще не виставлено',q]].filter(x=>x[2]>0).sort((x,y)=>y[2]-x[2]),un:t-c-q};}
 function pwGapCard(D,sub){const G=pwGap(D),{N,PT}=PWV;if(!G)return null;const c=PWV.Card(PWV.Head(G.t<=0?'Споживачі показали більше, ніж дала мережа':G.un<=0?'Різницю з мережею пояснено повністю':PT(Math.round(G.un/G.t*100))+' різниці з мережею поки не пояснено',sub?'із '+N(G.t)+' '+pwKwh:pwKwh+' за '+pwMon(D.per)+' і частка від різниці'));
-  if(!sub)c.append(PWV.Eq([[N(D.C.sup),'від мережі'],[N(D.C.net),'спожито'],[N(G.t),'різниця',G.t<0]],['−','=']));if(G.t>0)c.append(PWV.Bars({cls:'two',hot:G.L[0][0],w:{p:54},rows:G.L.map(([k,n,v])=>({k,n,v,p:v/G.t*100}))}));return c;}
+  if(!sub)c.append(PWV.Eq([[N(D.C.sup),'від мережі'],[N(D.C.net),'спожито'],[N(G.t),'різниця',G.t<0]],['−','=']));if(G.t>0)c.append(PWV.Bars({cls:'two',w:{p:54},rows:G.L.map(([k,n,v])=>({k,n,v,p:v/G.t*100}))}));return c;}
 /* баланс одного будинку для «Огляду» */
 function pwBalCard(D,b){const {N}=PWV,z=pwBal(D).find(x=>x.k===b);if(!z||z.i==null)return PWV.Card(PWV.Head(b==='x'?'Поза будинками окремого вводу немає':PW_BY[b].n+': ввід не вписано'),el('p',{class:'pwv-note',text:b==='x'?'Тому різницю з мережею тут окремо не порахувати.':'У таблиці немає показника вводу, тому різницю з мережею не порахувати.'}));
   return PWV.Card(PWV.Head(z.d<-1?PW_BY[b].n+': спожито на '+N(-z.d)+' більше, ніж показав ввід':Math.abs(z.d)/z.i<.01?PW_BY[b].n+': ввід і спожите майже сходяться':PW_BY[b].n+': '+N(z.d)+' '+pwKwh+' не записано за споживачами',pwKwh+' за '+pwMon(D.per)),
@@ -6379,7 +6483,7 @@ function pwBalCard(D,b){const {N}=PWV,z=pwBal(D).find(x=>x.k===b);if(!z||z.i==nu
 /* оплата за статусом; «не сплачено» — разом із частково сплаченими */
 function pwPayP(D,b){const G=pwPayG(D,b),z={k:0,L:[]},no=[...(G.no||z).L,...(G.part||z).L],q=(k,n,g)=>({k,n,v:g.k,L:g.L.slice().sort((x,y)=>y.net-x.net),c:pwUniq(g.L)});return [q('ok','Сплачено',G.ok||z),{...q('no','Не сплачено',{k:pwAdd(no,o=>o.net),L:no}),part:(G.part||{}).n},q('none','Без рахунку',G.none||z),q('abs','Немає в ДЗ',G.abs||z)];}
 /* що зробити: борг, рахунки й відкриті питання; більші першими, без кВт·год — у кінці */
-function pwActs(D,b){const {N}=PWV,[,no,none]=pwPayP(D,b),R=[],nm=L=>{const U=[...new Set(L.map(o=>o.s))];return U.slice(0,3).join(', ')+(U.length>3?' і ще '+(U.length-3):'');};
+function pwActs(D,b){const {N}=PWV,[,no,none]=pwPayP(D,b),R=[],nm=L=>{const U=[...new Set(L.map(o=>o.s))];return U.slice(0,3).join(', ')+(U.length>3?' і\u00a0ще\u00a0'+(U.length-3):'');};
   if(D.dzPer&&no.c)R.push({w:no.v,v:N(no.v),u:pwKwh,bad:1,n:'Нагадати про оплату: '+pwRez(no.c),s:nm(no.L),go:()=>pwGo('ten',{pwPay:'no'})});
   if(D.dzPer&&none.c){const y=[...new Set(none.L.map(o=>pwTx((pwE(o.c)||{}).why)))];R.push({w:none.v,v:N(none.v),u:pwKwh,n:'Виставити рахунки: '+pwRez(none.c),s:nm(none.L)+(y.length===1&&y[0]?'. '+pwCap(y[0]):''),go:()=>pwGo('ten',{pwPay:'none'})});}
   D.open.filter(w=>!b||!w.b.length||w.b.includes(b)).forEach(w=>{const I=w.k==='input'?pwBal(D).filter(z=>w.b.includes(z.k)&&(!b||z.k===b)):[],bad=I.filter(z=>z.d<-1),mis=I.filter(z=>z.i==null),n=bad.length?[-pwAdd(bad,z=>z.d),pwKwh,(bad.length>1?'Звірити вводи будинків ':'Звірити ввід будинку ')+bad.map(z=>z.k).sort().join(', ').replace(/, (?=[^,]*$)/,' і '),(bad.length>1?'показують':'показує')+' менше, ніж спожили резиденти й МЗК'+(mis.length?'; ввід не вписано: '+mis.map(z=>z.k).join(', '):'')]:mis.length?[pwAdd(mis,z=>z.u),pwKwh,'Вписати ввід у таблицю: '+mis.map(z=>z.n.toLowerCase()).join(', '),'показники є, а споживання не пораховано']:w.n;
@@ -6389,44 +6493,45 @@ function pwActs(D,b){const {N}=PWV,[,no,none]=pwPayP(D,b),R=[],nm=L=>{const U=[.
 function pwHome(D){const {P,per,C}=D,out=[],{N,PT,Head,Card,Bars}=PWV,b=S.pwBld||'',X=b?PW_BY[b]:null,mon=pwMon(per),O=pwO(D),bv=x=>pwAdd(O.filter(o=>o.b===x),o=>o.net),A=O.filter(o=>pwIn(o,b)),L=A.filter(o=>o.on).sort((x,y)=>y.net-x.net),v=b?bv(b):C.net,cnt=q=>{const T=q.filter(o=>o.pay!=='other');return pwUniq(T.filter(o=>o.on))+' з '+pwUniq(T);};
   if(P.v>1&&P.dif&&Date.now()-P.at<30*864e5)out.push(el('div',{class:'card pw-ban',role:'status'},svg('<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>'),el('span',{},'Дані за '+mon+' оновлено '+dm(ymd(new Date(P.at)))+' (версія '+P.v+'): змінилось '+pwRez(P.dif.n)+', '+(P.dif.dk>=0?'+':'−')+pwK(Math.abs(P.dif.dk))+' кВт·год.'),pwBtn('ghost sm',null,'Детальніше',()=>pwCompare(per,P.v-1,P.v))));
   /* скільки спожито й де */
-  const rank=PW_B.map(x=>({...x,v:bv(x.id)})).sort((x,y)=>y.v-x.v),top=rank[0],hot=b||top.id,tipB=x=>()=>[N(x.v)+' '+pwKwh,x.n,PT(x.v/(C.net||1)*100)+' від усього',N(x.v/D.days)+' за добу',cnt(O.filter(o=>o.b===x.id))+' споживають'];
+  const rank=PW_B.map(x=>({...x,v:bv(x.id)})).sort((x,y)=>y.v-x.v),top=rank[0],tipB=x=>()=>[N(x.v)+' '+pwKwh,x.n,PT(x.v/(C.net||1)*100)+' від усього',N(x.v/D.days)+' за добу',cnt(O.filter(o=>o.b===x.id))+' споживають'];
   const hero=Card(PWV.Nums({label:X?X.n+', '+mon:'Спожито за '+mon,btns:[b&&['Показати всі будинки',()=>pwPick(''),'pw-all']],v:N(v),u:pwKwh,facts:b?[[PT(v/(C.net||1)*100),'від усього спожитого'],[N(v/D.days),pwKwh+' за добу'],[cnt(A),'резидентів споживають'],[C.pct==null?'—':N(v*(1+C.pct/100)),pwKwh+' з транзитом']]:[[N(C.sup),pwKwh+' від мережі'],[N(v/D.days),pwKwh+' за добу'],[cnt(A),'резидентів споживають'],[C.pct==null?'—':PT(C.pct),'різниця з мережею']]}),
-    el('div',{class:'pwv-spread'},el('div',{},PWV.CMap({items:rank.map(x=>({id:x.id,v:x.v,p:x.v/(C.net||1)*100,tip:tipB(x)})),hot,sel:b}),el('p',{class:'pwv-note pwv-ramp'},C.net?el('span',{role:'img','aria-label':'Колір будинку: частка спожитого від 0% до '+PWV.P1(top.v/C.net*100)},'Частка: 0%',el('i',{}),PWV.P1(top.v/C.net*100)):null,el('span',{text:'Готель не в обліку'}))),
+    el('div',{class:'pwv-spread'},el('div',{},PWV.CMap({items:rank.map(x=>({id:x.id,v:x.v,p:x.v/(C.net||1)*100,tip:tipB(x)})),sel:b})),
       el('div',{},Head(!C.net?'За '+mon+' споживання немає':b?(b==='x'?'Споживачі поза будинками':X.n)+' на '+(rank.findIndex(x=>x.id===b)+1)+'-му місці: '+PT(v/(C.net||1)*100)+' усього':(top.id==='x'?'Споживачі поза будинками беруть ':top.n+' споживає ')+PWV.frac(top.v/C.net*100)+' всієї електроенергії',pwKwh+' за '+mon+' і частка від усього'),
-        Bars({cls:'heat',hot,w:{n:86,v:66,p:54},rows:rank.map(x=>({k:x.id,n:x.sh,v:x.v,p:x.v/(C.net||1)*100,tip:tipB(x),go:()=>pwPick(b===x.id?'':x.id),on:b===x.id}))}))));
+        Bars({w:{n:86,v:66,p:54},rows:rank.map(x=>({k:x.id,n:x.sh,v:x.v,p:x.v/(C.net||1)*100,tip:tipB(x),go:()=>pwPick(b===x.id?'':x.id),on:b===x.id}))}))));
   /* що зробити */
   const Q=pwActs(D,b),Q4=Q.slice(0,4),act=Card(Head(Q.length?'Потребує уваги: '+Q.length+'\u00a0'+plural(Q.length,'справа','справи','справ'):'Потребує уваги'),Q.length?PWV.Act(Q4):el('p',{class:'pwv-note',text:'Усе гаразд: нічого не потребує уваги.'}));
-  if(Q.length>4)act.append(el('div',{class:'pwv-foot'},el('span',{text:'Ще '+(Q.length-4)+': '+Q.slice(4).map(r=>r.sh||r.n).join(', ')}),el('button',{type:'button',class:'pwv-lnk','data-k':'pw-dq',text:'Усі питання',onclick:()=>pwGo('dq')})));
+  if(Q.length>4)act.append(el('div',{class:'pwv-foot'},el('span',{text:'Ще '+(Q.length-4)+': '+Q.slice(4).map(r=>r.sh||r.n).join(', ')}),el('button',{type:'button',class:'pwv-lnk','data-k':'pw-dq',text:'Відкрити питання',onclick:()=>pwGo('dq')})));
   /* хто споживає найбільше */
   const T=L.filter(o=>b==='x'||o.pay!=='other'),tv=v||1,W=pwByP(T,o=>o.c||o.id,o=>o.s,o=>o.net),h=PWV.half(W,x=>x.v,tv),rn=W.length-pwUniq(T.slice(0,10)),R=T.slice(10),con=Card(Head(!T.length?'За '+mon+' тут ніхто не споживав':W.length===1?'Один резидент: '+W[0].s:b==='x'?'Хто споживає поза будинками':h.n===1?W[0].s+' споживає '+h.w+' електроенергії'+(b?' '+pwInB(b):''):h.n+' '+plural(h.n,'резидент','резиденти','резидентів')+' із '+W.length+' '+plural(h.n,'споживає','споживають','споживають')+' '+h.w+' електроенергії'+(b?' '+pwInB(b):''),pwKwh+' за '+mon+' і частка від '+(b?b==='x'?'спожитого поза будинками':pwInB(b):'усього')),
-    Bars({cls:'auto',hot:T.length>1?T[0].id:null,w:{n:b?220:190,t:b?0:74,v:66,p:54},rows:T.slice(0,10).map(o=>({k:o.id,n:o.s,t:b?'':PW_BY[o.b].sh,v:o.net,p:o.net/tv*100,go:o.c?()=>pwTenSheet(D,o.c):null,tip:()=>[N(o.net)+' '+pwKwh,o.full,PW_BY[o.b].n+(o.rm.length?', прим. '+o.rm.join(', '):''),N(o.a,1)+' за добу',PW_PAY[o.pay]?'Комунальні: '+PW_PAY[o.pay][0].toLowerCase():'Власні потреби комплексу']}))}),
+    Bars({cls:'auto',w:{n:b?220:190,t:b?0:74,v:66,p:54},rows:T.slice(0,10).map(o=>({k:o.id,n:o.s,t:b?'':PW_BY[o.b].sh,v:o.net,p:o.net/tv*100,go:o.c?()=>pwTenSheet(D,o.c):null,tip:()=>[N(o.net)+' '+pwKwh,o.full,PW_BY[o.b].n+(o.rm.length?', прим. '+o.rm.join(', '):''),N(o.a,1)+' за добу',PW_PAY[o.pay]?'Комунальні: '+PW_PAY[o.pay][0].toLowerCase():'Власні потреби комплексу']}))}),
     el('div',{class:'pwv-foot'},el('span',{text:rn>0?'Ще '+pwRez(rn)+': '+N(pwAdd(R,o=>o.net))+' '+pwKwh:''}),el('button',{type:'button',class:'pwv-lnk','data-k':'pw-ten',text:R.length?'Показати всіх':'Відкрити за номерами приміщень',onclick:()=>pwGo('ten')})));
-  /* чи сплачено */
-  const G=pwPayP(D,b),pt=pwAdd(G,p=>p.v),pp=i=>N(G[i].v/pt*100)+'%',ow=pwAdd(L.filter(o=>o.pay==='other'),o=>o.net),late=D.dzPer&&D.dzPer!==perShift(per,1);
-  const pay=Card(Head(!D.dzPer||!pt||!G[0].v&&!G[1].v?'Оплата комунальних':G[0].v===pt?'Комунальні сплачено повністю':'Сплачено '+pp(0)+' спожитого, '+(G[1].v?'борг за '+pp(1):G[2].v?'решта без рахунку':'решти немає в ДЗ'),'частка '+pwKwh+', а не гроші'+(D.dzPer?'; дебіторка за '+pwMon(D.dzPer):'')),
-    !D.dzPer||!pt?el('p',{class:'pwv-note',text:D.dzPer?'Тут немає резидентів, яким виставляють рахунки.':'Даних дебіторки за цей місяць ще немає.'}):PWV.Stack({u:pwKwh,parts:G.map(p=>({...p,s:pwRez(p.c)+(p.part?', частково '+p.part:''),go:()=>pwGo('ten',{pwPay:p.k}),tip:()=>[N(p.v)+' '+pwKwh,p.n,pwRez(p.c)]}))}),
+  /* чи сплачено: лише те, за що виставлено рахунок; решта — у «Потребує уваги» */
+  const G=pwPayP(D,b).slice(0,2),pt=pwAdd(G,p=>p.v),p1=pt?Math.min(G[1].v?99:100,Math.max(G[0].v?1:0,Math.round(G[0].v/pt*100))):0,pp=i=>(i?100-p1:p1)+'%',ow=pwAdd(L.filter(o=>o.pay==='other'),o=>o.net),late=D.dzPer&&D.dzPer!==perShift(per,1);
+  const pay=Card(Head(!D.dzPer||!pt?'Оплата комунальних':!G[1].v?'Комунальні сплачено повністю':'Сплачено '+pp(0)+', не сплачено '+pp(1),'частка '+pwKwh+' у рахунках, не гроші'+(D.dzPer?'; дебіторка за '+pwMon(D.dzPer):'')),
+    !D.dzPer||!pt?el('p',{class:'pwv-note',text:D.dzPer?'Рахунків тут не виставлено.':'Даних дебіторки за цей місяць ще немає.'}):PWV.Stack({u:pwKwh,parts:G.map(p=>({...p,s:pwRez(p.c)+(p.part?', частково '+p.part:''),go:()=>pwGo('ten',{pwPay:p.k}),tip:()=>[N(p.v)+' '+pwKwh,p.n,pwRez(p.c)]}))}),
     ow||late?el('p',{class:'pwv-note',text:[late&&'Рахунків за '+pwMon(perShift(per,1))+' у ДЗ ще немає, показано останній місяць.',ow&&'Ще '+N(ow)+' '+pwKwh+' — власні потреби комплексу, за них рахунок не виставляють.'].filter(Boolean).join(' ')}):null);
   /* середньодобове проти минулого місяця: у місяцях різна кількість днів */
   const p0=perShift(per,-1),pv=pwPrev(D),cur=v/D.days,prev=pv&&pv.days?(b?pv.by[b]||0:pv.net)/pv.days:null,d=prev?(cur-prev)/prev*100:null,was=pwCap(pwMon(p0));
-  const cmp=prev!=null?Card(Head(!prev?'У '+pwMon(p0,'l')+' тут ще не споживали':Math.abs(d)<.5?'У '+pwMon(per,'l')+' стільки ж, скільки в '+pwMon(p0,'l'):'У '+pwMon(per,'l')+' на '+N(Math.abs(d),1)+'% '+(d>0?'більше':'менше')+', ніж у '+pwMon(p0,'l'),pwKwh+' за добу'),Bars({hot:'n',w:{n:96,v:66,p:0},rows:[{k:'p',n:was,v:prev},{k:'n',n:pwCap(mon),v:cur}]}))
-    :canW()?el('section',{class:'card pwv-card pwv-slim'},el('p',{class:'pwv-note'},was+' ще не завантажено, тож порівняти '+mon+' поки немає з чим. ',el('button',{type:'button',class:'pwv-lnk','data-k':'pw-imp',text:'Завантажити таблицю',onclick:()=>pwImport()}))):null;
-  return [...out,pwW('pwv-in',hero,act,el('div',{class:'pwv-g'},con,el('div',{class:'pwv-in'},pay,b?pwBalCard(D,b):pwGapCard(D))),cmp)];}
+  const cmp=prev!=null?Card(Head(!prev?'У '+pwMon(p0,'l')+' тут ще не споживали':Math.abs(d)<.5?'У '+pwMon(per,'l')+' стільки ж, скільки в '+pwMon(p0,'l'):'У '+pwMon(per,'l')+' на '+N(Math.abs(d),1)+'% '+(d>0?'більше':'менше')+', ніж у '+pwMon(p0,'l'),pwKwh+' за добу'),Bars({mk:'cmp',w:{n:96,v:66,p:0},rows:[{k:'p',n:was,v:prev},{k:'n',n:pwCap(mon),v:cur}]}))
+    :canW()?el('section',{class:'card pwv-card pwv-slim'},el('p',{class:'pwv-note'},was+' ще не завантажено, тож порівняти '+mon+' поки немає з чим. ',el('button',{type:'button',class:'pwv-lnk','data-k':'pw-imp2',text:'Імпортувати таблицю',onclick:()=>pwImport()}))):null;
+  return [...out,pwW('pwv-in',hero,el('div',{class:'pwv-g'},con,el('div',{class:'pwv-in'},pay,b?pwBalCard(D,b):pwGapCard(D))),cmp,act)];}
 
 /* ---- Орендарі: будинки по поверхах і список за номерами приміщень ---- */
-const PW_IC={ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',no:'<path d="M12 6v7.5M12 17.6v.1"/>',part:'<path d="M12 6v7.5M12 17.6v.1"/>',none:'<path d="M6 12h12"/>',abs:'<path d="M6 12h12"/>'};
+const PW_IC={ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',no:'<path d="M12 5v8.5M12 18.5h.01"/>',part:'<path d="M12 5v8.5M12 18.5h.01"/>',none:'<path d="M6 12h12"/>',abs:'<path d="M6 12h12"/>'};
 const pwTag=(k,t)=>el('span',{class:'pwv-st '+k},PW_IC[k]?svg(PW_IC[k]):null,t||PW_PAY[k][2]||PW_PAY[k][0]);
-function pwRow(D,o,sum){const N=PWV.N;return el(o.c?'button':'div',{...(o.c?{type:'button',onclick:()=>pwTenSheet(D,o.c),'aria-label':[o.rm.join(', '),o.s,...(o.on?['спожито '+N(o.net)+' кВт·год',N(o.a,o.a<100?1:0)+' за добу','частка '+PWV.P1(o.net/(sum||1)*100),o.pay==='other'?'власні потреби':'комунальні: '+PW_PAY[o.pay][0].toLowerCase()]:['ще не споживає'])].filter(Boolean).join(', ')}:{}),class:'pwv-tr'+(o.on?'':' off'),style:'--w:'+(o.net/(sum||1)*100).toFixed(1)+'%'},
+function pwRow(D,o,sum){const N=PWV.N;return el(o.c?'button':'div',{...(o.c?{type:'button',onclick:()=>pwTenSheet(D,o.c),'aria-label':[o.rm.join(', '),o.s,...(o.on?['спожито '+N(o.net)+' кВт·год',N(o.a,o.a<100?1:0)+' за добу','частка '+PWV.P1(o.net/(sum||1)*100),o.pay==='other'?'власні потреби':'комунальні: '+PW_PAY[o.pay][0].toLowerCase()]:['ще не споживає'])].filter(Boolean).join(', ')}:{}),class:'pwv-tr'+(o.on?'':' off'),style:'--mv-w:'+(o.net/(sum||1)*100).toFixed(1)+'%'},
     el('span',{class:'pwv-rm'},o.rm.length?o.rm.join(', '):el('small',{text:o.terr?'територія':o.b==='5'?'увесь будинок':'без номера в ДЗ'})),el('span',{class:'pwv-nm'},el('b',{text:o.s}),pwLc(o.full)!==pwLc(o.s)?el('small',{text:o.full}):null),
     o.on?el('span',{class:'pwv-sh'},el('i'),el('span',{text:PWV.P1(o.net/(sum||1)*100)})):el('span'),el('span',{class:'r big',text:o.on?N(o.net):'—'}),el('span',{class:'r pwv-av','data-l':'за добу',text:o.on?N(o.a,o.a<100?1:0):'—'}),el('span',{class:'r tz',text:o.on&&o.bill!=null?N(o.bill):'—'}),
     el('span',{class:'pp'},o.pay==='other'?el('small',{class:'muted',text:'власні потреби'}):o.on?pwTag(o.pay):el('small',{class:'muted',text:'ще не споживає'})));}
-function pwTenants(D){const b=S.pwBld||'',O=pwO(D),N=PWV.N,mon=pwMon(D.per),pay=S.pwPay||'',vals=Object.fromEntries(PW_B.map(x=>[x.id,pwAdd(O.filter(o=>o.b===x.id),o=>o.net)])),list=el('section',{class:'card pwv-card pwv-list'}),out=[];
+function pwTenants(D){const b=S.pwBld||'',O=pwO(D),N=PWV.N,mon=pwMon(D.per),pay=S.pwPay||'',vals=Object.fromEntries(PW_B.map(x=>[x.id,pwAdd(O.filter(o=>o.b===x.id),o=>o.net)])),list=el('section',{class:'card pwv-card pwv-list','data-mx':'list','data-mxv':b+'|'+pay}),out=[];
   /* «Не сплачено» — разом із частково сплаченими, як в «Огляді»; власні потреби комплексу рахуємо окремо від резидентів */
   const is=(o,k)=>k==='off'?!o.on:!k?true:o.on&&(o.pay===k||k==='no'&&o.pay==='part'),In=O.filter(o=>pwIn(o,b)),cnt=k=>pwUniq(In.filter(o=>is(o,k)&&(k==='other'||o.pay!=='other')));
   const inp=el('input',{type:'search',placeholder:'Резидент, приміщення, лічильник',value:S.pwQ||'','aria-label':'Пошук резидента','data-k':'pwq'});inp.addEventListener('input',()=>{S.pwQ=inp.value;draw();});
   out.push(PWV.Bar([['','Усі',N(D.C.net)],...PW_B.map(x=>[x.id,x.sh,N(vals[x.id])])]));
   const L=O.filter(o=>o.b===b),big=pwUniq(O.filter(o=>o.b!=='x'&&o.a>PWV.big)),t0=L.slice().sort((x,y)=>y.a-x.a)[0];
-  if(!b)out.push(PWV.Card(PWV.Head(big?pwRez(big)+' '+plural(big,'споживає','споживають','споживають')+' понад '+PWV.big+' '+pwKwh+' за добу':'Де споживають найбільше','Клітинка — приміщення, шкала одна для всіх будинків. Оберіть будинок.',PWV.Leg()),el('div',{class:'pwv-minis'},PW_B.filter(x=>x.id!=='x'&&O.some(o=>o.b===x.id)).map(x=>el('button',{type:'button',class:'pwv-mini','data-k':'pwh-'+x.id,onclick:()=>pwPick(x.id)},PWV.House(O.filter(o=>o.b===x.id),{mini:1}),el('b',{text:x.n}),el('small',{},N(vals[x.id]/D.days),el('i',{text:' '+pwKwh+' за добу'})))))));
-  else if(b!=='x'&&L.length)out.push(PWV.Card(PWV.Head(PW_BY[b].n+(L.length>1&&t0.on?': найбільше споживає '+t0.s+', '+N(t0.a)+' '+pwKwh+' за добу':' по поверхах'),'Число в приміщенні: '+pwKwh+' за добу',PWV.Leg()),PWV.House(L,{mon,hot:L.length>1&&t0.id,open:o=>pwTenSheet(D,o.c)})));
+  const fact=id=>{const L=O.filter(o=>o.b===id),R=L.filter(o=>o.pay!=='other'),t=pwByP(R.filter(o=>o.on),o=>o.c||o.id,o=>o.s,o=>o.net)[0];return {L,v:vals[id],a:vals[id]/D.days,p:vals[id]/(D.C.net||1)*100,cnt:pwUniq(R.filter(o=>o.on))+' з '+pwUniq(R),top:t&&t.s};},F=b&&fact(b);
+  if(!b)out.push(PWV.Card(PWV.Head(big?pwRez(big)+' '+plural(big,'споживає','споживають','споживають')+' понад\u00a0'+PWV.big+' '+pwKwh+' за добу':'Де споживають найбільше','Вікно — приміщення. Оберіть будинок, щоб побачити резидентів.',PWV.Leg()),el('div',{class:'pwv-minis','data-mx':'house','data-mxv':'all'},PW_B.filter(x=>x.id!=='x'&&O.some(o=>o.b===x.id)).map(x=>PWV.Mini({id:x.id,n:x.n,go:()=>pwPick(x.id),...fact(x.id)})))));
+  else if(b!=='x'&&L.length)out.push(PWV.Card(PWV.Head(PW_BY[b].n+(L.length>1&&t0.on?': найбільше споживає '+t0.s+', '+N(t0.a)+' '+pwKwh+' за добу':' по поверхах'),'Число в приміщенні: '+pwKwh+' за добу',PWV.Leg()),PWV.Facts([[N(F.v),pwKwh+' за '+mon],[N(F.a),pwKwh+' за добу'],[PWV.PT(F.p),'від усього спожитого'],[F.cnt,'резидентів споживають']]),PWV.House(L,{mon,open:o=>pwTenSheet(D,o.c)})));
   const say=el('p',{class:'sr-only',role:'status'});out.push(say,el('div',{class:'pwv-tools',role:'group','aria-label':'Пошук і фільтр за оплатою'},inp,['','ok','no','none','abs','off','other'].map(k=>[k,cnt(k)]).filter(([k,n])=>n||!k||pay===k).map(([k,n])=>el('button',{type:'button',class:'pwv-f','data-k':'pwf-'+k,'aria-pressed':String(pay===k),onclick:()=>{S.pwPay=k;render();}},(k===''?'Усі':k==='off'?'Не споживають':k==='other'?'Власні потреби':PW_PAY[k][2]||PW_PAY[k][0])+' '+n))));
   function draw(){const q=pwLc(S.pwQ||''),hit=o=>!q||pwLc([o.s,o.full,...o.rm,...(o.t?[...o.t.d,...o.t.ms.map(r=>r.f)]:[]),...((o.c&&pwE(o.c)||{}).al||[])].join(' ')).includes(q);const A=In.filter(o=>is(o,pay)&&hit(o)),K=[];
     K.push(el('div',{class:'pwv-tr th','aria-hidden':'true'},['Приміщення','Резидент',b==='x'?'Частка':b?'Частка будинку':'Частка свого будинку'].map(t=>el('span',{text:t})),el('span',{class:'r',text:'Спожито, кВт·год'}),el('span',{class:'r',text:'Середньодобове за '+mon+', кВт·год'}),el('span',{class:'r tz',text:'З транзитом, кВт·год'}),el('span',{text:'Комунальні'})));
@@ -6507,7 +6612,7 @@ function pwGWho(r,ref){const c=r.c?pwRes(r.c):'',t=ref&&c?ref.D.C.by[c]:null,own
 
 /* кнопки вкладки: таблицю можна завантажити будь-коли ще раз, а дні, ціни й резидентів — змінити тут */
 const PW_GF='Файл потрібен у форматі Excel. У Google Таблицях: Файл → Завантажити → Microsoft Excel (.xlsx).';
-function pwGActs(per,D){const G=(S.eG||{})[per],has=!!(G&&G.gens);return [canW()?pwBtn('sm',IC_UP,'Завантажити таблицю генераторів',()=>pwGImport()):null,canW()&&has?pwBtn('ghost sm',null,'Додати день',()=>pwGDaySheet(per)):null,canW()&&has?pwBtn('ghost sm',null,'Паливо й витрати',()=>pwGCostSheet(per)):null,canW()&&has?pwBtn('ghost sm',null,'Додати резидента',()=>pwGRowSheet(per,null)):null,D&&has?pwBtn('ghost sm',IC_DL,'Excel',()=>pwExport(D)):null,has?pwBtn('ghost sm',null,'Історія змін',()=>pwGHist(per)):null];}
+function pwGActs(per,D){const G=(S.eG||{})[per],has=!!(G&&G.gens);return [canW()&&has?pwBtn('ghost sm',null,'Додати день',()=>pwGDaySheet(per)):null,canW()&&has?pwBtn('ghost sm',null,'Паливо й витрати',()=>pwGCostSheet(per)):null,canW()&&has?pwBtn('ghost sm',null,'Додати резидента',()=>pwGRowSheet(per,null)):null,D&&has?pwBtn('ghost sm',IC_DL,'Excel',()=>pwExport(D)):null,has?pwBtn('ghost sm',null,'Історія змін',()=>pwGHist(per)):null];}
 function pwGen(D,per){if(!S.eG)return [el('div',{class:'card empty'},el('p',{class:'muted',text:'Завантажую облік генераторів…'}))];const G=S.eG[per];
   if(!G||!G.gens){const pv=Object.keys(S.eG||{}).filter(k=>k<per&&S.eG[k].gens).sort().pop();return [el('div',{class:'card empty'},el('h2',{text:'За '+pwMon(per)+' обліку генераторів ще немає'}),el('p',{class:'muted',text:canW()?'Завантажте таблицю обліку генерованої електроенергії'+(pv?' або почніть місяць із тими самими резидентами й цінами, що за '+pwMon(pv)+'.':'.'):'Дані з’являться, щойно завантажать таблицю обліку генерованої електроенергії.'}),canW()?el('p',{class:'muted small',text:PW_GF}):null,canW()?el('div',{class:'row',style:'justify-content:center'},pwBtn('',IC_UP,'Завантажити таблицю генераторів',()=>pwGImport()),pv?pwBtn('ghost',null,'Почати як за '+pwMon(pv),()=>pwGStart(per,pv)):null):null)];}
   return pwGenView(G,per);}
@@ -6521,10 +6626,10 @@ function pwGenView(G,per){const K=pwGCalc(G),ref=pwGRef(per),{N,P1,PT,Head,Card,
   const days=Card(Head(wk.length?'Генератори працювали '+wk.length+'\u00a0'+pl(wk.length)+' із\u00a0'+K.days.length+', найдовше '+pwDm(mxd)+': '+pwHt(K.hd(mxd)):'У '+pwMon(per,'l')+' генератори ще не працювали',wk.length?'Години й хвилини за добу'+(+K.days[0].slice(8)>1?', записи з '+pwDm(K.days[0]):'')+(V.length<K.days.length?', показано лише дні роботи':'')+'. Оберіть день, щоб побачити його споживання.':'Натисніть «Додати день», щоб внести години.'),
     PWV.Key(K.gens.map((g,i)=>['g'+(i%3+1),'Генератор '+g.n+': буд. '+g.b.join(', ')])),wk.length?PWV.Days({days:V.map(d=>({d,h:K.hd(d),g:K.gens.map(g=>+g.h[d]||0)})),gens:K.gens,sel:day,go:d=>{S.pwDay=S.pwDay===d?'':d;render();}}):null);
   const BB=K.bs.map(x=>({id:x,v:pwAdd(K.L.filter(o=>o.b===x),gv),s:grn(K.L.filter(o=>o.b===x))})).sort((x,y)=>y.v-x.v);
-  const blds=Card(Head(all?pwBo(BB[0].id).n+' узяв '+PWV.frac(BB[0].v/all*100)+' енергії генераторів':'Споживання за будинками',pwKwh+' за '+when+' і частка'),Bars({hot:b||BB[0].id,w:{n:86,v:60,p:54},rows:BB.map(x=>({k:x.id,n:pwBo(x.id).sh,v:x.v,p:x.v/(all||1)*100,go:()=>pwPick(b===x.id?'':x.id),on:b===x.id,tip:()=>[N(x.v)+' '+pwKwh,pwBo(x.id).n+', генератор '+(K.of(x.id)||{n:'не вказано'}).n,pwUah(x.s)+' грн']}))}));
+  const blds=Card(Head(all?pwBo(BB[0].id).n+' узяв '+PWV.frac(BB[0].v/all*100)+' енергії генераторів':'Споживання за будинками',pwKwh+' за '+when+' і частка'),Bars({w:{n:86,v:60,p:54},rows:BB.map(x=>({k:x.id,n:pwBo(x.id).sh,v:x.v,p:x.v/(all||1)*100,go:()=>pwPick(b===x.id?'':x.id),on:b===x.id,tip:()=>[N(x.v)+' '+pwKwh,pwBo(x.id).n+', генератор '+(K.of(x.id)||{n:'не вказано'}).n,pwUah(x.s)+' грн']}))}));
   /* хто скільки платить; хто не споживав, того не рахуємо */
   const A=L.filter(o=>uah(o)>0).sort((x,y)=>uah(y)-uah(x)),tt=grn(A),W=pwByP(A,o=>o.c||o.id,nm,uah),h=PWV.half(W,x=>x.v,tt),R=A.slice(14);
-  const pay=Card(Head(!A.length?'До сплати ще немає':W.length===1?'Платить один резидент: '+W[0].s:h.n===1?W[0].s+' платить '+h.w+' суми':h.n+' '+plural(h.n,'резидент','резиденти','резидентів')+' із '+W.length+' '+plural(h.n,'платить','платять','платять')+' '+h.w+' суми'+(b?' '+pwInB(b):''),'До сплати за '+when+', грн'),Bars({cls:'auto',hot:A.length>1?A[0].id:null,w:{n:190,t:b?0:74,v:66,p:54},rows:A.slice(0,14).map(o=>({k:o.id,n:nm(o),t:b?'':pwBo(o.b).sh,v:uah(o),p:uah(o)/(tt||1)*100,go:open(o),tip:()=>[pwUah(uah(o))+' грн',nm(o),pwBo(o.b).n+(who[o.i].rm.length?', прим. '+who[o.i].rm.join(', '):''),N(gv(o),1)+' '+pwKwh]}))}),
+  const pay=Card(Head(!A.length?'До сплати ще немає':W.length===1?'Платить один резидент: '+W[0].s:h.n===1?W[0].s+' платить '+h.w+' суми':h.n+' '+plural(h.n,'резидент','резиденти','резидентів')+' із '+W.length+' '+plural(h.n,'платить','платять','платять')+' '+h.w+' суми'+(b?' '+pwInB(b):''),'До сплати за '+when+', грн'),Bars({cls:'auto',w:{n:190,t:b?0:74,v:66,p:54},rows:A.slice(0,14).map(o=>({k:o.id,n:nm(o),t:b?'':pwBo(o.b).sh,v:uah(o),p:uah(o)/(tt||1)*100,go:open(o),tip:()=>[pwUah(uah(o))+' грн',nm(o),pwBo(o.b).n+(who[o.i].rm.length?', прим. '+who[o.i].rm.join(', '):''),N(gv(o),1)+' '+pwKwh]}))}),
     el('div',{class:'pwv-foot'},el('span',{text:'Разом '+pwRez(W.length)+': '+N(tt)+' грн'+(R.length?'. Решта — у списку нижче':'')})));
   /* з чого складається ціна й скільки коштує кожен генератор */
   const cf=K.cost?K.fuel/K.cost:0,price=Card(Head(K.fuel?'Паливо — '+PT(Math.round(cf*100))+' ціни':'З чого складається ціна','Ціна одна для всіх резидентів'),PWV.Eq([[N(K.cost),'витрати, грн'],[N(K.kwh),pwKwh],[K.kwh?pwN(K.price,2):'—','грн за 1 '+pwKwh]],['÷','=']),Bars({cls:'two',f:v=>N(v)+' грн',w:{p:54},rows:[{k:'f',n:'Паливо, '+N(K.lit,1)+' л',v:K.fuel,p:cf*100},{k:'s',n:'Обслуговування',v:K.serv,p:K.cost?100-cf*100:0}]}));
@@ -6532,7 +6637,7 @@ function pwGenView(G,per){const K=pwGCalc(G),ref=pwGRef(per),{N,P1,PT,Head,Card,
   /* список за номерами приміщень; натискання відкриває зміну рядка */
   const T=[el('div',{class:'pwv-tr g th','aria-hidden':'true'},el('span',{text:'Приміщення'}),el('span',{text:'Резидент'}),el('span',{text:'Частка будинку'}),el('span',{class:'r',text:'Ставка, кВт·год за годину'}),el('span',{class:'r',text:'Спожито, кВт·год'}),el('span',{class:'r',text:'До сплати, грн'}))];
   K.bs.filter(x=>!b||x===b).forEach(x=>{const M=K.L.filter(o=>o.b===x).map(o=>({...o,rm:who[o.i].rm,fl:who[o.i].fl})).sort((p,q)=>pwOk(p)-pwOk(q)||q.net-p.net),tv=pwAdd(M,o=>o.net)||1,g=K.of(x);T.push(el('div',{class:'pwv-fl b'},el('span',{text:pwBo(x).n+(g?', генератор '+g.n:', генератор не вказано')}),el('span',{text:N(pwAdd(M,gv),1)+' кВт·год, '+pwUah(grn(M))+' грн'})));
-    M.forEach(o=>{const w=who[o.i],on=o.net>0,sub=[pwLc(w.n)!==pwLc(o.s)&&!o.m?'у таблиці: '+o.s:null,o.man?'ставку внесено вручну':null,o.note||null].filter(Boolean).join(', ');T.push(el(canW()?'button':'div',{...(canW()?{type:'button',onclick:()=>pwGRowSheet(per,o.i)}:{role:'group'}),'aria-label':[w.rm.join(', '),w.n,sub,...(on?['ставка '+pwN(o.rate,2)+' за годину',N(gv(o),1)+' кВт·год',pwUah(day?gv(o)*K.price:o.sum)+' грн']:['не споживав'])].filter(Boolean).join(', '),class:'pwv-tr g'+(on?'':' off'),style:'--w:'+(o.net/tv*100).toFixed(1)+'%'},el('span',{class:'pwv-rm'},w.rm.length?w.rm.join(', '):el('small',{text:o.c?'без номера в ДЗ':'не вказано'})),el('span',{class:'pwv-nm'},el('b',{text:w.n}),sub?el('small',{text:sub}):null),
+    M.forEach(o=>{const w=who[o.i],on=o.net>0,sub=[pwLc(w.n)!==pwLc(o.s)&&!o.m?'у таблиці: '+o.s:null,o.man?'ставку внесено вручну':null,o.note||null].filter(Boolean).join(', ');T.push(el(canW()?'button':'div',{...(canW()?{type:'button',onclick:()=>pwGRowSheet(per,o.i)}:{role:'group'}),'aria-label':[w.rm.join(', '),w.n,sub,...(on?['ставка '+pwN(o.rate,2)+' за годину',N(gv(o),1)+' кВт·год',pwUah(day?gv(o)*K.price:o.sum)+' грн']:['не споживав'])].filter(Boolean).join(', '),class:'pwv-tr g'+(on?'':' off'),style:'--mv-w:'+(o.net/tv*100).toFixed(1)+'%'},el('span',{class:'pwv-rm'},w.rm.length?w.rm.join(', '):el('small',{text:o.c?'без номера в ДЗ':'не вказано'})),el('span',{class:'pwv-nm'},el('b',{text:w.n}),sub?el('small',{text:sub}):null),
       on?el('span',{class:'pwv-sh'},el('i'),el('span',{text:P1(o.net/tv*100)})):el('span'),el('span',{class:'r pwv-av','data-l':'кВт·год за годину',text:o.rate?pwN(o.rate,2):'—'}),el('span',{class:'r kw','data-l':'кВт·год',text:on?N(gv(o),1):'—'}),el('span',{class:'r big','data-l':'грн',text:on?pwUah(day?gv(o)*K.price:o.sum):'—'})));});});
   T.push(el('div',{class:'pwv-tot'},el('div',{text:'Разом '+N(k,2)+' кВт·год'}),el('div',{text:pwUah(grn(L))+' грн'})));
   return [pwW('pwv-in',top,el('div',{class:'pwv-g'},days,blds),el('div',{class:'pwv-g'},pay,el('div',{class:'pwv-in'},price,gens)),el('section',{class:'card pwv-card pwv-list'},...T))];}
@@ -6620,7 +6725,7 @@ function pwCheck(w,a){return write(()=>pwSet('checks',{m:{[w.h]:a?{v:w.v,a,t:w.t
 function pwQuality(D){const b=S.pwBld||'',all=D.open,L=all.filter(w=>!b||!w.b.length||w.b.includes(b)),dn=D.W.filter(w=>w.done),wr=canW();const inp=PWS.ask=PWS.ask||{};
   const card=w=>{const n=el('textarea',{rows:'1',placeholder:'Записати відповідь','aria-label':'Відповідь: '+w.t,'data-k':'pwq-'+w.h});n.value=inp[w.h]||'';n.addEventListener('input',()=>{inp[w.h]=n.value;});
     return el('section',{class:'card pwv-card pwv-q'},el('div',{},el('h3',{text:w.t}),w.d.map(p=>el('p',{text:p})),(w.c||[]).length?el('div',{class:'pwv-tools'},w.c.filter(c=>D.C.by[c]).slice(0,10).map(c=>el('button',{type:'button',class:'pwv-f',onclick:()=>pwTenSheet(D,c)},pwShort(c)))):null),
-      el('div',{class:'a'},el('div',{},el('b',{text:w.w}),el('p',{text:w.a})),wr?n:null,wr?pwBtn('sm',null,'Закрити питання',()=>{const a=n.value.trim();if(!a){toast('Спершу запишіть відповідь');n.focus();return;}delete inp[w.h];pwCheck(w,a);}):null));};
+      el('div',{class:'a'},el('div',{},el('b',{text:w.w}),el('p',{text:w.a})),wr?n:null,wr?pwBtn('ghost sm',null,'Закрити питання',()=>{const a=n.value.trim();if(!a){toast('Спершу запишіть відповідь');n.focus();return;}delete inp[w.h];pwCheck(w,a);}):null));};
   return [pwW('pwv-in',
     el('div',{class:'pwv-tools'},el('span',{class:'pwv-hd',text:b?'Показано: '+PW_BY[b].n.toLowerCase()+'.':all.length?'Лишилось те, на що в таблицях і договорах відповіді немає.':'Відкритих питань за '+pwMon(D.per)+' немає.'}),b?el('button',{type:'button',class:'pwv-f',onclick:()=>pwPick('')},'Показати всі, '+all.length):null),
     L.map(card),b&&!L.length?el('div',{class:'card empty'},el('p',{class:'muted',text:'По цьому будинку відкритих питань немає.'})):null,
@@ -6648,18 +6753,15 @@ function pwXlsx(EJ,D){const {C,P,per}=D;const wb=new EJ.Workbook();wb.creator='D
 
 /* ---- каркас модуля ---- */
 function powerView(){pwLoad();const per=pwCurPer(),P=(S.eP||{})[per],D=S.eLoaded?pwData(per):null;const setPer=p=>{S.pwPer=p;S.pwDay='';render();};
-  const sub=P&&P.read?'показники знято '+bpDmy(P.read)+(P.prev?' · попередні '+bpDmy(P.prev):''):S.eLoaded?'таблицю енергетика ще не завантажено':'завантаження…';
-  const out=[el('div',{class:'w-per card pw-per'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній місяць','data-k':'pwp',onclick:()=>setPer(perShift(per,-1))},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'w-per-c'},el('b',{text:perLabel(per)}),el('span',{class:'muted small',text:sub}),P&&P.v?el(canW()?'button':'span',{class:'pw-st',...(canW()?{type:'button',onclick:()=>pwStatus(per)}:{})},el('i',{class:P.st==='closed'?'on':''}),(P.st==='closed'?'Закрито':'Чернетка')+' · версія '+P.v+(P.chg?' · змінено після закриття':'')+(D&&D.W.some(w=>w.k==='cont'&&!w.done)?' · потребує перевірки':'')):null),
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний місяць','data-k':'pwn',onclick:()=>setPer(perShift(per,1))},svg('<path d="m9 5 7 7-7 7"/>')))];
+  const tab=PW_TABS.some(t=>t[0]===S.pwTab)?S.pwTab:'home',gen=tab==='gen',can=canW(),chk=D&&D.W.some(w=>w.k==='cont'&&!w.done);
+  const out=[Shapka({t:perLabel(per),k:'pw',prev:{go:()=>setPer(perShift(per,-1))},next:{go:()=>setPer(perShift(per,1))},
+    st:P&&P.v?{t:(P.st==='closed'?'Закрито':'Чернетка')+' · версія '+P.v+(P.chg?' · змінено після закриття':'')+(chk?' · потребує перевірки':''),tone:P.st==='closed'?'ok':'warn',go:can?()=>pwStatus(per):null}:null,
+    sub:P&&P.read?'показники знято '+bpDmy(P.read):S.eLoaded?'таблицю енергетика ще не завантажено':'завантаження…',long:P&&P.read&&P.prev?'попередні '+bpDmy(P.prev):'',
+    main:!can||!S.eLoaded?null:gen?{t:'Імпорт таблиці генераторів',s:'Імпорт',ic:IC_UP,k:'pw-imp',go:()=>pwGImport()}:{t:'Імпорт таблиці',s:'Імпорт',ic:IC_UP,k:'pw-imp',go:()=>pwImport()},
+    acts:!S.eLoaded?[]:gen?pwGActs(per,D):[D?pwBtn('ghost sm',IC_DL,'Excel',()=>pwExport(D)):null,pwPers().length?pwBtn('ghost sm','<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>','Історія імпортів',()=>pwHist(per)):null],
+    row:S.eLoaded?shTabs({k:'pwt-',label:'Розділи обліку електроенергії',sel:tab,go:k=>{S.pwTab=k;if(k!=='ten')S.pwPay='';render();},L:PW_TABS.map(([k,n])=>[k,n,k==='dq'&&D?D.open.length:0])}):null})];
   if(!S.eLoaded&&S.eErr)return [...out,el('div',{class:'card empty'},el('p',{class:'muted',text:'Не вдалося завантажити облік електроенергії. Перевірте інтернет.'}),pwBtn('ghost sm',null,'Спробувати ще раз',()=>{S.ePl=false;render();}))];
   if(!S.eLoaded)return [...out,el('div',{class:'card empty'},el('p',{class:'muted',text:'Завантажую облік електроенергії…'}))];
-  const tab=PW_TABS.some(t=>t[0]===S.pwTab)?S.pwTab:'home',gen=tab==='gen';
-  /* генератори ведуть по днях, ще до таблиці енергетика, тому їхня вкладка працює і без неї */
-  out.push(el('div',{class:'pw-acts'+(gen?' pwv-acts':D&&tab!=='home'?' sub':'')},...(gen?pwGActs(per,D):[canW()?pwBtn('sm',IC_UP,'Імпорт таблиці енергетика',()=>pwImport()):null,D?pwBtn('ghost sm',IC_DL,'Excel',()=>pwExport(D)):null,pwPers().length?pwBtn('ghost sm','<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>','Історія імпортів',()=>pwHist(per)):null])));
-  const seg=el('div',{class:'seg pw-tabs',role:'group','aria-label':'Розділи обліку електроенергії'},PW_TABS.map(([k,n])=>el('button',{type:'button','data-k':'pwt-'+k,'aria-pressed':String(tab===k),onclick:()=>{S.pwTab=k;if(k!=='ten')S.pwPay='';render();}},n,k==='dq'&&D&&D.open.length?el('small',{text:String(D.open.length),'aria-label':'відкритих: '+D.open.length}):null)));out.push(seg);
-  /* на телефоні вкладки ширші за екран: обрану показуємо */
-  requestAnimationFrame(()=>{const a=seg.querySelector('[aria-pressed=true]');if(a&&seg.scrollWidth>seg.clientWidth)seg.scrollLeft+=a.getBoundingClientRect().left-seg.getBoundingClientRect().left-(seg.clientWidth-a.offsetWidth)/2;});
   if(gen)return [...out,...pwGen(D,per)];
   if(!D)return [...out,el('div',{class:'card empty'},el('span',{class:'uk-ic big',style:'--c1:'+UKS.power.c1+';--c2:'+UKS.power.c2},svg(UKS.power.ic)),el('h2',{text:'За '+perLabel(per).toLowerCase()+' даних ще немає'}),el('p',{class:'muted',text:'Енергетик веде свою таблицю Excel, а сюди її завантажують раз на місяць або після виправлень.'}),canW()?pwBtn('',IC_UP,'Імпорт таблиці енергетика',()=>pwImport()):null)];
   return [...out,...({home:pwHome,ten:pwTenants,net:pwNet,dq:pwQuality}[tab](D))];}
@@ -6821,22 +6923,22 @@ function dzCmpPanel(per){let cur=per,prev=dzCmpDef(per);const F=dzCmpF();
     el('div',{class:'grid2'},el('label',{for:'dzcPrev'},'Порівняти з',prevSel),el('label',{for:'dzcCur'},'Поточний стан',curSel)),box,
     el('div',{class:'row'},addB,el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Закрити')));
   const shEl=document.querySelector('#sheetRoot .sheet');if(shEl)shEl.classList.add('wide');draw();}
-function dzCmpBtn(per){const ok=dzCmpOpts(per).length>0;const b=el('button',{class:'btn ghost sm',type:'button',title:ok?'Порівняти з минулим періодом':'Немає даних за попередній період','aria-label':'Порівняти з минулим періодом',disabled:ok?null:true,onclick:()=>dzCmpPanel(per)},el('span',{'aria-hidden':'true',text:'⇄'}),' Порівняти');
+function dzCmpBtn(per){const ok=dzCmpOpts(per).length>0;const b=el('button',{class:'btn ghost sm',type:'button',title:ok?'Порівняти з минулим періодом':'Немає даних за попередній період','aria-label':'Порівняти з минулим періодом',disabled:ok?null:true,onclick:()=>dzCmpPanel(per)},svg('<path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4 4m-4-4 4-4"/>'),' Порівняти');
   return ok?b:el('span',{class:'dzc-dis',title:'Немає даних за попередній період'},b);}
 /* DZCMP:END */
 function debtView(){const per=dzCurPer();const ps=dzPers();const out=[];const dev=canDz();
-  out.push(el('div',{class:'w-per card'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній місяць',disabled:ps.indexOf(per)<=0?true:null,onclick:()=>{S.dzPer=ps[ps.indexOf(per)-1];render();}},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'w-per-c'},el('b',{text:perLabel(per)}),el('span',{class:'muted small',text:'станом на '+dm(ymd(new Date()))})),
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний місяць',disabled:ps.indexOf(per)>=ps.length-1?true:null,onclick:()=>{S.dzPer=ps[ps.indexOf(per)+1];render();}},svg('<path d="m9 5 7 7-7 7"/>'))));
-  if(!ps.length){out.push(el('div',{class:'card empty'},el('p',{class:'muted',text:'Даних дебіторської заборгованості ще немає.'})));return out;}
+  const i=ps.indexOf(per),sub='станом на '+dm(ymd(new Date())),step=n=>()=>{S.dzPer=ps[i+n];render();},
+    hd=o=>Shapka({t:perLabel(per),k:'dz',prev:{off:i<=0,go:step(-1)},next:{off:i>=ps.length-1,go:step(1)},sub,...o});
+  if(!ps.length){out.push(hd(),el('div',{class:'card empty'},el('p',{class:'muted',text:'Даних дебіторської заборгованості ще немає.'})));return out;}
   const blds=[...new Set(DZ_SHEETS.flatMap(sh=>dzRows(per,sh.id).map(r=>r.bld)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uk',{numeric:true}));
   const bsel=el('select',{class:'dz-bsel','aria-label':'Будинок'},el('option',{value:'',text:'Усі будинки'}),blds.map(b=>el('option',{value:b,text:b})));bsel.value=S.dzBld||'';bsel.addEventListener('change',()=>{S.dzBld=bsel.value;render();});
   const allR=DZ_SHEETS.flatMap(sh=>dzRows(per,sh.id));const stOpts=[...new Set([...DZ_ST.filter(x=>!DZ_NOREC.includes(x)),...allR.map(r=>r.status).filter(Boolean)])];
   const actOpts=[...new Set([...DZ_ACTS,...allR.map(r=>r.act).filter(Boolean)])];const respOpts=[...new Set(allR.map(r=>r.resp).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uk'));
   const fsel=el('div',{class:'dz-fsel'},bsel,dzSel('Усі статуси','dzSt',stOpts,'Без статусу'),dzSel('Усі заходи','dzAct',actOpts,'Заходів не вжито'),dzSel('Усі відповідальні','dzResp',respOpts,'Не призначено'),
     (S.dzBld||S.dzSt||S.dzAct||S.dzResp||S.dzBuck)?el('button',{class:'btn ghost sm',type:'button',onclick:()=>{S.dzBld='';S.dzSt='';S.dzAct='';S.dzResp='';S.dzBuck=null;render();}},'✕ Скинути фільтри'):null);
-  out.push(el('div',{class:'dz-filters'},el('div',{class:'dz-chips'},[['all','Усі'],...DZ_SHEETS.map(x=>[x.id,x.name])].map(([k,l])=>{const sh=DZ_SHEETS.find(x=>x.id===k);return el('button',{type:'button',class:'dz-chip','aria-pressed':String(S.dzCat===k),onclick:()=>{S.dzCat=k;render();}},sh?el('i',{style:'background:'+sheetCol(sh)}):null,l);})),
-    el('div',{class:'dz-acts'},dev?el('button',{class:'btn sm',type:'button',title:'Завантажити оборотно-сальдову відомість 1С/BAS',onclick:()=>osvImport(per)},svg('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/>'),' З ОСВ'):null,dzCmpBtn(per),...ioBtns(()=>dzExport(per),dev?()=>dzImport(per):null),dev?el('button',{class:'btn ghost sm',type:'button',onclick:()=>dzNewMonth(per)},WIDE.matches?'+ Новий місяць':'+ Місяць'):null)));
+  out.push(hd({main:dev?{t:'Завантажити з ОСВ',s:'З ОСВ',ic:IC_UP,go:()=>osvImport(per)}:null,
+    acts:[dzCmpBtn(per),...ioBtns(()=>dzExport(per),dev?()=>dzImport(per):null),dev?el('button',{class:'btn ghost sm',type:'button',onclick:()=>dzNewMonth(per)},svg('<path d="M12 5v14M5 12h14"/>'),' Новий місяць'):null],
+    row:el('div',{class:'dz-chips'},[['all','Усі'],...DZ_SHEETS.map(x=>[x.id,x.name])].map(([k,l])=>{const sh=DZ_SHEETS.find(x=>x.id===k);return el('button',{type:'button',class:'dz-chip','data-k':'dzc-'+k,'aria-pressed':String(S.dzCat===k),onclick:()=>{S.dzCat=k;render();}},sh?el('i',{style:'background:'+sheetCol(sh)}):null,l);}))}));
   out.push(fsel);
   const rows=dzAll(per).map(r=>({...r,...dzCalc(r)}));
   const sum=f=>rows.reduce((a,r)=>a+(f(r)||0),0);const charged=sum(r=>r.total),paid=sum(r=>+r.paid||0),debt=sum(r=>r.debt>0?r.debt:0),over=sum(r=>r.debt<0?-r.debt:0),newCh=sum(r=>+r.charge||0);
@@ -6971,7 +7073,7 @@ function wsBlds(rows){const set=[...new Set(rows.map(r=>r.bld))];return set.sort
 function wsAllBlds(){const all=new Set();wsPers().forEach(p=>wsRows(p).forEach(r=>all.add(r.bld)));return wsBlds([...all].map(b=>({bld:b})));}
 function wsCol(b){const i=wsAllBlds().indexOf(b);const c=WS_PAL[(i<0?0:i)%WS_PAL.length];return c[dzDark()?1:0];}
 function wsName(b){return b===WS_LOC?WS_LOC:'Будинок '+b;}
-function wsPerBar(per){return bpBar('waste',per,!!S.ws[per],p=>{S.wsPer=p;});}
+function wsPerBar(per){const has=!!S.ws[per],can=canW();return bpBar('waste',per,has,p=>{S.wsPer=p;},has?{main:can?{t:'Додати резидента',s:'Додати',go:()=>wsPick(per)}:null,acts:ioBtns(()=>wsExport(per),can?()=>wsImport(per):null)}:{});}
 function wsSetVol(per,id,raw){const t=String(raw).trim().replace(/\s/g,'').replace(',','.');const v=t===''||t==='-'?null:Math.round(parseFloat(t)*10)/10;if(t!==''&&t!=='-'&&isNaN(v)){toast('Введіть число, л');render();return;}
   write(()=>S.db.doc('waste/'+per).update({rows:{[id]:{vol:v,d:bpDay('waste'),at:Date.now(),by:S.myId}}}),'Збережено');}
 function wasteView(){const per=wsCurPer();const out=[wsPerBar(per)];const can=canW();
@@ -6980,7 +7082,6 @@ function wasteView(){const per=wsCurPer();const out=[wsPerBar(per)];const can=ca
   const rows=wsRows(per);const blds=wsBlds(rows);const tot=rows.reduce((a,r)=>a+(+r.vol||0),0);const inB=rows.filter(r=>r.bld!==WS_LOC).reduce((a,r)=>a+(+r.vol||0),0);
   const filled=rows.filter(r=>r.vol!=null).length;const ps=wsPers();const prev=ps.filter(p=>p<per).pop();const pt=prev?wsRows(prev).reduce((a,r)=>a+(+r.vol||0),0):null;const ch=pt?((tot-pt)/pt*100):null;
   const withV=rows.filter(r=>+r.vol>0);const avg=withV.length?tot/withV.length:0;
-  out.push(el('div',{class:'dz-filters'},el('div',{class:'dz-acts'},...ioBtns(()=>wsExport(per),can?()=>wsImport(per):null),can?el('button',{class:'btn sm',type:'button',onclick:()=>wsPick(per)},'+ Додати резидента'):null)));
   out.push(el('div',{class:'ws-kpi'},
     el('div',{class:'card dz-k hero'},el('span',{text:'Вивезено сміття за місяць'}),el('b',{},fl(tot),el('small',{text:' л'})),ch!=null?el('span',{class:'ws-trend',text:(ch>0?'▲ +':ch<0?'▼ ':'')+ch.toFixed(1).replace('.',',')+'% до '+perLabel(prev).split(' ')[0].toLowerCase()}):el('small',{text:'≈ '+(tot/1000).toLocaleString('uk-UA',{maximumFractionDigits:1})+' м³'})),
     (()=>{const bb=blds.map(b=>[b,rows.filter(r=>r.bld===b).reduce((a,r)=>a+(+r.vol||0),0)]).sort((a,b)=>b[1]-a[1])[0]||['—',0];return el('div',{class:'card dz-k'},el('span',{class:'muted small',text:'Найбільше сміття — будинок'}),el('b',{text:bb[0]===WS_LOC?'Локація':'Буд. '+bb[0]}),el('small',{class:'muted',text:fl(bb[1])+' л · '+(tot?Math.round(bb[1]/tot*100):0)+'% усього вивозу'}));})(),
@@ -11849,12 +11950,11 @@ function scExportImg(ws){const o=scxOpts();const save=()=>{try{localStorage.setI
 function viewSchedule(){
   const out=[];const ws=S.weekStart;
   const we=addDays(ws,6);const fmtD=d=>(+dm(d).slice(0,2))+' '+MON_N[+dm(d).slice(3,5)-1];
-  out.push(el('div',{class:'w-per card sc-nav'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній тиждень',onclick:()=>{S.weekStart=addDays(ws,-7);watchWeek();render();}},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'w-per-c'},el('b',{text:fmtD(ws)+' – '+fmtD(we)}),el('span',{class:'muted small'+(isThisWeek()?' sc-now':''),text:isThisWeek()?'● цей тиждень':(ws<mondayOf(new Date())?'минулий тиждень':'наступний тиждень')})),
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний тиждень',onclick:()=>{S.weekStart=addDays(ws,7);watchWeek();render();}},svg('<path d="m9 5 7 7-7 7"/>'))));
-  if(!S.weekLoaded)return out;
+  const now=isThisWeek(),step=w=>()=>{S.weekStart=w;watchWeek();render();},hd=o=>Shapka({t:fmtD(ws)+' – '+fmtD(we),unit:'тиждень',k:'sc',prev:{go:step(addDays(ws,-7))},next:{go:step(addDays(ws,7))},
+    st:now?{t:'Цей тиждень',tone:'ok'}:{t:'До цього тижня',tone:'back',go:()=>{S.day=todayIdx();step(mondayOf(new Date()))();}},sub:now?'':ws<mondayOf(new Date())?'минулий тиждень':'наступний тиждень',...o});
+  if(!S.weekLoaded)return [hd()];
   if(!S.weekExists){
-    out.push(el('div',{class:'card empty'},el('h2',{text:'Графіка на цей тиждень ще немає'}),
+    out.push(hd(),el('div',{class:'card empty'},el('h2',{text:'Графіка на цей тиждень ще немає'}),
       canPlan()?el('div',{class:'row',style:'justify-content:center'},
         el('button',{class:'btn',type:'button',onclick:copyPrevWeek},'Скопіювати попередній тиждень'),
         el('button',{class:'btn ghost',type:'button',onclick:scPhoto},'З фото таблиці'),
@@ -11865,12 +11965,9 @@ function viewSchedule(){
   const edit=canPlan();const showHrs=hasAny(['dev','manager','director']);const list=schedStaff();const tIdx=isThisWeek()?todayIdx():-1;
   const cnt=i=>list.filter(x=>isWorking(dayValue(x.id,i))).length;
   const IC_D='<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>',IC_W='<path d="M4 6h16M4 12h16M4 18h16"/>';
-  /* перемикач вигляду — окремим рядком на всю ширину; дії поруч на ПК і під ним на телефоні */
-  out.push(el('div',{class:'sc-bar'},el('div',{class:'sg full sc-seg',role:'tablist','aria-label':'Вигляд графіка'},
+  out.push(hd({acts:[el('button',{class:'btn ghost sm',type:'button',title:'Графік тижня картинкою: таблиця, для телефону або один день','aria-label':'Завантажити графік картинкою PNG',onclick:()=>scExportImg(ws)},svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 9"/>'),el('span',{class:'sc-lg',text:' Завантажити PNG'}),el('span',{class:'sc-sh',text:' PNG'}))],row:el('div',{class:'sg full sc-seg',role:'tablist','aria-label':'Вигляд графіка'},
       el('button',{type:'button',role:'tab','aria-selected':String(S.schedView!=='week'),'aria-pressed':String(S.schedView!=='week'),onclick:()=>{S.schedView='day';render();}},svg(IC_D),el('span',{text:'По днях'})),
-      el('button',{type:'button',role:'tab','aria-selected':String(S.schedView==='week'),'aria-pressed':String(S.schedView==='week'),onclick:()=>{S.schedView='week';render();}},svg(IC_W),el('span',{class:'sc-lg',text:'Весь тиждень'}),el('span',{class:'sc-sh',text:'Тиждень'}))),
-    el('div',{class:'sc-acts'},!isThisWeek()?el('button',{class:'btn ghost sm',type:'button',onclick:()=>{S.weekStart=mondayOf(new Date());S.day=todayIdx();watchWeek();render();}},svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),' Сьогодні'):null,
-      el('button',{class:'btn ghost sm',type:'button',title:'Графік тижня картинкою: таблиця, для телефону або один день','aria-label':'Завантажити графік картинкою PNG',onclick:()=>scExportImg(ws)},svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 9"/>'),el('span',{class:'sc-lg',text:' Завантажити PNG'}),el('span',{class:'sc-sh',text:' PNG'})))));
+      el('button',{type:'button',role:'tab','aria-selected':String(S.schedView==='week'),'aria-pressed':String(S.schedView==='week'),onclick:()=>{S.schedView='week';render();}},svg(IC_W),el('span',{class:'sc-lg',text:'Весь тиждень'}),el('span',{class:'sc-sh',text:'Тиждень'})))}));
   if(edit)out.push(scToolbar());
   if(S.schedView!=='week'){
     out.push(el('div',{class:'sc-days'},DS.map((d,i)=>{const n=cnt(i);return el('button',{type:'button',class:'sc-day'+(i>=5?' we':'')+(i===tIdx?' now':''),'aria-pressed':String(S.day===i),onclick:()=>{S.day=i;render();}},

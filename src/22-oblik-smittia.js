@@ -12,7 +12,7 @@ function wsBlds(rows){const set=[...new Set(rows.map(r=>r.bld))];return set.sort
 function wsAllBlds(){const all=new Set();wsPers().forEach(p=>wsRows(p).forEach(r=>all.add(r.bld)));return wsBlds([...all].map(b=>({bld:b})));}
 function wsCol(b){const i=wsAllBlds().indexOf(b);const c=WS_PAL[(i<0?0:i)%WS_PAL.length];return c[dzDark()?1:0];}
 function wsName(b){return b===WS_LOC?WS_LOC:'Будинок '+b;}
-function wsPerBar(per){return bpBar('waste',per,!!S.ws[per],p=>{S.wsPer=p;});}
+function wsPerBar(per){const has=!!S.ws[per],can=canW();return bpBar('waste',per,has,p=>{S.wsPer=p;},has?{main:can?{t:'Додати резидента',s:'Додати',go:()=>wsPick(per)}:null,acts:ioBtns(()=>wsExport(per),can?()=>wsImport(per):null)}:{});}
 function wsSetVol(per,id,raw){const t=String(raw).trim().replace(/\s/g,'').replace(',','.');const v=t===''||t==='-'?null:Math.round(parseFloat(t)*10)/10;if(t!==''&&t!=='-'&&isNaN(v)){toast('Введіть число, л');render();return;}
   write(()=>S.db.doc('waste/'+per).update({rows:{[id]:{vol:v,d:bpDay('waste'),at:Date.now(),by:S.myId}}}),'Збережено');}
 function wasteView(){const per=wsCurPer();const out=[wsPerBar(per)];const can=canW();
@@ -21,7 +21,6 @@ function wasteView(){const per=wsCurPer();const out=[wsPerBar(per)];const can=ca
   const rows=wsRows(per);const blds=wsBlds(rows);const tot=rows.reduce((a,r)=>a+(+r.vol||0),0);const inB=rows.filter(r=>r.bld!==WS_LOC).reduce((a,r)=>a+(+r.vol||0),0);
   const filled=rows.filter(r=>r.vol!=null).length;const ps=wsPers();const prev=ps.filter(p=>p<per).pop();const pt=prev?wsRows(prev).reduce((a,r)=>a+(+r.vol||0),0):null;const ch=pt?((tot-pt)/pt*100):null;
   const withV=rows.filter(r=>+r.vol>0);const avg=withV.length?tot/withV.length:0;
-  out.push(el('div',{class:'dz-filters'},el('div',{class:'dz-acts'},...ioBtns(()=>wsExport(per),can?()=>wsImport(per):null),can?el('button',{class:'btn sm',type:'button',onclick:()=>wsPick(per)},'+ Додати резидента'):null)));
   out.push(el('div',{class:'ws-kpi'},
     el('div',{class:'card dz-k hero'},el('span',{text:'Вивезено сміття за місяць'}),el('b',{},fl(tot),el('small',{text:' л'})),ch!=null?el('span',{class:'ws-trend',text:(ch>0?'▲ +':ch<0?'▼ ':'')+ch.toFixed(1).replace('.',',')+'% до '+perLabel(prev).split(' ')[0].toLowerCase()}):el('small',{text:'≈ '+(tot/1000).toLocaleString('uk-UA',{maximumFractionDigits:1})+' м³'})),
     (()=>{const bb=blds.map(b=>[b,rows.filter(r=>r.bld===b).reduce((a,r)=>a+(+r.vol||0),0)]).sort((a,b)=>b[1]-a[1])[0]||['—',0];return el('div',{class:'card dz-k'},el('span',{class:'muted small',text:'Найбільше сміття — будинок'}),el('b',{text:bb[0]===WS_LOC?'Локація':'Буд. '+bb[0]}),el('small',{class:'muted',text:fl(bb[1])+' л · '+(tot?Math.round(bb[1]/tot*100):0)+'% усього вивозу'}));})(),

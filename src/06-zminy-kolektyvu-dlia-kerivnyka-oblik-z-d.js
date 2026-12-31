@@ -78,16 +78,14 @@ function shCfgSheet(){const i=el('input',{id:'tsD',type:'date',value:trackStart(
   openSheet(el('h2',{text:'Дата початку обліку'}),el('p',{class:'muted',style:'margin:0',text:'Відмітки, план і пропуски до цієї дати не рахуються в статистиці. Самі дані не видаляються.'}),el('label',{for:'tsD'},'Облік з',i),
     el('div',{class:'btn-pair end'},el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'),el('button',{class:'btn',type:'button',onclick:()=>{if(!i.value){toast('Оберіть дату');return;}closeSheet();
       write(()=>S.db.doc('settings/main').set({...(S.cfg||{}),trackingStartDate:i.value,updatedAt:Date.now(),updatedBy:S.myId||''}),'Облік змін ведеться з '+dm(i.value));}},'Зберегти')));}
-function shManagerView(){const out=[];const today=ymd(new Date());const D=S.shDay||today;const setDay=d=>{S.shDay=d;S.shF=null;render();};const dl=parseYmd(D);const lbl=DAYS[(dl.getDay()+6)%7]+', '+dm(D);
-  out.push(el('div',{class:'sh-nav card'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній день',onclick:()=>setDay(addDays(D,-1))},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'sh-nav-c'},el('b',{text:lbl}),el('span',{class:'muted small',text:D===today?'сьогодні':(D<today?'минулий день':'майбутній день')})),
-    D!==today?el('button',{class:'btn ghost sm',type:'button',onclick:()=>setDay(today)},'Сьогодні'):null,
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний день',onclick:()=>setDay(addDays(D,1))},svg('<path d="m9 5 7 7-7 7"/>'))));
+function shDayNav(D,today,set,add){const n=parseYmd(D),w=DAYS[(n.getDay()+6)%7];return Shapka({t:w[0].toUpperCase()+w.slice(1)+', '+dm(D),unit:'день',k:'sh',prev:{go:()=>set(addDays(D,-1))},next:{go:()=>set(addDays(D,1))},
+  st:D===today?{t:'Сьогодні',tone:'ok'}:{t:'До сьогодні',tone:'back',go:()=>set(today)},sub:D===today?'':D<today?'минулий день':'майбутній день',
+  main:canPlan()?{t:'Додати відмітку',s:'Відмітка',ic:'<path d="M12 5v14M5 12h14"/>',go:add}:null,acts:[el('button',{class:'btn ghost sm',type:'button',onclick:()=>pickWorker('Чий екран показати?',previewAs)},svg(IC.eye),' Як бачить працівник')]});}
+function shManagerView(){const out=[];const today=ymd(new Date());const D=S.shDay||today;const setDay=d=>{S.shDay=d;S.shF=null;render();};
+  out.push(shDayNav(D,today,setDay,()=>shiftEdit(null,{date:D,manualReason:true})));
   const g=shGroups(D);const F=S.shF||null;
   const card=(k,lbl,n,cls)=>el('button',{type:'button',class:'card sh-sum'+(cls?' '+cls:''),'aria-pressed':String(F===k),onclick:()=>{S.shF=F===k?null:k;render();}},el('span',{class:'muted small',text:lbl}),el('b',{text:String(n)}));
   out.push(el('div',{class:'sh-stats four'},card('on','На зміні зараз',g.on.length,'ok'),card('late','Запізнюються',g.late.length,g.late.length?'warn':''),card('later',D>today?'Заплановано':'Пізніше сьогодні',(D>today?g.plan:g.later).length,''),card('off','Вихідні',g.off.length,'')));
-  out.push(el('div',{class:'sh-tools'},canPlan()?el('button',{class:'btn ghost sm',type:'button',onclick:()=>shiftEdit(null,{date:D,manualReason:true})},'+ Додати відмітку'):null,
-    el('button',{class:'btn ghost sm',type:'button',onclick:()=>pickWorker('Чий екран показати?',previewAs)},svg(IC.eye),' Як бачить працівник')));
   const stale=S.shifts.filter(x=>!x.endAt&&Date.now()-x.startAt>=20*3600e3);
   if(stale.length)out.push(el('div',{class:'card stack sh-list'},el('span',{class:'t-lbl',style:'padding-top:8px;color:var(--warn)',text:'Не завершені вчасно · '+stale.length}),stale.map(x=>shiftRow(x,true))));
   const tlRows=[...g.late,...g.on,...g.later,...g.done,...g.plan].filter(([,s])=>planMins(s.v).length||s.xs.length);if(tlRows.length)out.push(shTimeline(D,tlRows));
@@ -106,24 +104,19 @@ function viewShift(){const m=myStaff();const out=[];
   const today=ymd(new Date());const D=S.shDay||today;const wk0=mondayOf(parseYmd(D));const wk1=addDays(wk0,6);
   const earners=sortedStaff().filter(earns);const sts=earners.map(w=>[w,dayStatus(w,D)]);
   const setDay=d=>{S.shDay=d;render();};
-  const dl=parseYmd(D);const lbl=DAYS[(dl.getDay()+6)%7]+', '+dm(D);
-  out.push(el('div',{class:'sh-nav card'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній день',onclick:()=>setDay(addDays(D,-1))},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'sh-nav-c'},el('b',{text:lbl}),el('span',{class:'muted small',text:D===today?'сьогодні':(D<today?'минулий день':'майбутній день')})),
-    D!==today?el('button',{class:'btn ghost sm',type:'button',onclick:()=>setDay(today)},'Сьогодні'):null,
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний день',onclick:()=>setDay(addDays(D,1))},svg('<path d="m9 5 7 7-7 7"/>'))));
+  
+  out.push(shDayNav(D,today,setDay,()=>shiftEdit(null,{date:D})));
   const cnt=k=>sts.filter(([,s])=>k.includes(s.k)).length;const lateN=sts.filter(([,s])=>s.late!=null&&s.late>5).length;
   out.push(el('div',{class:'sh-stats four'},
     el('div',{class:'card'},el('span',{class:'muted small',text:'На зміні'}),el('b',{class:'ok',text:String(cnt(['on']))})),
     el('div',{class:'card'},el('span',{class:'muted small',text:'Завершили'}),el('b',{text:String(cnt(['done']))})),
     el('div',{class:'card'},el('span',{class:'muted small',text:'Запізнились'}),el('b',{class:lateN?'amber':'',text:String(lateN)})),
     el('div',{class:'card'},el('span',{class:'muted small',text:'Не відмітились'}),el('b',{class:cnt(['nochk','miss'])?'warn':'',text:String(cnt(['nochk','miss']))}))));
-  out.push(el('div',{class:'sh-tools'},canPlan()?el('button',{class:'btn ghost sm',type:'button',onclick:()=>shiftEdit(null,{date:D})},'+ Додати відмітку'):null,
-    el('button',{class:'btn ghost sm',type:'button',onclick:()=>pickWorker('Чий екран показати?',previewAs)},svg(IC.eye),' Як бачить працівник')));
   const stale=S.shifts.filter(x=>!x.endAt&&Date.now()-x.startAt>=20*3600e3);
   if(stale.length)out.push(el('div',{class:'card stack sh-list'},el('span',{class:'t-lbl',style:'padding-top:8px;color:var(--warn)',text:'Не завершені вчасно · '+stale.length}),stale.map(x=>shiftRow(x,true))));
   const order={on:0,nochk:1,late:1,wait:2,done:3,miss:1,plan:4,off:9};
   const vis=sts.filter(([,s])=>s.k!=='off').sort((a,b)=>order[a[1].k]-order[b[1].k]);const offs=sts.filter(([,s])=>s.k==='off');
-  out.push(el('h2',{text:D===today?'Сьогодні':lbl}));
+  out.push(el('h2',{text:D===today?'Сьогодні':dm(D)}));
   out.push(vis.length?el('div',{class:'card stack sh-list'},vis.map(([w,st])=>{const h=st.xs.reduce((a,x)=>a+shiftHours(x),0);const first=st.xs[0],last=st.xs[st.xs.length-1];
       return el('div',{class:'sh-row ed',role:'button',tabindex:'0',onclick:()=>workerWeek(w,wk0)},avatarP(w),
         el('div',{class:'grow'},el('b',{text:w.name}),stChip(st),first?el('span',{class:'muted small',text:st.xs.map(x=>hm(x.startAt)+' – '+(x.endAt?hm(x.endAt):'зараз')).join('  ·  ')}):null),

@@ -101,12 +101,11 @@ function scExportImg(ws){const o=scxOpts();const save=()=>{try{localStorage.setI
 function viewSchedule(){
   const out=[];const ws=S.weekStart;
   const we=addDays(ws,6);const fmtD=d=>(+dm(d).slice(0,2))+' '+MON_N[+dm(d).slice(3,5)-1];
-  out.push(el('div',{class:'w-per card sc-nav'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній тиждень',onclick:()=>{S.weekStart=addDays(ws,-7);watchWeek();render();}},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'w-per-c'},el('b',{text:fmtD(ws)+' – '+fmtD(we)}),el('span',{class:'muted small'+(isThisWeek()?' sc-now':''),text:isThisWeek()?'● цей тиждень':(ws<mondayOf(new Date())?'минулий тиждень':'наступний тиждень')})),
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний тиждень',onclick:()=>{S.weekStart=addDays(ws,7);watchWeek();render();}},svg('<path d="m9 5 7 7-7 7"/>'))));
-  if(!S.weekLoaded)return out;
+  const now=isThisWeek(),step=w=>()=>{S.weekStart=w;watchWeek();render();},hd=o=>Shapka({t:fmtD(ws)+' – '+fmtD(we),unit:'тиждень',k:'sc',prev:{go:step(addDays(ws,-7))},next:{go:step(addDays(ws,7))},
+    st:now?{t:'Цей тиждень',tone:'ok'}:{t:'До цього тижня',tone:'back',go:()=>{S.day=todayIdx();step(mondayOf(new Date()))();}},sub:now?'':ws<mondayOf(new Date())?'минулий тиждень':'наступний тиждень',...o});
+  if(!S.weekLoaded)return [hd()];
   if(!S.weekExists){
-    out.push(el('div',{class:'card empty'},el('h2',{text:'Графіка на цей тиждень ще немає'}),
+    out.push(hd(),el('div',{class:'card empty'},el('h2',{text:'Графіка на цей тиждень ще немає'}),
       canPlan()?el('div',{class:'row',style:'justify-content:center'},
         el('button',{class:'btn',type:'button',onclick:copyPrevWeek},'Скопіювати попередній тиждень'),
         el('button',{class:'btn ghost',type:'button',onclick:scPhoto},'З фото таблиці'),
@@ -117,12 +116,9 @@ function viewSchedule(){
   const edit=canPlan();const showHrs=hasAny(['dev','manager','director']);const list=schedStaff();const tIdx=isThisWeek()?todayIdx():-1;
   const cnt=i=>list.filter(x=>isWorking(dayValue(x.id,i))).length;
   const IC_D='<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>',IC_W='<path d="M4 6h16M4 12h16M4 18h16"/>';
-  /* перемикач вигляду — окремим рядком на всю ширину; дії поруч на ПК і під ним на телефоні */
-  out.push(el('div',{class:'sc-bar'},el('div',{class:'sg full sc-seg',role:'tablist','aria-label':'Вигляд графіка'},
+  out.push(hd({acts:[el('button',{class:'btn ghost sm',type:'button',title:'Графік тижня картинкою: таблиця, для телефону або один день','aria-label':'Завантажити графік картинкою PNG',onclick:()=>scExportImg(ws)},svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 9"/>'),el('span',{class:'sc-lg',text:' Завантажити PNG'}),el('span',{class:'sc-sh',text:' PNG'}))],row:el('div',{class:'sg full sc-seg',role:'tablist','aria-label':'Вигляд графіка'},
       el('button',{type:'button',role:'tab','aria-selected':String(S.schedView!=='week'),'aria-pressed':String(S.schedView!=='week'),onclick:()=>{S.schedView='day';render();}},svg(IC_D),el('span',{text:'По днях'})),
-      el('button',{type:'button',role:'tab','aria-selected':String(S.schedView==='week'),'aria-pressed':String(S.schedView==='week'),onclick:()=>{S.schedView='week';render();}},svg(IC_W),el('span',{class:'sc-lg',text:'Весь тиждень'}),el('span',{class:'sc-sh',text:'Тиждень'}))),
-    el('div',{class:'sc-acts'},!isThisWeek()?el('button',{class:'btn ghost sm',type:'button',onclick:()=>{S.weekStart=mondayOf(new Date());S.day=todayIdx();watchWeek();render();}},svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),' Сьогодні'):null,
-      el('button',{class:'btn ghost sm',type:'button',title:'Графік тижня картинкою: таблиця, для телефону або один день','aria-label':'Завантажити графік картинкою PNG',onclick:()=>scExportImg(ws)},svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 9"/>'),el('span',{class:'sc-lg',text:' Завантажити PNG'}),el('span',{class:'sc-sh',text:' PNG'})))));
+      el('button',{type:'button',role:'tab','aria-selected':String(S.schedView==='week'),'aria-pressed':String(S.schedView==='week'),onclick:()=>{S.schedView='week';render();}},svg(IC_W),el('span',{class:'sc-lg',text:'Весь тиждень'}),el('span',{class:'sc-sh',text:'Тиждень'})))}));
   if(edit)out.push(scToolbar());
   if(S.schedView!=='week'){
     out.push(el('div',{class:'sc-days'},DS.map((d,i)=>{const n=cnt(i);return el('button',{type:'button',class:'sc-day'+(i>=5?' we':'')+(i===tIdx?' now':''),'aria-pressed':String(S.day===i),onclick:()=>{S.day=i;render();}},
