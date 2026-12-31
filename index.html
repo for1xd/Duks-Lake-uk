@@ -4710,6 +4710,9 @@ html.gg :is(.tg-grp,.dzg):not(.open) .tg-body{visibility:hidden}
 html.gg .msg.mine .ticks svg{opacity:1}
 html.gg .ck:indeterminate{background:var(--fill-a,var(--accent))!important;border-color:var(--fill-a,var(--accent))!important}html.gg .ck:indeterminate::after{opacity:1;height:0;border-left:0;transform:none}
 html.gg .pm-fab{transition:opacity var(--ds-t-hover),visibility var(--ds-t-hover)}html.gg body:not(.scrolled):has(.pm-hero .sos-new) .pm-fab{opacity:0!important;visibility:hidden}
+/* вкладки планового ТО без тіні під літерами; смуга прокрутки вікна тонка й світла */
+html.gg.gg.gg [class*=pm-tab],html.gg.gg.gg [class*=pm-tab] *{text-shadow:none!important;filter:none!important}
+html.gg .sheet{scrollbar-width:thin;scrollbar-color:var(--ds-sel-1) transparent}
 </style>
 <script>
 
