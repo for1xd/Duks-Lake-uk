@@ -133,10 +133,9 @@ function applyV2(){document.documentElement.classList.toggle('v2',v2On());}
 /* Graphite Glass — основний дизайн для всіх (клас html.gg); у меню «Вигляд» кожен може повернути старий у своєму браузері (dl.gg='0') */
 function ggOn(){return true;}/* Graphite — єдиний дизайн (світла й темна теми) */
 function applyGG(){document.documentElement.classList.toggle('gg',ggOn());}
-/* Рідке скло: блік іде за курсором (на телефоні стає під палець), натиск видно й від короткого дотику */
-{const K='button,.btn,a.card',T_PR=dsN('--ds-press',4),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let b=null,t=0;
- const at=e=>{const x=e.target.closest&&e.target.closest(K);if(!x)return null;const r=x.getBoundingClientRect();x.style.setProperty('--press',(1-Math.min(.025,T_PR/Math.max(1,r.width))).toFixed(4));x.style.setProperty('--mx',Math.round(e.clientX-r.left)+'px');x.style.setProperty('--my',Math.round(e.clientY-r.top)+'px');return x;};
- if(fine)addEventListener('pointermove',at,{passive:true});
+/* натиск видно й від короткого дотику */
+{const K='button,.btn,a.card',T_PR=dsN('--ds-press',4);let b=null,t=0;
+ const at=e=>{const x=e.target.closest&&e.target.closest(K);if(!x)return null;const r=x.getBoundingClientRect();x.style.setProperty('--press',(1-Math.min(.025,T_PR/Math.max(1,r.width))).toFixed(4));return x;};
  addEventListener('pointerdown',()=>document.documentElement.classList.add('mysh'),{capture:true,passive:true});addEventListener('keydown',()=>document.documentElement.classList.remove('mysh'),true);
  addEventListener('pointerdown',e=>{if(e.button)return;if(b)b.classList.remove('tysk');b=at(e);t=performance.now();if(b){clearTimeout(b._t);b.classList.add('tysk');}},{passive:true});
  const up=()=>{const x=b;b=null;if(x)x._t=setTimeout(()=>x.classList.remove('tysk'),Math.max(0,190-(performance.now()-t)));};
