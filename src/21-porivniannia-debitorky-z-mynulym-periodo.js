@@ -92,22 +92,22 @@ function dzCmpPanel(per){let cur=per,prev=dzCmpDef(per);const F=dzCmpF();
     el('div',{class:'grid2'},el('label',{for:'dzcPrev'},'Порівняти з',prevSel),el('label',{for:'dzcCur'},'Поточний стан',curSel)),box,
     el('div',{class:'row'},addB,el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Закрити')));
   const shEl=document.querySelector('#sheetRoot .sheet');if(shEl)shEl.classList.add('wide');draw();}
-function dzCmpBtn(per){const ok=dzCmpOpts(per).length>0;const b=el('button',{class:'btn ghost sm',type:'button',title:ok?'Порівняти з минулим періодом':'Немає даних за попередній період','aria-label':'Порівняти з минулим періодом',disabled:ok?null:true,onclick:()=>dzCmpPanel(per)},el('span',{'aria-hidden':'true',text:'⇄'}),' Порівняти');
+function dzCmpBtn(per){const ok=dzCmpOpts(per).length>0;const b=el('button',{class:'btn ghost sm',type:'button',title:ok?'Порівняти з минулим періодом':'Немає даних за попередній період','aria-label':'Порівняти з минулим періодом',disabled:ok?null:true,onclick:()=>dzCmpPanel(per)},svg('<path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4 4m-4-4 4-4"/>'),' Порівняти');
   return ok?b:el('span',{class:'dzc-dis',title:'Немає даних за попередній період'},b);}
 /* DZCMP:END */
 function debtView(){const per=dzCurPer();const ps=dzPers();const out=[];const dev=canDz();
-  out.push(el('div',{class:'w-per card'},el('button',{class:'iconbtn',type:'button','aria-label':'Попередній місяць',disabled:ps.indexOf(per)<=0?true:null,onclick:()=>{S.dzPer=ps[ps.indexOf(per)-1];render();}},svg('<path d="M15 5l-7 7 7 7"/>')),
-    el('div',{class:'w-per-c'},el('b',{text:perLabel(per)}),el('span',{class:'muted small',text:'станом на '+dm(ymd(new Date()))})),
-    el('button',{class:'iconbtn',type:'button','aria-label':'Наступний місяць',disabled:ps.indexOf(per)>=ps.length-1?true:null,onclick:()=>{S.dzPer=ps[ps.indexOf(per)+1];render();}},svg('<path d="m9 5 7 7-7 7"/>'))));
-  if(!ps.length){out.push(el('div',{class:'card empty'},el('p',{class:'muted',text:'Даних дебіторської заборгованості ще немає.'})));return out;}
+  const i=ps.indexOf(per),sub='станом на '+dm(ymd(new Date())),step=n=>()=>{S.dzPer=ps[i+n];render();},
+    hd=o=>Shapka({t:perLabel(per),k:'dz',prev:{off:i<=0,go:step(-1)},next:{off:i>=ps.length-1,go:step(1)},sub,...o});
+  if(!ps.length){out.push(hd(),el('div',{class:'card empty'},el('p',{class:'muted',text:'Даних дебіторської заборгованості ще немає.'})));return out;}
   const blds=[...new Set(DZ_SHEETS.flatMap(sh=>dzRows(per,sh.id).map(r=>r.bld)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uk',{numeric:true}));
   const bsel=el('select',{class:'dz-bsel','aria-label':'Будинок'},el('option',{value:'',text:'Усі будинки'}),blds.map(b=>el('option',{value:b,text:b})));bsel.value=S.dzBld||'';bsel.addEventListener('change',()=>{S.dzBld=bsel.value;render();});
   const allR=DZ_SHEETS.flatMap(sh=>dzRows(per,sh.id));const stOpts=[...new Set([...DZ_ST.filter(x=>!DZ_NOREC.includes(x)),...allR.map(r=>r.status).filter(Boolean)])];
   const actOpts=[...new Set([...DZ_ACTS,...allR.map(r=>r.act).filter(Boolean)])];const respOpts=[...new Set(allR.map(r=>r.resp).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uk'));
   const fsel=el('div',{class:'dz-fsel'},bsel,dzSel('Усі статуси','dzSt',stOpts,'Без статусу'),dzSel('Усі заходи','dzAct',actOpts,'Заходів не вжито'),dzSel('Усі відповідальні','dzResp',respOpts,'Не призначено'),
     (S.dzBld||S.dzSt||S.dzAct||S.dzResp||S.dzBuck)?el('button',{class:'btn ghost sm',type:'button',onclick:()=>{S.dzBld='';S.dzSt='';S.dzAct='';S.dzResp='';S.dzBuck=null;render();}},'✕ Скинути фільтри'):null);
-  out.push(el('div',{class:'dz-filters'},el('div',{class:'dz-chips'},[['all','Усі'],...DZ_SHEETS.map(x=>[x.id,x.name])].map(([k,l])=>{const sh=DZ_SHEETS.find(x=>x.id===k);return el('button',{type:'button',class:'dz-chip','aria-pressed':String(S.dzCat===k),onclick:()=>{S.dzCat=k;render();}},sh?el('i',{style:'background:'+sheetCol(sh)}):null,l);})),
-    el('div',{class:'dz-acts'},dev?el('button',{class:'btn sm',type:'button',title:'Завантажити оборотно-сальдову відомість 1С/BAS',onclick:()=>osvImport(per)},svg('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/>'),' З ОСВ'):null,dzCmpBtn(per),...ioBtns(()=>dzExport(per),dev?()=>dzImport(per):null),dev?el('button',{class:'btn ghost sm',type:'button',onclick:()=>dzNewMonth(per)},WIDE.matches?'+ Новий місяць':'+ Місяць'):null)));
+  out.push(hd({main:dev?{t:'Завантажити з ОСВ',s:'З ОСВ',ic:IC_UP,go:()=>osvImport(per)}:null,
+    acts:[dzCmpBtn(per),...ioBtns(()=>dzExport(per),dev?()=>dzImport(per):null),dev?el('button',{class:'btn ghost sm',type:'button',onclick:()=>dzNewMonth(per)},svg('<path d="M12 5v14M5 12h14"/>'),' Новий місяць'):null],
+    row:el('div',{class:'dz-chips'},[['all','Усі'],...DZ_SHEETS.map(x=>[x.id,x.name])].map(([k,l])=>{const sh=DZ_SHEETS.find(x=>x.id===k);return el('button',{type:'button',class:'dz-chip','data-k':'dzc-'+k,'aria-pressed':String(S.dzCat===k),onclick:()=>{S.dzCat=k;render();}},sh?el('i',{style:'background:'+sheetCol(sh)}):null,l);}))}));
   out.push(fsel);
   const rows=dzAll(per).map(r=>({...r,...dzCalc(r)}));
   const sum=f=>rows.reduce((a,r)=>a+(f(r)||0),0);const charged=sum(r=>r.total),paid=sum(r=>+r.paid||0),debt=sum(r=>r.debt>0?r.debt:0),over=sum(r=>r.debt<0?-r.debt:0),newCh=sum(r=>+r.charge||0);
@@ -135,7 +135,7 @@ function debtView(){const per=dzCurPer();const ps=dzPers();const out=[];const de
   const byR={};debtors.forEach(r=>{const k=r.resp||'Не призначено';(byR[k]=byR[k]||{v:0,n:0,k:r.resp?k:'__none'}).v+=r.debt;byR[k].n++;});
   const recRows=rows.filter(r=>!DZ_NOREC.includes(r.status));const byS={};recRows.forEach(r=>{const k=r.status||'Без статусу';const x=(byS[k]=byS[k]||{v:0,n:0,d:0,k:r.status?k:'__none'});x.n++;if(r.debt>0.004){x.d++;x.v+=r.debt;}});
   const sMax=Math.max(1,...Object.values(byS).map(x=>x.n));
-  const sideCard=el('div',{class:'card dz-card'},el('div',{class:'dz-ch'},el('b',{text:'За будинками'})),el('div',{class:'dz-bars'},bE.map(([k,v])=>el('div',{class:'dz-br'},el('span',{class:'dz-bl',text:k}),el('div',{class:'dz-bt'},el('span',{style:'width:'+(v/bMax*100)+'%;background:var(--accent)'})),el('b',{text:uah(v,true)})))),
+  const sideCard=el('div',{class:'card dz-card'},el('div',{class:'dz-ch'},el('b',{text:'За будинками'})),el('div',{class:'dz-bars'},bE.map(([k,v])=>el('div',{class:'dz-br'},el('span',{class:'dz-bl',text:k}),el('div',{class:'dz-bt'},el('span',{style:'width:'+(v/bMax*100)+'%;background:var(--fill-a,var(--accent))'})),el('b',{text:uah(v,true)})))),
     el('div',{class:'dz-ch',style:'margin-top:8px'},el('b',{text:'Відповідальні'})),el('div',{class:'dz-resp'},Object.entries(byR).sort((a,b)=>b[1].v-a[1].v).map(([k,x])=>el('button',{type:'button',class:'dz-rc rc-btn','aria-pressed':String(S.dzResp===x.k),onclick:()=>{S.dzResp=S.dzResp===x.k?'':x.k;render();}},el('b',{text:k}),el('small',{text:x.n+' '+plural(x.n,'боржник','боржники','боржників')+' · '+uah(x.v,true)+' ₴'})))),
     el('div',{class:'dz-ch',style:'margin-top:8px'},el('b',{text:'Статуси'}),el('span',{class:'muted small',text:'натисніть, щоб відфільтрувати'})),
     el('div',{class:'dz-sts'},el('div',{class:'dz-sr h'},el('span',{text:'Статус'}),el('span',{text:'Записів'}),el('span',{text:'З боргом'}),el('span',{text:'Сума боргу'})),

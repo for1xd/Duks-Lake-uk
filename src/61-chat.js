@@ -293,7 +293,7 @@ function msgSheet(c,mine){
     kids.splice(1,0,el('div',{class:'rbarx',role:'group','aria-label':'Реакції'},REACTS.map(e=>el('button',{type:'button',class:'rpick'+(myR===e?' on':''),'aria-label':'Реакція '+e,onclick:()=>{closeSheet();toggleReact(c,e);}},e))),
       el('button',{class:'btn',type:'button',onclick:()=>{closeSheet();setReply(c);}},'↩ Відповісти'));}
   const rx=Object.entries(c.reactions||{}).filter(([,e])=>e);
-  if(rx.length)kids.push(el('div',{class:'stack',style:'gap:6px'},el('b',{text:'Реакції ('+rx.length+')'}),el('div',{class:'readers'},rx.map(([sid,e])=>{const x=staffById(sid);return x?plink(x,[avatarP(x),el('span',{text:x.name}),el('span',{style:'font-size:20px',text:e})],'reader'):null;}))));
+  if(rx.length)kids.push(el('div',{class:'stack',style:'gap:6px'},el('b',{text:'Реакції ('+rx.length+')'}),el('div',{class:'readers'},rx.map(([sid,e])=>{const x=staffById(sid);return x?plink(x,[avatarP(x),el('span',{text:x.name}),el('span',{style:'font-size:var(--ds-fs-h3)',text:e})],'reader'):null;}))));
   if(mine)kids.push(el('div',{class:'row'},
     c.text!=null?el('button',{class:'btn',type:'button',style:'flex:1',onclick:()=>editMsg(c)},'Редагувати'):null,
     el('button',{class:'btn danger',type:'button',onclick:()=>delMsg(c)},'Видалити')));

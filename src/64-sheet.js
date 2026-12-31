@@ -28,14 +28,19 @@ function fancySel(root){(root||document).querySelectorAll('select:not([data-fx])
     requestAnimationFrame(()=>pop.classList.add('in'));const cur=pop.querySelector('.on');if(cur)cur.scrollIntoView({block:'nearest'});btn.classList.add('open');
     const close=()=>{pop.classList.remove('in');btn.classList.remove('open');setTimeout(()=>pop.remove(),160);document.removeEventListener('pointerdown',out,true);removeEventListener('scroll',close,true);};
     const out=ev=>{if(!pop.contains(ev.target)&&ev.target!==btn&&!btn.contains(ev.target))close();};setTimeout(()=>{document.addEventListener('pointerdown',out,true);addEventListener('scroll',ev=>{if(!pop.contains(ev.target))close();},{capture:true,once:true});},0);});});}
+/* вікно, що закривається: догасає окремо, вже без ролі й кліків. Вікно, що одразу приходить на заміну, не блимає фоном: той самий заголовок — без появи, інший — коротка поява */
+let shGone=null;
+function sheetOut(){const n=document.getElementById('sheetRoot').firstChild,sh=n&&n.querySelector('.sheet');if(!sh||sh.style.transform||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const y=sh.scrollTop;if(shGone)shGone.n.remove();
+  n.classList.remove('same','swap');n.classList.add('out');n.inert=true;n.setAttribute('aria-hidden','true');sh.removeAttribute('role');sh.removeAttribute('aria-modal');document.body.append(n);sh.scrollTop=y;const g=shGone={n,t:performance.now()};setTimeout(()=>{n.remove();if(shGone===g)shGone=null;},dsN('--ds-t-winx',220)+10);}
 function openSheet(...kids){document.body.classList.add('sheet-open');
   const sh=el('div',{class:'sheet',role:'dialog','aria-modal':'true'},el('div',{class:'sheet-grab','aria-hidden':'true'}),...kids);
-  const bg=el('div',{class:'sheet-bg',onclick:e=>{if(e.target===bg)closeSheet();}},sh);
-  document.getElementById('sheetRoot').replaceChildren(bg);sheetDrag(sh,bg);fancySel(sh);
+  const root=document.getElementById('sheetRoot'),was=root.firstChild||(shGone&&performance.now()-shGone.t<150?shGone.n:null),hd=n=>{const h=n.querySelector('h2,h3');return h?h.textContent:'';},same=was&&hd(was)===hd(sh),swap=was&&!same;if(shGone){shGone.n.remove();shGone=null;}
+  const bg=el('div',{class:'sheet-bg'+(same?' same':swap?' swap':''),onclick:e=>{if(e.target===bg)closeSheet();}},sh);
+  root.replaceChildren(bg);sheetDrag(sh,bg);fancySel(sh);
   document.addEventListener('keydown',escClose);
 }
 function escClose(e){if(e.key==='Escape')closeSheet();}
-function closeSheet(){document.body.classList.remove('sheet-open');document.getElementById('sheetRoot').replaceChildren();document.removeEventListener('keydown',escClose);}
+function closeSheet(){document.body.classList.remove('sheet-open');sheetOut();document.getElementById('sheetRoot').replaceChildren();document.removeEventListener('keydown',escClose);}
 function confirmSheet(q,label,fn){openSheet(el('h2',{text:q}),el('div',{class:'row'},el('button',{class:'btn danger',type:'button',style:'flex:1',onclick:()=>{closeSheet();fn();}},label),el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати')));const sh=document.querySelector('#sheetRoot .sheet');if(sh)sh.classList.add('sh-confirm');}
 
 boot().catch(e=>{console.warn(e);window.DLS&&DLS.fail('Не вдалося запустити застосунок','Перевірте інтернет і спробуйте ще раз.');});

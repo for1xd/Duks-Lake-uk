@@ -63,8 +63,9 @@ function render(){{const fe=document.fullscreenElement||document.webkitFullscree
   if(WIDE2.matches&&['today','profile','person'].includes(S.tab)){const i=arr.findIndex(n=>n&&n.classList&&n.classList.contains('split'));
     if(i>0)arr=[el('div',{class:'cols2'},el('div',{class:'stack colA'},...arr.slice(0,i)),el('div',{class:'stack colB'},...arr.slice(i)))];}
   const ae=document.activeElement;const fk=ae&&ae.dataset&&ae.dataset.k;const fv=fk?ae.value:null;
-  app.replaceChildren(...arr);
+  const fi=fk?-1:mvAll('[aria-expanded]').indexOf(ae);const mv=mvPre();app.replaceChildren(...arr);if(fi>=0){const n=mvAll('[aria-expanded]')[fi];if(n)n.focus({preventScroll:true});}
   if(fk){const n=app.querySelector('[data-k="'+fk+'"]');if(n){n.value=fv;n.focus({preventScroll:true});}}
+  mvPost(mv);
   const bb=document.getElementById('backBtn');bb.hidden=WIDE.matches?!(S.tab==='person'||S.tab==='ticket'||(S.tab==='uk'&&(S.ukSec||S.fg))||(S.tab==='chat'&&S.room&&!WIDE2.matches)):!(canBack()&&(S.hist.length>0||!BAR.includes(S.tab)||(S.tab==='chat'&&S.room)));bb.onclick=back;document.body.classList.toggle('hasback',!bb.hidden);
   const chatOn=S.tab==='chat'&&(!!S.room||WIDE2.matches);document.body.classList.toggle('chatmode',chatOn);
   document.getElementById('composer').hidden=!(chatOn&&myStaff());
@@ -86,7 +87,7 @@ function placeInd(){const nav=document.querySelector('nav.tabs');if(!nav)return;
   if(!ind){ind=el('span',{class:'tab-ind','aria-hidden':'true'});nav.prepend(ind);}
   const a=nav.querySelector('.in button.nb[aria-current="page"]');if(!a){ind.style.opacity='0';return;}
   const nr=nav.getBoundingClientRect(),r=a.getBoundingClientRect();
-  const inn=a.closest('.in');const ir=inn?inn.getBoundingClientRect():nr;const ct=Math.max(0,ir.top-r.top),cb=Math.max(0,r.bottom-ir.bottom);if(ct+cb>=r.height){ind.style.opacity='0';return;}ind.style.clipPath=(ct||cb)?'inset('+ct+'px 0 '+cb+'px 0 round 16px)':'none';
+  const inn=a.closest('.in');const ir=inn?inn.getBoundingClientRect():nr;const ct=Math.max(0,ir.top-r.top),cb=Math.max(0,r.bottom-ir.bottom);if(ct+cb>=r.height){ind.style.opacity='0';return;}ind.style.clipPath=(ct||cb)?'inset('+ct+'px 0 '+cb+'px -14px)':'none';
   ind.style.opacity='1';ind.style.left=(r.left-nr.left)+'px';ind.style.top=(r.top-nr.top)+'px';ind.style.width=r.width+'px';ind.style.height=r.height+'px';}
 window.addEventListener('resize',()=>requestAnimationFrame(placeInd));
 document.addEventListener('scroll',e=>{const t=e.target;if(!t||!t.closest||!t.closest('nav.tabs'))return;const nav=t.closest('nav.tabs');nav.classList.add('ind-scroll');placeInd();clearTimeout(nav._st);nav._st=setTimeout(()=>nav.classList.remove('ind-scroll'),160);},true);
@@ -111,7 +112,81 @@ window.addEventListener('resize',()=>requestAnimationFrame(placeComposer));
 function drawFab(){const b=document.getElementById('toBottom');if(!b)return;const show=S.tab==='chat'&&!S.chatStick;b.hidden=!show;
   b.replaceChildren(...[svg('<path d="M12 5v14M6 13l6 6 6-6"/>'),S.belowNew?el('span',{class:'badge',text:String(S.belowNew)}):null].filter(Boolean));}
 function snap(){return {tab:S.tab,sid:S.viewSid,tk:S.viewTicket,room:S.room,uk:S.ukSec,wo:S.wObjSel,fg:S.fg,ab:S.arB,af:S.arF,at:S.arT,iw:S.inspW,ir:S.inspR,ia:S.inspA};}
-function animIn(dir){const a=document.getElementById('app');a.style.transition='';a.style.transform='';a.style.opacity='';a.classList.remove('enter-l','enter-r');void a.offsetWidth;a.classList.add(dir>0?'enter-r':'enter-l');
+/* ---- Плавні переходи: рухається лише те, що змінилося (час і криві — навичка plavni-perekhody) ----
+   render() будує екран заново. Перед ним mvPre запам'ятовує старий стан, після нього mvPost програє рух від старого до нового:
+   повзунок у вкладках, data-mv — смуга чи фігура (змінні --mv-w, --mv-t, --mv-f), data-mn — число (перший текст усередині), data-mx — напис чи блок, що м'яко проявляється, коли змінився (data-mxv, якщо порівнювати не текст), зміна сторінки чи вкладки — старе гасне, нове підіймається.
+   Оновлення з бази без дії людини нічого не рухає, крім чисел і смуг, які справді змінилися */
+function dsV(k){return getComputedStyle(document.documentElement).getPropertyValue(k).trim();}
+function dsN(k,d){const n=parseFloat(dsV(k));return isNaN(n)?d:n;}
+const MV={E:dsV('--ds-e')||'cubic-bezier(.22,1,.36,1)',V:['--mv-w','--mv-t','--mv-f'],ON:'[aria-pressed=true],[aria-checked=true],[aria-selected=true]',AT:['aria-pressed','aria-checked','aria-selected'],sg:-9e9,at:-9e9,y:0,off:()=>matchMedia('(prefers-reduced-motion:reduce)').matches};
+const mvAll=q=>[...document.querySelectorAll('#app '+q)].filter(n=>!n.closest('.mv-ghost,.mv-fg'));
+const mvKey=s=>[...s.children].map(b=>([...b.childNodes].find(n=>n.nodeType===3)||b).textContent).join('|');
+const mvScr=()=>[S.tab,S.viewSid,S.viewTicket,S.ukSec,S.wObjSel,S.fg,S.arB,S.clR,S.inspR,!!S.inspW,S.inspA].join('|');
+const MV_N=/[−-]?\d[\d\s\u00a0\u202f]*(,\d+)?/;
+function mvNum(t){const m=MV_N.exec(t||'');return m?+m[0].replace(/[\s\u00a0\u202f]/g,'').replace('−','-').replace(',','.'):null;}
+const mvX=n=>n.dataset.mx==='h'?'h'+[...document.querySelectorAll('#app [data-mx=h]')].indexOf(n):n.dataset.mx;
+const mvTxt=n=>[...n.childNodes].find(c=>c.nodeType===3);
+/* групи «одне з кількох»: [група, вибране]. Стовпчики, рядки діаграм і карта рухаються по-своєму */
+function mvSegs(r){return [...r.querySelectorAll(MV.ON)].filter(b=>{const p=b.parentElement,a=MV.AT.find(x=>b.getAttribute(x)==='true');if(b.closest('.mv-ghost,.pwv-bars,.pwv-map,.pwv-days,.mz-map,.pk-3d')||p.children.length>40)return false;const L=[...p.children].filter(x=>x.hasAttribute(a));return L.length>1&&L.filter(x=>x.getAttribute(a)==='true').length===1&&/flex|grid/.test(getComputedStyle(p).display);}).map(b=>[b.parentElement,b]);}
+/* однакові групи на одному екрані розрізняє порядковий номер */
+function mvIdx(){const N={};return s=>{const k=mvKey(s);return k+'#'+(N[k]=(N[k]||0)+1);};}
+function mvSnap(r){const M={},K=mvIdx();for(const [s,b] of mvSegs(r)){const q=(b.querySelector(':scope>.mv-pill')||b).getBoundingClientRect(),o=s.getBoundingClientRect();M[K(s)]={x:q.left-o.left+s.scrollLeft,y:q.top-o.top,w:q.width,h:q.height};}return M;}
+function mvSlide(r,M){MV.sg=performance.now();const K=mvIdx();for(const [s,b] of mvSegs(r)){const o=M[K(s)];if(!o)continue;const r=b.getBoundingClientRect(),q=s.getBoundingClientRect(),x=o.x-(r.left-q.left+s.scrollLeft),y=o.y-(r.top-q.top);if(!r.width||Math.abs(x)+Math.abs(y)<2)continue;
+    s.querySelectorAll(':scope>*>.mv-pill').forEach(n=>n.remove());s.classList.remove('mv-run');const c=getComputedStyle(b),p=el('i',{class:'mv-pill','aria-hidden':'true',style:'background:'+c.background+';box-shadow:'+c.boxShadow+';border-radius:'+c.borderRadius});s.classList.add('mv-run');b.prepend(p);
+    p.animate([{translate:x+'px '+y+'px',width:o.w+'px',height:o.h+'px'},{translate:'0 0',width:r.width+'px',height:r.height+'px'}],{duration:dsN('--ds-t-sel',360),easing:MV.E}).onfinish=()=>{p.remove();if(!s.querySelector('.mv-pill'))s.classList.remove('mv-run');};}}
+/* перемикач, що не викликає render(): стан до кліку, рух у найближчому кадрі */
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[aria-pressed],[aria-checked],[aria-selected]');if(!b||MV.off())return;const root=()=>document.querySelector('#sheetRoot .sheet')||document.getElementById('app'),M=mvSnap(root()),t=performance.now();requestAnimationFrame(()=>{if(MV.sg<t)mvSlide(root(),M);});},true);
+function mvPre(){const app=document.getElementById('app'),M={y:SC().scrollTop,h:app.offsetHeight,old:[...app.children].filter(n=>!n.matches('.mv-ghost')),seg:{},mv:{},mn:{},mx:{}};if(MV.off())return M;
+  M.seg=mvSnap(app);M.fold=mvFolds();
+  mvAll('[data-mv]').forEach(n=>{const c=getComputedStyle(n);M.mv[n.dataset.mv]=[...MV.V.map(v=>c.getPropertyValue(v)),c.fillOpacity];});
+  mvAll('[data-mx]').forEach(n=>{M.mx[mvX(n)]=n.dataset.mxv||n.textContent;});
+  mvAll('[data-mn]').forEach(n=>{const t=mvTxt(n);M.mn[n.dataset.mn]=n._mv!=null?n._mv:t?mvNum(t.data):null;});return M;}
+function mvCount(n,a){const x=mvTxt(n),t=x&&x.data,m=MV_N.exec(t||''),b=mvNum(t);if(a==null||b==null||a===b)return;const s=m[0].trimEnd(),d=m[1]?m[1].length-1:0,i=m.index,t0=performance.now();
+  const f=()=>{if(!n.isConnected)return;const p=Math.min(1,(performance.now()-t0)/450);if(p===1){x.data=t;n._mv=null;return;}n._mv=a+(b-a)*(1-Math.pow(1-p,4));x.data=t.slice(0,i)+n._mv.toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−')+t.slice(i+s.length);requestAnimationFrame(f);};f();}
+/* блоки з'являються один за одним; run — скільки мс появи вже минуло, якщо база оновилась посеред неї */
+function mvIn(L,ms,y,run){const H=innerHeight;let i=0;for(const n of L){const r=n.getBoundingClientRect();if(!r.height||r.top>H||r.bottom<0)continue;
+  n.animate([{opacity:0,...(y?{translate:'0 '+y+'px'}:{})},{opacity:1,...(y?{translate:'0 0'}:{})}],{duration:ms,delay:60+Math.min(i++,5)*35,easing:MV.E,fill:'backwards'}).currentTime=run;}}
+/* старий вміст гасне там, де його бачили; dy — наскільки з того часу зсунулась прокрутка */
+function mvGhost(L,top){const app=document.getElementById('app');L=L.filter(n=>!n.isConnected);if(!L.length||app.style.transform)return;const g=el('div',{class:'mv-ghost','aria-hidden':'true',inert:true,style:'top:'+top+'px'},L);app.append(g);
+  g.animate([{opacity:1},{opacity:0}],{duration:120,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=()=>g.remove();}
+/* коротший вміст не смикає сторінку: стара висота тримається, доки рух не завершився, а прокрутка доїжджає сама */
+function mvHold(M){const app=document.getElementById('app'),sc=SC();clearTimeout(MV.hT);app.style.minHeight='';const short=app.offsetHeight<M.h,max=sc.scrollHeight-sc.clientHeight;if(short)app.style.minHeight=M.h+'px';if(sc.scrollTop!==M.y)sc.scrollTop=M.y;
+  if(short){if(M.y>max+1)sc.scrollTo({top:max,behavior:MV.off()?'auto':'smooth'});MV.hT=setTimeout(()=>{app.style.minHeight='';},620);}}
+function mvPost(M){const app=document.getElementById('app'),sc=SC(),now=performance.now(),scr=mvScr(),tb=document.querySelector('#app>:not(.mv-ghost) .pw-tabs>[aria-pressed=true]'),sub=tb?tb.dataset.k:'',page=MV.scr!=null&&MV.scr!==scr,tab=!page&&!!MV.sub&&!!sub&&MV.sub!==sub,was=MV.y;MV.scr=scr;MV.sub=sub;MV.y=M.y;
+  if(S.tab==='chat'&&page){clearTimeout(MV.hT);app.style.minHeight='';}
+  if(S.tab==='chat')return page&&!MV.off()?mvIn([...app.children],200,0,0):null;
+  const head=()=>[...app.children].findIndex(n=>n.matches('.pw-tabs')||n.querySelector('.pw-tabs'));
+  if(page)clearTimeout(MV.hT),app.style.minHeight='';else mvHold(M);
+  if(MV.off())return;
+  if(page){MV.at=now;MV.k=0;mvGhost(M.old,M.y-was);}
+  if(tab){MV.at=now;MV.k=1;const i=head(),k=M.old.findIndex(n=>n.matches('.pw-tabs')||n.querySelector('.pw-tabs'));if(i>=0&&k>=0){const h=app.children[i],a=app.getBoundingClientRect().top;mvGhost(M.old.slice(k+1),h.getBoundingClientRect().bottom-a+parseFloat(getComputedStyle(app).rowGap||0)+M.y-was);}}
+  const run=now-MV.at;if(run<500){const all=[...app.children].filter(n=>!n.matches('.mv-ghost')).flatMap((n,i)=>MV.k&&i<=head()?[]:n.matches('.pwv-w')?[...n.firstChild.children]:[n]);mvIn(all,MV.k?280:340,MV.k?8:10,run);}
+  mvSlide(app,M.seg);if(!page&&!tab)mvFold(M.fold);
+  mvAll('[data-mv]').forEach(n=>{const c=getComputedStyle(n),o=M.mv[n.dataset.mv]||(run<500?null:['0%','0%','0',c.fillOpacity]),k=[...MV.V,'fillOpacity'],e=[...MV.V.map(v=>c.getPropertyValue(v)),c.fillOpacity],A={},B={};if(!o)return;k.forEach((v,i)=>{if(o[i]!==e[i]){A[v]=o[i];B[v]=e[i];}});if(Object.keys(A).length)n.animate([A,B],{duration:450,easing:MV.E});});
+  mvAll('[data-mn]').forEach(n=>mvCount(n,M.mn[n.dataset.mn]));
+  if(run>=500)mvAll('[data-mx]').forEach(n=>{const o=M.mx[mvX(n)];if(o!=null&&o!==(n.dataset.mxv||n.textContent))n.animate([{opacity:0},{opacity:1}],{duration:280,easing:MV.E});});}
+/* розкриття блоків: [aria-expanded] і summary. Блок росте вниз, решта сторінки їде за ним; натиснута шапка відпускається плавно, а не стрибком після перебудови екрана */
+const MV_F={h:null,t:0,run:{}};
+addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('[aria-expanded]');if(h){MV_F.h=h;MV_F.t=performance.now();}},true);
+function mvFolds(){const N={};return mvAll('[aria-expanded]').map(h=>{const t=h.textContent.trim()||h.parentElement.textContent.trim(),k=t+'#'+(N[t]=(N[t]||0)+1),row=h.closest('.cl-gr')||h,P=row.parentElement,B=[],W=row.nextElementSibling&&row.nextElementSibling.matches('.mv-fw')?row.nextElementSibling:null;
+  if(W)B.push(...W.children);else for(let n=row.nextElementSibling;n&&!n.matches('[aria-expanded]')&&!n.querySelector('[aria-expanded]');n=n.nextElementSibling)B.push(n);
+  return {k,h,row,P,on:h.getAttribute('aria-expanded')==='true',B:B.filter(x=>!x.matches('.mv-fg')),G:B.filter(x=>x.matches('.mv-fg')),H:P.offsetHeight,w:W?W.offsetHeight:null,s:getComputedStyle(h).scale,list:[...P.children].some(n=>n!==row&&!B.includes(n)&&n!==W&&(n.matches('[aria-expanded]')||n.querySelector('[aria-expanded]')))};});}
+function mvGrow(E,a,b,gap,D,e){const c='inset(-40px -40px 0)';return E.animate([{height:a+'px',clipPath:c,...(gap?{marginTop:a?0:-gap+'px'}:{})},{height:b+'px',clipPath:c,...(gap?{marginTop:b?0:-gap+'px'}:{})}],{duration:D||dsN('--ds-t-fold',460),easing:e||dsV('--ds-e-fold')||MV.E,fill:'forwards'});}
+/* рухаємо, коли шапку справді натиснули; якщо посеред руху екран оновився з бази, рух триває з того самого місця */
+function mvFold(O){const M={},L=mvFolds(),now=performance.now(),T=dsN('--ds-t-fold',460),E=dsV('--ds-e-fold')||MV.E;O.forEach(o=>M[o.k]=o);const hit=now-MV_F.t<400&&L.some(n=>M[n.k]&&M[n.k].h===MV_F.h&&M[n.k].on!==n.on);
+ for(const n of L){const o=M[n.k];if(!o)continue;const ch=o.on!==n.on,D=ch?T:T-(now-(MV_F.run[n.k]||-9e9));if(ch?!hit:D<40)continue;
+  if(ch){MV_F.run[n.k]=now;if(o.s!=='none')n.h.animate([{scale:o.s},{scale:'1'}],{duration:D,easing:MV.E});
+    const v=n.h.querySelector('.cl-bhv svg,.wst-chev svg'),w=v||(n.h.matches('.dk-tg,.cl-gtg')?n.h.querySelector('svg'):null);if(w)w.animate([{rotate:v?(n.on?'-90deg':'90deg'):'180deg'},{rotate:'0deg'}],{duration:D,easing:E});}
+  const B=n.on?n.B:ch?o.B:o.G;if(!B.length)continue;if(!n.on)B.forEach(x=>{x.classList.add('mv-fg');x.inert=true;x.setAttribute('aria-hidden','true');});
+  if(ch||!n.on)B.forEach(x=>x.animate([{opacity:n.on?0:ch?1:.4},{opacity:n.on?1:0}],{duration:n.on?D:D*.6,easing:n.on?MV.E:dsV('--ds-e-in')||'ease-in',fill:'both'}).onfinish=e=>{if(n.on)e.target.cancel();});
+  if(!n.list){if(!n.on)n.P.append(...B);const a=mvGrow(n.P,o.H,n.H,0,D,ch?E:MV.E);a.onfinish=()=>{if(!n.on)B.forEach(x=>x.remove());a.cancel();};}
+  else{const x=el('div',{class:'mv-fw'});n.row.after(x);x.append(...B);const h=x.offsetHeight,a=mvGrow(x,o.w!=null?o.w:n.on?0:h,n.on?h:0,parseFloat(getComputedStyle(n.P).rowGap)||0,D,ch?E:MV.E);
+    a.onfinish=()=>{const f=document.activeElement,k=x.contains(f);n.on&&x.isConnected?x.replaceWith(...B):x.remove();if(k&&f.isConnected)f.focus({preventScroll:true});};}}}
+addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('summary'),d=s&&s.parentElement;if(!d||MV.off()||e.defaultPrevented)return;const a=d.offsetHeight;if(d._f){d._f.onfinish=null;d._f.cancel();d._f=null;}
+  if(d.open&&!d._x){e.preventDefault();d.open=false;const b=d.offsetHeight;d.open=true;d._x=1;d._f=mvGrow(d,a,b);d._f.onfinish=()=>{d.open=false;d._x=0;d._f.cancel();d._f=null;};}
+  else{if(d._x){e.preventDefault();d._x=0;}requestAnimationFrame(()=>{d._f=mvGrow(d,a,d.offsetHeight);d._f.onfinish=()=>{d._f.cancel();d._f=null;};});}});
+document.getElementById('scroller').addEventListener('scroll',()=>{MV.y=SC().scrollTop;document.body.classList.toggle('scrolled',MV.y>300);},{passive:true});
+function animIn(dir){const a=document.getElementById('app');a.style.transition='';a.style.transform='';a.style.opacity='';
   const t=document.getElementById('pageTitle');t.classList.remove('tfade');void t.offsetWidth;t.classList.add('tfade');}
 function go(id,opt){if(id==='uk'&&S.tab==='uk'&&(S.ukSec||S.fg)){closeMenu();S.hist=S.hist.filter(h=>h.tab!=='uk');S.ukSec=null;S.wObjSel=null;S.fg=null;S.arB=null;S.inspW=null;S.inspR=null;S.inspA=false;S.inspDone=null;SC().scrollTop=0;render();animIn(-1);return;}
   if(id==='chat'&&S.tab==='chat'&&S.room&&!WIDE2.matches){closeMenu();S.hist=S.hist.filter(h=>h.tab!=='chat');S.room=null;SC().scrollTop=0;render();animIn(-1);return;}

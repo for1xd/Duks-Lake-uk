@@ -55,7 +55,7 @@ function viewSos(){if(S.tab==='sos'){const t=Date.now();setTimeout(()=>{try{loca
     el('button',{type:'button',class:'dz-chip','aria-pressed':String(per==='all'),onclick:()=>{S.sosPer='all';render();}},'Усі за весь час'),
     [['w:'+wk0,'Цей тиждень · '+wLbl(wk0)],['w:'+wk1,'Минулий тиждень · '+wLbl(wk1)]].map(([k,l])=>el('button',{type:'button',class:'dz-chip','aria-pressed':String(per===k),onclick:()=>{S.sosPer=k;render();}},l)),
     pers.map(k=>el('button',{type:'button',class:'dz-chip','aria-pressed':String(per===k),onclick:()=>{S.sosPer=k;render();}},perLabel(k)+(k===curP?' · поточний':'')))),
-    el('button',{class:'btn sm sos-rep',type:'button',onclick:()=>sosExportRep(pLbl,pL,solved)},svg('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>'),' Сформувати звіт')));
+    el('button',{class:'btn ghost sm sos-rep',type:'button',onclick:()=>sosExportRep(pLbl,pL,solved)},svg('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>'),' Сформувати звіт')));
   const sel=S.sosCat||'';
   out.push(el('div',{class:'sos-grid'},SOS_CAT.map(c=>{const n=op.filter(x=>x.cat===c.id).length;const all=L.filter(x=>x.cat===c.id).length;const cr=op.some(x=>x.cat===c.id&&x.sev==='crit');
     return el('button',{type:'button',class:'sos-t'+(sel===c.id?' on':'')+(cr?' cr':''),style:'--cc:'+c.c,onclick:()=>{S.sosCat=sel===c.id?'':c.id;render();setTimeout(()=>{const t=document.querySelector('.sos-list-h');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},50);}},

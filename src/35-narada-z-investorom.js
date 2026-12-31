@@ -37,7 +37,7 @@ function mtDebtCards(d,pdf){const e=d.eq;const mon=perLabel(d.per).toLowerCase()
     c('Нараховано поточного місяця',uah(e.month,true)+' ₴','',el('small',{text:'за '+mon})),
     c('Нараховано всього',uah(e.charged,true)+' ₴','',el('small',{text:'початок періоду + місяць'})),
     c('Сплачено',uah(e.paid,true)+' ₴','',el('div',{class:'w-prog dz5-bar'},el('i',{style:'width:'+Math.min(100,pct)+'%'})),el('small',{text:pct+'% зібрано'})),
-    c('Дебіторська заборгованість',uah(e.debt,true)+' ₴','acc',el('small',{text:e.debtors+' '+plural(e.debtors,'боржник','боржники','боржників')+' · прострочено '+uah(e.overdue,true)+' ₴'}),e.over>0.004?el('small',{text:'переплата: '+uah(e.over,true)+' ₴'}):null));}
+    c('Дебіторська заборгованість',uah(e.debt,true)+' ₴','acc',el('small',{text:e.debtors+' '+plural(e.debtors,'боржник','боржники','боржників')+' · прострочено '+(uah(e.overdue,true)+' ₴').replace(/ /g,'\u00a0')}),e.over>0.004?el('small',{text:'переплата: '+uah(e.over,true)+' ₴'}):null));}
 function mtWater(p){if(!p||!S.wPerD[p])return null;const objs=(S.wObj||[]).map(o=>{const x=wStats(p,o.id);return {n:o.name||o.id,v:x.actual,f:x.filled,t:x.total};});
   const f=objs.reduce((a,o)=>a+o.f,0),t=objs.reduce((a,o)=>a+o.t,0);const total=objs.reduce((a,o)=>a+(o.v||0),0);const mains=(S.wObj||[]).reduce((a,o)=>a+wStats(p,o.id).main,0);
   const bill=S.wPerD[p].bill,uahB=S.wPerD[p].billUah;const ok=bill!=null&&+bill>0;const got=ok?Math.min(total,+bill):null;const loss=ok?+bill-total:null;
@@ -69,6 +69,7 @@ function mtData(per){const prev=perShift(per,-1);const dzP=dzPers(),wsP=wsPers()
   D.wastePrev=D.waste?mtWaste(mtPick(wsP,perShift(D.waste.per,-1))):null;if(D.wastePrev&&D.wastePrev.per===D.waste.per)D.wastePrev=null;
   D.waterPrev=D.water?mtWater(mtPick(wP,perShift(D.water.per,-1))):null;if(D.waterPrev&&D.waterPrev.per===D.water.per)D.waterPrev=null;
   return D;}
+const MT_IC={'✅':'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>','🚨':'<path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>','⚠️':'<path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>','🗑':'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>','💧':'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>','⚖️':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','🧴':'<path d="m4 8 8-4 8 4v8l-8 4-8-4z"/><path d="m4 8 8 4 8-4M12 12v8"/>','🅿️':'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 17V8h3a2.5 2.5 0 0 1 0 5h-3"/>','🛠':'<path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L4 17l3 3 5.5-5.5a4 4 0 0 0 5.2-5.2L15 12l-3-3z"/>'};
 function mtHighlights(D){const H=mtHi0(D);if(D.pm&&D.pm.n)H.push(['🛠','Проведено '+D.pm.n+' '+plural(D.pm.n,'планове ТО','планові ТО','планових ТО')+(D.pm.fail?', з них '+D.pm.fail+' неуспішн.':' — усі успішні')+(D.pm.over.length?'; прострочено зараз: '+D.pm.over.length:'')+'.']);return H;}
 function mtHi0(D){const H=[];const mo=mtMonLow(D.per);
   if(D.sos.L.length)H.push(['🚨','За '+mo+' зафіксовано '+D.sos.L.length+' '+plural(D.sos.L.length,'екстрену ситуацію','екстрені ситуації','екстрених ситуацій')+', вирішено за місяць '+D.sos.solved+(D.sos.open?'; ще відкрито '+D.sos.open:'')+'.']);
@@ -80,7 +81,7 @@ function mtHi0(D){const H=[];const mo=mtMonLow(D.per);
   if(D.debt&&D.debt.over>0)H.push(['⚖️','Критична дебіторська заборгованість (понад 30 днів або старий борг) — '+uah(D.debt.over,true)+' ₴.']);
   if(D.cons&&(D.cons.outs||D.cons.low.length))H.push(['🧴','Витратні матеріали: '+D.cons.outs+' '+plural(D.cons.outs,'видача','видачі','видач')+' за місяць'+(D.cons.top[0]?', найчастіше — '+D.cons.top[0].n:'')+(D.cons.low.length?'; закінчуються: '+D.cons.low.slice(0,3).map(x=>x.name).join(', '):'')+'.']);
   if(D.park)H.push(['🅿️','Паркінг заповнений на '+Math.round(D.park.occ)+'%: '+D.park.c.busy+' в оренді, '+D.park.c.free+' вільних.']);
-  if(D.inv&&D.inv.fix.length)H.push(['🛠','Інвентар: '+D.inv.n+' позицій, '+D.inv.fix.length+' потребують ремонту.']);
+  if(D.inv&&D.inv.fix.length)H.push(['🛠','Інвентар: '+D.inv.n+' '+plural(D.inv.n,'позиція','позиції','позицій')+', '+D.inv.fix.length+' '+plural(D.inv.fix.length,'потребує','потребують','потребують')+' ремонту.']);
   return H;}
 
 /* Shared small builders (screen + PDF) */
@@ -111,20 +112,18 @@ function mtWho(id){const s=staffById(id);return s?s.name:'—';}
 /* Screen */
 function viewMeet(){if(!canMeet())return [el('div',{class:'card empty'},el('p',{class:'muted',text:'Розділ доступний директору, менеджерам і Dev.'}))];
   const per=S.mtPer||ymd(new Date()).slice(0,7);const D=mtData(per);const tab=S.mtTab||'sum';const out=[];
-  out.push(el('section',{class:'mt-hero'},
-    el('div',{class:'mt-hl'},el('span',{class:'eyebrow',text:'Звіт для інвестора'}),el('h2',{text:'Нарада з інвестором'}),el('p',{text:'Облік, екстрені ситуації та планове ТО за місяць — одним екраном і у PDF.'})),
-    el('div',{class:'mt-hc'},
-      el('div',{class:'mt-mon'},el('button',{type:'button','aria-label':'Попередній місяць',onclick:()=>{S.mtPer=perShift(per,-1);render();}},svg('<path d="m15 6-6 6 6 6"/>')),
-        el('b',{text:perLabel(per)}),el('button',{type:'button','aria-label':'Наступний місяць',disabled:per>=ymd(new Date()).slice(0,7)?true:null,onclick:()=>{S.mtPer=perShift(per,1);render();}},svg('<path d="m9 6 6 6-6 6"/>'))),
-      el('button',{type:'button',class:'btn mt-own',onclick:()=>mtBuilder(per)},svg('<path d="M4 6h10M4 12h16M4 18h7"/><path d="m15 16 2 2 4-4"/>'),' Скласти звіт'),
-      el('button',{type:'button',class:'btn mt-pdf',onclick:e=>mtPdf(per,e.currentTarget)},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),' Повний PDF'))));
+  const now=ymd(new Date()).slice(0,7),step=n=>()=>{S.mtPer=perShift(per,n);render();};
+  out.push(Shapka({t:perLabel(per),k:'mt',prev:{go:step(-1)},next:{off:per>=now,go:step(1)},st:{t:'Звіт для інвестора'},sub:'облік, екстрені ситуації та планове ТО',
+    main:{t:'Повний PDF',ic:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',go:e=>mtPdf(per,e.currentTarget)},
+    acts:[el('button',{type:'button',class:'btn ghost sm',onclick:()=>mtBuilder(per)},svg('<path d="M4 6h10M4 12h16M4 18h7"/><path d="m15 16 2 2 4-4"/>'),' Скласти звіт')],
+    row:shTabs({k:'mtt-',label:'Розділи звіту',sel:tab,go:k=>{S.mtTab=k;render();},L:[['sum','Огляд'],['obl','Облік'],['sos','Екстрені ситуації'],...(D.pm?[['pm','Планове ТО']]:[])]})}));
   out.push(el('div',{class:'card mt-doc'},rpMeta(per),canAdmin()?el('button',{type:'button',class:'btn ghost sm',onclick:dirEdit},'Змінити керівника'):null));
-  out.push(el('div',{class:'seg full mt-seg'},[['sum','Огляд'],['obl','Облік'],['sos','Екстрені ситуації'],...(D.pm?[['pm','Планове ТО']]:[])].map(([k,l])=>el('button',{type:'button','aria-pressed':String(tab===k),onclick:()=>{S.mtTab=k;render();}},l))));
+
   if(tab==='sum'){out.push(el('div',{class:'mt-kg'},mtKpis(D)));
-    out.push(el('div',{class:'card mt-card'},el('h3',{text:'Головне за '+mtMonLow(per)}),el('ul',{class:'mt-hi'},mtHighlights(D).map(([e,t])=>el('li',{},el('span',{class:'mt-he',text:e}),el('span',{text:t}))))));
+    out.push(el('div',{class:'card mt-card'},el('h2',{text:'Головне за '+mtMonLow(per)}),el('ul',{class:'mt-hi'},mtHighlights(D).map(([e,t])=>el('li',{},el('span',{class:'mt-he','aria-hidden':'true'},MT_IC[e]?svg(MT_IC[e]):e),el('span',{text:t}))))));
     out.push(el('div',{class:'mt-2'},
-      el('div',{class:'card mt-card'},el('h3',{text:'Екстрені ситуації за категоріями'}),D.sos.L.length?mtBars(D.sos.cats.filter(c=>c.v).sort((a,b)=>b.v-a.v),v=>String(v)):el('p',{class:'muted',text:'Ситуацій за місяць не було.'})),
-      el('div',{class:'card mt-card'},el('h3',{text:'Дебіторська заборгованість за типом платежу'}),D.debt?mtBars(D.debt.by,v=>uah(v,true)+' ₴'):el('p',{class:'muted',text:'Немає даних дебіторки.'}))));}
+      el('div',{class:'card mt-card'},el('h2',{text:'Екстрені ситуації за категоріями'}),D.sos.L.length?mtBars(D.sos.cats.filter(c=>c.v).sort((a,b)=>b.v-a.v),v=>String(v)):el('p',{class:'muted',text:'Ситуацій за місяць не було.'})),
+      el('div',{class:'card mt-card'},el('h2',{text:'Дебіторська заборгованість за типом платежу'}),D.debt?mtBars(D.debt.by,v=>uah(v,true)+' ₴'):el('p',{class:'muted',text:'Немає даних дебіторки.'}))));}
   if(tab==='obl')out.push(...mtOblScreen(D));
   if(tab==='sos')out.push(...mtSosScreen(D));
   if(tab==='pm')out.push(...mtPmScreen(D));
@@ -169,9 +168,9 @@ function mtConsBody(c,pdf){const head=pdf?(()=>{const u=UKS.res;return el('div',
       el('div',{},el('h4',{text:'Кому видавали'}),mtBars(c.staff.slice(0,5),v=>v+' '+plural(v,'раз','рази','разів')))):el('p',{class:pdf?'rp-mut':'muted small',text:'Видач за місяць не було.'})];}
 function mtSosScreen(D){const s=D.sos;const o=[];
   o.push(el('div',{class:'mt-kg four'},mtKpi('Усього за місяць',String(s.L.length),'минулого місяця: '+D.sosPrev.L.length),mtKpi('Вирішено за місяць',String(s.solved),'успішно закрито'),mtKpi('Критичні',String(s.crit),null,s.crit?'warn':''),mtKpi('Ще відкрито',String(s.open),s.carry.length?'+ '+s.carry.length+' з минулих місяців':null,s.open?'warn':'')));
-  o.push(el('div',{class:'mt-2'},el('div',{class:'card mt-card'},el('h3',{text:'За категоріями'}),mtBars(s.cats,v=>String(v))),
-    el('div',{class:'card mt-card'},el('h3',{text:'За терміновістю'}),mtStack(s.sev),s.carry.length?el('p',{class:'muted small',style:'margin:12px 0 0',text:'Ще '+s.carry.length+' '+plural(s.carry.length,'ситуація перейшла','ситуації перейшли','ситуацій перейшли')+' з попередніх місяців.'}):null)));
-  o.push(el('div',{class:'card mt-card'},el('h3',{text:'Розпис ситуацій'}),s.L.length?el('div',{class:'mt-tl'},s.L.map(x=>{const c=sosCat(x.cat);
+  o.push(el('div',{class:'mt-2'},el('div',{class:'card mt-card'},el('h2',{text:'За категоріями'}),mtBars(s.cats,v=>String(v))),
+    el('div',{class:'card mt-card'},el('h2',{text:'За терміновістю'}),mtStack(s.sev),s.carry.length?el('p',{class:'muted small',style:'margin:12px 0 0',text:'Ще '+s.carry.length+' '+plural(s.carry.length,'ситуація перейшла','ситуації перейшли','ситуацій перейшли')+' з попередніх місяців.'}):null)));
+  o.push(el('div',{class:'card mt-card'},el('h2',{text:'Розпис ситуацій'}),s.L.length?el('div',{class:'mt-tl'},s.L.map(x=>{const c=sosCat(x.cat);
     return el('button',{type:'button',class:'mt-ti',style:'--cc:'+c.c,onclick:()=>sosDetail(x.id)},el('span',{class:'mt-td',text:mtDT(sosT(x))}),el('span',{class:'mt-tc'},svg(c.ic)),
       el('span',{class:'mt-tm'},el('b',{text:x.title}),el('small',{text:[c.n,x.bld?'Буд. '+x.bld:'',x.place].filter(Boolean).join(' · ')}),el('span',{class:'mt-tp'},mtSevPill(x),mtStPill(x))));})):
     el('p',{class:'muted',text:'За '+mtMonLow(D.per)+' екстрених ситуацій не було.'})));
@@ -198,7 +197,7 @@ function mtBuilder(per){let O;try{O=JSON.parse(localStorage.getItem('dl.mtOpt')|
       el('button',{type:'button',class:'rb-all',onclick:()=>{const on=!l.every(([k])=>O[k]||has[k]===false);l.forEach(([k])=>{if(has[k]!==false)O[k]=on;});grid.querySelectorAll('.rb-o').forEach(b=>b.setAttribute('aria-pressed',String(!!O[b.dataset.k])));upd();}},'усі')),
     el('div',{class:'rb-l'},l.map(opt)))));
   const ttl=el('input',{type:'text',placeholder:'Нарада з інвестором',maxlength:'60'});const note=el('textarea',{rows:'3',placeholder:'Наприклад: план робіт на листопад, на що звернути увагу…',maxlength:'800'});
-  const go=el('button',{type:'button',class:'btn mt-pdf',onclick:async()=>{O.title=ttl.value.trim();O.note=note.value.trim();const save={...O};delete save.note;delete save.title;try{localStorage.setItem('dl.mtOpt',JSON.stringify(save));}catch(e){}closeSheet();await mtPdf(P,null,O);}},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),' Сформувати PDF');
+  const go=el('button',{type:'button',class:'btn',onclick:async()=>{O.title=ttl.value.trim();O.note=note.value.trim();const save={...O};delete save.note;delete save.title;try{localStorage.setItem('dl.mtOpt',JSON.stringify(save));}catch(e){}closeSheet();await mtPdf(P,null,O);}},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),' Сформувати PDF');
   openSheet(el('div',{class:'notes-head'},el('span',{class:'nh-ic',text:'🧩'}),el('div',{},el('h2',{style:'margin:0',text:'Скласти звіт'}),el('span',{class:'muted small',text:'Виберіть, що потрапить у PDF · '+perLabel(P)}))),
     grid,el('label',{class:'rb-f'},el('span',{class:'t-lbl',text:'Назва звіту'}),ttl),el('label',{class:'rb-f'},el('span',{class:'t-lbl',text:'Коментар на першій сторінці (необов’язково)'}),note),
     el('div',{class:'rb-foot'},el('span',{class:'muted small'},'У звіті: ',cnt),go),el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));upd();}

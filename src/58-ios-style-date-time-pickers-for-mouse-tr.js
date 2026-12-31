@@ -76,7 +76,7 @@ function whenPicker(d,tm,rm){const today=ymd(new Date());
     sum);
   setTimeout(sync,0);return node;}
 function newTask(pre){pre=pre||{};const zl=(pre.zones||(pre.zone?[pre.zone]:[])).filter(Boolean);const zq=zl.length===1&&mzById(zl[0]);const isZ=zl.length>0;
-  const t=el('input',{id:'tTitle',placeholder:isZ?'напр. «Покосити газон»':'Напр.: Замінити пакети в урнах біля входу',maxlength:'140'});if(pre.title)t.value=pre.title;
+  const t=el('input',{id:'tTitle',placeholder:isZ?'напр. «Покосити газон»':'Напр.: замінити пакети',maxlength:'140'});if(pre.title)t.value=pre.title;
   const picked=new Set();const z0=isZ&&mzGet(zl[0]);if(isZ&&z0&&z0.defaultAssigneeId)picked.add(z0.defaultAssigneeId);
   let who;const prio={v:'normal'},rep={v:'none',days:new Set()};
   const TPL=['Покосити газон','Прибрати листя','Полити','Обрізати кущі','Прибрати сміття','Помити плитку','Розчистити сніг','Посипати проти ожеледиці'];

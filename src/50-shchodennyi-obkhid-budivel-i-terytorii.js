@@ -449,7 +449,7 @@ const INSP_CELL={ok:['✓','погоджено'],sub:['●','на перевір
 function inspCoverage(){const mode=S.inspCm||'week',off=S.inspCo||0;const days=inspCovDays(mode,off);const W=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
   const lbl=mode==='month'?perLabel(ymd(days[0]).slice(0,7)):dm(ymd(days[0]))+' – '+dm(ymd(days[6]));
   const out=[el('div',{class:'ip-fl cov'},el('div',{class:'seg ip-per'},[['week','Тиждень'],['month','Місяць']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(mode===k),onclick:()=>{S.inspCm=k;S.inspCo=0;render();}},l))),
-    el('div',{class:'row',style:'gap:6px'},el('button',{class:'iconbtn sm',type:'button','aria-label':'Попередній період',onclick:()=>{S.inspCo=off-1;render();}},svg('<path d="M15 5l-7 7 7 7"/>')),el('b',{class:'ip-clb',text:lbl}),
+    el('div',{class:'shp-per shx-p'},el('button',{class:'iconbtn sm',type:'button','aria-label':'Попередній період',onclick:()=>{S.inspCo=off-1;render();}},svg('<path d="M15 5l-7 7 7 7"/>')),el('b',{class:'ip-clb',text:lbl}),
       el('button',{class:'iconbtn sm',type:'button','aria-label':'Наступний період',disabled:off>=0?true:null,onclick:()=>{S.inspCo=off+1;render();}},svg('<path d="m9 5 7 7-7 7"/>'))))];
   const t=ymd(new Date());
   const tb=el('table',{class:'ip-mx'+(mode==='month'?' mon':'')},el('colgroup',{},el('col',{class:'c-nm'}),days.map(()=>el('col',{class:'c-d'}))),el('thead',{},el('tr',{},el('th',{class:'nm',scope:'col',text:'Будівля'}),days.map(d=>el('th',{scope:'col',class:(ymd(d)===t?'now':'')+((d.getDay()+6)%7>4?' we':'')},el('span',{text:W[(d.getDay()+6)%7]}),el('b',{text:pad(d.getDate())}))))),
