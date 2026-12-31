@@ -37,7 +37,7 @@ function mtDebtCards(d,pdf){const e=d.eq;const mon=perLabel(d.per).toLowerCase()
     c('Нараховано поточного місяця',uah(e.month,true)+' ₴','',el('small',{text:'за '+mon})),
     c('Нараховано всього',uah(e.charged,true)+' ₴','',el('small',{text:'початок періоду + місяць'})),
     c('Сплачено',uah(e.paid,true)+' ₴','',el('div',{class:'w-prog dz5-bar'},el('i',{style:'width:'+Math.min(100,pct)+'%'})),el('small',{text:pct+'% зібрано'})),
-    c('Дебіторська заборгованість',uah(e.debt,true)+' ₴','acc',el('small',{text:e.debtors+' '+plural(e.debtors,'боржник','боржники','боржників')+' · прострочено '+uah(e.overdue,true)+' ₴'}),e.over>0.004?el('small',{text:'переплата: '+uah(e.over,true)+' ₴'}):null));}
+    c('Дебіторська заборгованість',uah(e.debt,true)+' ₴','acc',el('small',{text:e.debtors+' '+plural(e.debtors,'боржник','боржники','боржників')+' · прострочено '+(uah(e.overdue,true)+' ₴').replace(/ /g,'\u00a0')}),e.over>0.004?el('small',{text:'переплата: '+uah(e.over,true)+' ₴'}):null));}
 function mtWater(p){if(!p||!S.wPerD[p])return null;const objs=(S.wObj||[]).map(o=>{const x=wStats(p,o.id);return {n:o.name||o.id,v:x.actual,f:x.filled,t:x.total};});
   const f=objs.reduce((a,o)=>a+o.f,0),t=objs.reduce((a,o)=>a+o.t,0);const total=objs.reduce((a,o)=>a+(o.v||0),0);const mains=(S.wObj||[]).reduce((a,o)=>a+wStats(p,o.id).main,0);
   const bill=S.wPerD[p].bill,uahB=S.wPerD[p].billUah;const ok=bill!=null&&+bill>0;const got=ok?Math.min(total,+bill):null;const loss=ok?+bill-total:null;

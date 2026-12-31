@@ -4659,7 +4659,7 @@ html.gg:has(.pwv) header.top{background:var(--ds-well)!important;box-shadow:0 -2
 @media (min-width:900px){
   html.gg.gg.gg body nav.tabs button.nb:not([aria-current=page]):hover{background:var(--ds-quiet-h)!important;border-radius:var(--ds-r-ctl)!important}
   html.gg .sos-per{display:grid;grid-template-columns:1fr auto;align-items:end}html.gg .sos-per>:not(.sos-perl,.sos-rep){grid-column:1/-1}html.gg .sos-per .sos-rep{align-self:end;margin:0}html.gg .sos-perl{flex-wrap:wrap;overflow:visible}
-  html.gg.gg :is(#app>.res-seg,.shp-row .shp-seg,.shp-row .seg.full,.shp-row [role=tablist]){display:inline-flex;width:max-content;max-width:100%}html.gg.gg :is(#app>.res-seg,.shp-row .seg.full,.shp-row [role=tablist])>button{flex:none;padding-inline:24px}
+  html.gg.gg :is(#app>.res-seg,#app>.seg.full,.shp-row .shp-seg,.shp-row .seg.full,.shp-row [role=tablist]){display:inline-flex;width:max-content;max-width:100%}html.gg.gg :is(#app>.res-seg,#app>.seg.full,.shp-row .seg.full,.shp-row [role=tablist])>button{flex:none;padding-inline:24px}
   html.gg :is(.cs-bar,.mt-doc) .btn{min-height:44px}
 }
 @media (max-width:899px){.cs-bar>.cs-iss{display:inline-flex}.cs-fabw{display:none}}
@@ -4689,7 +4689,7 @@ html.gg .qchips{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000
   html.gg .side-me .t b,html.gg .nc-t small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   html.gg nav.tabs .in{padding-bottom:24px;-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}}
 @media (min-width:900px){html.gg nav.tabs .in{gap:2px!important}html.gg .notes-chip{padding-block:9px!important;flex:none}
-  html.gg.gg.gg :is(#app>.res-seg,.shp-row .seg,.shp-row [role=tablist])>button{padding-inline:18px!important}}
+  html.gg.gg.gg :is(#app>.res-seg,#app>.seg.full,.shp-row .seg,.shp-row [role=tablist])>button{padding-inline:18px!important}}
 /* PDF: заголовки таблиць білі на бірюзовому (спільне правило для th робило їх темними) */
 html.gg.gg .rp-page .rp-t th{color:#fff!important;font-size:9.5px!important;letter-spacing:.02em!important;text-transform:none}
 </style>
@@ -6999,7 +6999,7 @@ function dzEquation(per,rows){const loading=!S.dzLoaded;
     card('','b','Нараховано поточного місяця',month,null,'Нараховано поточного місяця: '+full(month),el('small',{text:'за '+mon})),op('=','o2'),
     card('','c','Нараховано всього',charged,null,'Нараховано всього: '+full(charged),el('small',{text:'початок періоду + місяць'})),op('−','o3'),
     card('','d','Сплачено',paid,null,'Сплачено: '+full(paid)+', зібрано '+Math.round(rate*100)+'%',el('div',{class:'dz-rate'},el('div',{class:'w-prog'},el('i',{style:'width:'+Math.round(Math.min(1,rate)*100)+'%;background:linear-gradient(90deg,#1baf7a,#0ca30c)'})),el('small',{text:Math.round(rate*100)+'% зібрано'}))),op('→','o4'),
-    card('res','r','Дебіторська заборгованість',debt,null,'Дебіторська заборгованість на кінець: '+full(debt)+', боржників '+debtors+(over?', переплата '+full(over):''),el('small',{text:debtors+' '+plural(debtors,'боржник','боржники','боржників')+' · прострочено '+uah(overdue,true)+' ₴'}),over?el('small',{text:'переплата: '+uah(over,true)+' ₴'}):null));}
+    card('res','r','Дебіторська заборгованість',debt,null,'Дебіторська заборгованість на кінець: '+full(debt)+', боржників '+debtors+(over?', переплата '+full(over):''),el('small',{text:debtors+' '+plural(debtors,'боржник','боржники','боржників')+' · прострочено '+(uah(overdue,true)+' ₴').replace(/ /g,'\u00a0')}),over?el('small',{text:'переплата: '+uah(over,true)+' ₴'}):null));}
 /* DZCMP:BEGIN — порівняння дебіторки з минулим періодом.
    Один розрахунок (dzCmp) і один компонент (dzCmpBlock) для панелі модуля та звіту для інвестора.
    Минулий період: дані модуля за місяць (dz/<per>_<type>) або збережений знімок (колекція dzSnap:
@@ -9154,7 +9154,7 @@ function mtDebtCards(d,pdf){const e=d.eq;const mon=perLabel(d.per).toLowerCase()
     c('Нараховано поточного місяця',uah(e.month,true)+' ₴','',el('small',{text:'за '+mon})),
     c('Нараховано всього',uah(e.charged,true)+' ₴','',el('small',{text:'початок періоду + місяць'})),
     c('Сплачено',uah(e.paid,true)+' ₴','',el('div',{class:'w-prog dz5-bar'},el('i',{style:'width:'+Math.min(100,pct)+'%'})),el('small',{text:pct+'% зібрано'})),
-    c('Дебіторська заборгованість',uah(e.debt,true)+' ₴','acc',el('small',{text:e.debtors+' '+plural(e.debtors,'боржник','боржники','боржників')+' · прострочено '+uah(e.overdue,true)+' ₴'}),e.over>0.004?el('small',{text:'переплата: '+uah(e.over,true)+' ₴'}):null));}
+    c('Дебіторська заборгованість',uah(e.debt,true)+' ₴','acc',el('small',{text:e.debtors+' '+plural(e.debtors,'боржник','боржники','боржників')+' · прострочено '+(uah(e.overdue,true)+' ₴').replace(/ /g,'\u00a0')}),e.over>0.004?el('small',{text:'переплата: '+uah(e.over,true)+' ₴'}):null));}
 function mtWater(p){if(!p||!S.wPerD[p])return null;const objs=(S.wObj||[]).map(o=>{const x=wStats(p,o.id);return {n:o.name||o.id,v:x.actual,f:x.filled,t:x.total};});
   const f=objs.reduce((a,o)=>a+o.f,0),t=objs.reduce((a,o)=>a+o.t,0);const total=objs.reduce((a,o)=>a+(o.v||0),0);const mains=(S.wObj||[]).reduce((a,o)=>a+wStats(p,o.id).main,0);
   const bill=S.wPerD[p].bill,uahB=S.wPerD[p].billUah;const ok=bill!=null&&+bill>0;const got=ok?Math.min(total,+bill):null;const loss=ok?+bill-total:null;
