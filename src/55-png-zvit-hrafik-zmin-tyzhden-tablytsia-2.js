@@ -124,7 +124,7 @@ function viewSchedule(){
     out.push(el('div',{class:'sc-days'},DS.map((d,i)=>{const n=cnt(i);return el('button',{type:'button',class:'sc-day'+(i>=5?' we':'')+(i===tIdx?' now':''),'aria-pressed':String(S.day===i),onclick:()=>{S.day=i;render();}},
       el('small',{text:d}),el('b',{text:String(+dm(addDays(ws,i)).slice(0,2))}),el('span',{class:'sc-dots'},n?Array.from({length:Math.min(n,5)},()=>el('i')):el('em',{text:'—'})));})));
     const n=cnt(S.day);
-    out.push(el('div',{class:'row between'},el('span',{style:'font-weight:800;font-size:17px',text:DAYS[S.day]+', '+(+dm(addDays(ws,S.day)).slice(0,2))+' '+MON_N[+dm(addDays(ws,S.day)).slice(3,5)-1]}),el('span',{class:'muted small',text:'на змінах: '+n+(edit?' · торкніться, щоб змінити':'')})));
+    out.push(el('div',{class:'row between'},el('span',{style:'font-weight:800;font-size:var(--ds-fs-lead)',text:DAYS[S.day]+', '+(+dm(addDays(ws,S.day)).slice(0,2))+' '+MON_N[+dm(addDays(ws,S.day)).slice(3,5)-1]}),el('span',{class:'muted small',text:'на змінах: '+n+(edit?' · торкніться, щоб змінити':'')})));
     out.push(el('div',{class:'stack list'},list.map(s=>personRow(s,S.day,edit))));
   }else{
     const short=p=>p.replace(/:00(?=\D|$)/g,'');const typ=p=>{if(p==='Д')return 'mg';const m=p.match(/(\d{1,2})(?::(\d{2}))?\s*[–-]\s*(\d{1,2})(?::(\d{2}))?/);if(!m)return 'full';const a=+m[1]+(+m[2]||0)/60,b=+m[3]+(+m[4]||0)/60;return b-a>=7?'full':a<12?'am':'pm';};

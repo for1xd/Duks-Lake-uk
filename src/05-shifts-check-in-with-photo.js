@@ -95,7 +95,7 @@ function earnerView(m,preview){const out=[];const today=ymd(new Date());const wk
   if(sl)out.push(preview?el('div',{class:'card sh-warn'},el('span',{class:'sh-wi',text:'!'}),el('div',{class:'grow'},el('b',{text:'Не завершена зміна '+dm(sl.date)}),el('span',{class:'muted small',text:'Працівник бачить прохання вказати час завершення'}))):staleCard(sl));
   out.push(el('section',{class:'sh-hero'+(o?' on':'')},
     el('span',{class:'eyebrow',text:(()=>{const np=planMins(plan).length,nx=S.shifts.filter(x=>x.staffId===m.id&&x.date===today).length;return o?'На зміні з '+hm(o.startAt)+(np>1?' · зміна '+Math.min(nx,np)+' з '+np:''):(plan?(np>1&&nx?'Зміна '+(nx+1)+' з '+np+' за графіком':'За графіком сьогодні'+(np>1?' · '+np+' зміни — відмітьтеся на кожну':'')):'Сьогодні за графіком вихідний');})()}),
-    o?el('div',{class:'sh-big'},liveH(o.startAt)):el('div',{class:'row'},plan?shiftPills(plan):[el('span',{class:'sh-big',style:'font-size:22px',text:'Вихідний'})]),
+    o?el('div',{class:'sh-big'},liveH(o.startAt)):el('div',{class:'row'},plan?shiftPills(plan):[el('span',{class:'sh-big',style:'font-size:var(--ds-fs-h2)',text:'Вихідний'})]),
     o?el('div',{class:'sh-ths'},thumbBtn(o.startPhoto,'Фото початку')):null,
     el('button',{class:'btn sh-cta'+(o?' end':''),type:'button',onclick:act(()=>shiftSheet(o?'end':'start'))},svg(I_CAM),o?'Завершити зміну':'Почати зміну')));
   const wk=shiftsIn(m.id,wk0,wk1);const mo=S.shifts.filter(x=>x.staffId===m.id&&x.date>=mo0);

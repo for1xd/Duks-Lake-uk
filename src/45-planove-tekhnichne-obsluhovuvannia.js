@@ -65,7 +65,7 @@ function viewPm(){if(!pmCan())return [el('div',{class:'card empty'},el('p',{clas
       el('h2',{text:over.length?over.length+' '+plural(over.length,'прострочене ТО','прострочені ТО','прострочених ТО'):today.length?today.length+' ТО на сьогодні':soon.length?soon.length+' ТО найближчі 10 днів':L.length?'Графік ТО під контролем':'Плануйте обслуговування систем'}),
       el('p',{text:'Записуйте проведене обслуговування й наступну дату — застосунок нагадає за 10, 5, 3 дні та в день ТО.'})),
     el('div',{class:'pm-hb'},el('button',{class:'btn sos-new',type:'button',onclick:()=>pmEdit(null,S.pmCat||null)},svg('<path d="M12 5v14M5 12h14"/>'),' Записати ТО'),
-      el('button',{class:'btn pm-rep',type:'button',onclick:()=>pmReport()},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),' Звіт по ТО'))));
+      el('button',{class:'btn ghost pm-rep',type:'button',onclick:()=>pmReport()},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),' Звіт по ТО'))));
   out.push(el('div',{class:'dz-kpi sos-kpi'},
     el('div',{class:'card dz-k'},el('span',{class:'muted small',text:'Прострочено'}),el('b',{class:over.length?'crit':'',text:String(over.length)}),el('small',{class:'muted',text:'дата ТО вже минула'})),
     el('div',{class:'card dz-k'},el('span',{class:'muted small',text:'Найближчі 10 днів'}),el('b',{text:String(today.length+soon.length)}),el('small',{class:'muted',text:today.length?today.length+' сьогодні':'включно з сьогодні'})),

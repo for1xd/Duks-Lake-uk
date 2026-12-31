@@ -19,7 +19,7 @@ function viewProfile(){
   const file=el('input',{type:'file',accept:'image/*','aria-label':'Змінити фото'});
   file.addEventListener('change',async()=>{const f=file.files[0];file.value='';if(!f)return;
     try{const img=await loadImg(f);const ph=squareThumb(img,320);await S.db.doc('staff/'+m.id).update({photo:ph});toast('Фото оновлено');}catch(e){toast('Не вдалося зберегти фото.');}});
-  const out=[el('div',{class:'card prof'},avatar(m,'big'),el('h2',{style:'font-size:22px',text:m.name}),roleTags(m),
+  const out=[el('div',{class:'card prof'},avatar(m,'big'),el('h2',{style:'font-size:var(--ds-fs-h2)',text:m.name}),roleTags(m),
     el('div',{class:'row',style:'justify-content:center'},el('span',{class:'btn ghost sm filebtn'},m.photo?'Змінити фото':'Додати фото',file),
       m.photo?el('button',{class:'btn ghost sm',type:'button',onclick:()=>write(()=>S.db.doc('staff/'+m.id).update({photo:null}),'Фото прибрано')},'Прибрати фото'):null)),
     el('div',{class:'stats'},

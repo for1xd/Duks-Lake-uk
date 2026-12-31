@@ -109,6 +109,7 @@ function renderTabs(){updBar();
     box.replaceChildren(...BAR.map(id=>navBtn(T(id),true)));}
   const mb=document.getElementById('menuBtn');const tot=TABS.filter(t=>!BAR.includes(t.id)&&tabVisible(t.id)).reduce((a,t)=>a+badgeFor(t.id),0);
   mb.replaceChildren(...[svg(MENU_ICON),tot?el('span',{class:'badge',text:tot}):(notesNew()?el('span',{class:'nc-dot mb'}):null)].filter(Boolean));mb.onclick=openMenu;
+  {const a=MV.nv!==S.tab&&WIDE.matches&&document.querySelector('nav.tabs .in button.nb[aria-current=page]');if(a){MV.nv=S.tab;const b=a.closest('.in'),x=a.getBoundingClientRect(),y=b.getBoundingClientRect();if(x.bottom>y.bottom-28)b.scrollTop+=x.bottom-y.bottom+28;else if(x.top<y.top)b.scrollTop+=x.top-y.top-8;}}
   requestAnimationFrame(placeInd);setTimeout(placeInd,420);
 }
 function openMenu(){
@@ -133,11 +134,12 @@ function applyV2(){document.documentElement.classList.toggle('v2',v2On());}
 function ggOn(){return true;}/* Graphite — єдиний дизайн (світла й темна теми) */
 function applyGG(){document.documentElement.classList.toggle('gg',ggOn());}
 /* Рідке скло: блік іде за курсором (на телефоні стає під палець), натиск видно й від короткого дотику */
-{const K='button,.btn,a.card',fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let b=null,t=0;
- const at=e=>{const x=e.target.closest&&e.target.closest(K);if(!x)return null;const r=x.getBoundingClientRect();x.style.setProperty('--mx',Math.round(e.clientX-r.left)+'px');x.style.setProperty('--my',Math.round(e.clientY-r.top)+'px');return x;};
+{const K='button,.btn,a.card',T_PR=dsN('--ds-press',4),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let b=null,t=0;
+ const at=e=>{const x=e.target.closest&&e.target.closest(K);if(!x)return null;const r=x.getBoundingClientRect();x.style.setProperty('--press',(1-Math.min(.025,T_PR/Math.max(1,r.width))).toFixed(4));x.style.setProperty('--mx',Math.round(e.clientX-r.left)+'px');x.style.setProperty('--my',Math.round(e.clientY-r.top)+'px');return x;};
  if(fine)addEventListener('pointermove',at,{passive:true});
- addEventListener('pointerdown',e=>{if(e.button)return;if(b)b.classList.remove('tysk');b=at(e);t=performance.now();if(b)b.classList.add('tysk');},{passive:true});
- const up=()=>{const x=b;b=null;if(x)setTimeout(()=>x.classList.remove('tysk'),Math.max(0,150-(performance.now()-t)));};
+ addEventListener('pointerdown',()=>document.documentElement.classList.add('mysh'),{capture:true,passive:true});addEventListener('keydown',()=>document.documentElement.classList.remove('mysh'),true);
+ addEventListener('pointerdown',e=>{if(e.button)return;if(b)b.classList.remove('tysk');b=at(e);t=performance.now();if(b){clearTimeout(b._t);b.classList.add('tysk');}},{passive:true});
+ const up=()=>{const x=b;b=null;if(x)x._t=setTimeout(()=>x.classList.remove('tysk'),Math.max(0,190-(performance.now()-t)));};
  addEventListener('pointerup',up,{passive:true});addEventListener('pointercancel',up,{passive:true});}
 function toggleGG(){const on=!ggOn();try{localStorage.setItem('dl.gg',on?'1':'0');if(on)localStorage.setItem('dl.v2','0');}catch(e){}applyV2();applyGG();closeMenu();render();requestAnimationFrame(placeInd);toast(on?'Увімкнено новий дизайн':'Повернуто старий дизайн — лише в цьому браузері');}
 function ggBtn(){return el('button',{type:'button',role:'menuitem',onclick:toggleGG},svg('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/>'),el('span',{class:'grow',text:ggOn()?'Повернути старий дизайн':'Увімкнути новий дизайн'}));}

@@ -39,7 +39,7 @@ function pmReport(){if(!pmCan())return;const t=new Date();const Y=t.getFullYear(
     el('span',{class:'flabel',text:'Період'}),seg,cust,cnt,
     el('span',{class:'flabel',text:'Що включити'}),el('div',{class:'rb-l'},opt('sum','Підсумки','скільки проведено, успішні, вчасно, прострочені'),opt('charts','Графіки','за системами й виконавцями'),opt('list','Проведені ТО','таблиця з датами, відповідальними й коментарями'),opt('plan','Що потребує уваги','прострочені, найближчі 30 днів, неуспішні')),
     el('label',{class:'rb-f'},el('span',{class:'t-lbl',text:'Назва звіту'}),ttl),el('label',{class:'rb-f'},el('span',{class:'t-lbl',text:'Коментар на першій сторінці (необов’язково)'}),note),
-    el('button',{class:'btn mt-pdf',type:'button',onclick:async e=>{if(!fr.value||!toI.value||fr.value>toI.value){toast('Перевірте період');return;}if(!O.sum&&!O.charts&&!O.list&&!O.plan){toast('Оберіть, що включити');return;}
+    el('button',{class:'btn',type:'button',onclick:async e=>{if(!fr.value||!toI.value||fr.value>toI.value){toast('Перевірте період');return;}if(!O.sum&&!O.charts&&!O.list&&!O.plan){toast('Оберіть, що включити');return;}
       O.title=ttl.value.trim();O.note=note.value.trim();closeSheet();await pmPdf(fr.value,toI.value,O);}},svg('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),' Сформувати PDF'),
     el('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Скасувати'));recount();}
 async function pmPdf(from,to,O){toast('Формую PDF…');const host=el('div',{class:'rp-host','aria-hidden':'true'});
@@ -54,9 +54,9 @@ async function pmPdf(from,to,O){toast('Формую PDF…');const host=el('div'
 /* Нарада: екран «Планове ТО» за місяць */
 function mtPmScreen(D){const s=D.pm;const o=[];if(!s)return [el('div',{class:'card empty'},el('p',{class:'muted',text:'Немає доступу до планового ТО.'}))];
   o.push(el('div',{class:'mt-kg four'},mtKpi('Проведено ТО',String(s.n),s.ok+' успішно'),mtKpi('Неуспішні',String(s.fail),null,s.fail?'warn':''),mtKpi('Вчасно',s.planned?Math.round(s.onTime/s.planned*100)+'%':'—',s.planned?s.onTime+' з '+s.planned:'немає планових дат'),mtKpi('Прострочено зараз',String(s.over.length),s.up.length+' на 30 днів',s.over.length?'warn':'')));
-  o.push(el('div',{class:'mt-2'},el('div',{class:'card mt-card'},el('h3',{text:'Проведено за системами'}),s.n?mtBars(s.cats,v=>String(v)):el('p',{class:'muted',text:'За місяць ТО не записано.'})),
-    el('div',{class:'card mt-card'},el('h3',{text:'Потребує уваги'}),[...s.over,...s.up].length?el('div',{class:'sos-list'},[...s.over,...s.up].slice(0,6).map(pmCard)):el('p',{class:'muted',text:'Прострочених і найближчих ТО немає.'}))));
-  o.push(el('div',{class:'card mt-card'},el('h3',{text:'Проведені ТО'}),s.n?el('div',{class:'mt-tl'},s.done.map(({x,h,i})=>{const c=pmCat(x.cat);
+  o.push(el('div',{class:'mt-2'},el('div',{class:'card mt-card'},el('h2',{text:'Проведено за системами'}),s.n?mtBars(s.cats,v=>String(v)):el('p',{class:'muted',text:'За місяць ТО не записано.'})),
+    el('div',{class:'card mt-card'},el('h2',{text:'Потребує уваги'}),[...s.over,...s.up].length?el('div',{class:'sos-list'},[...s.over,...s.up].slice(0,6).map(pmCard)):el('p',{class:'muted',text:'Прострочених і найближчих ТО немає.'}))));
+  o.push(el('div',{class:'card mt-card'},el('h2',{text:'Проведені ТО'}),s.n?el('div',{class:'mt-tl'},s.done.map(({x,h,i})=>{const c=pmCat(x.cat);
     return el('button',{type:'button',class:'mt-ti',style:'--cc:'+c.c,onclick:()=>pmHistDetail(x,i)},el('span',{class:'mt-td',text:dm(h.date)}),el('span',{class:'mt-tc'},svg(c.ic)),
       el('span',{class:'mt-tm'},el('b',{text:x.title}),el('small',{text:[pmCN(x.cat),pmWhere(x),h.org,mtWho(h.resp)].filter(Boolean).join(' · ')}),el('span',{class:'mt-tp'},el('span',{class:'mt-st '+(h.ok===false?'open':'done'),text:h.ok===false?'Неуспішно':'Успішно'}),h.note?el('small',{text:h.note}):null)));})):
     el('p',{class:'muted',text:'За '+mtMonLow(D.per)+' проведених ТО не записано.'})));
