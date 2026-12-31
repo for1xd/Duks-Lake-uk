@@ -4321,20 +4321,26 @@ window.DLS=(function(){var t0=performance.now(),root=document.getElementById('dl
 <style id="pw-dashboard-css">
 /* ===== Облік електроенергії: карта, графіки, «Орендарі», «Генератори», «Питання» =====
    Стиль «Графіт»: одна шкала графіту, бурштин — лише позначка лідера або вибраного, червоний — лише борг і від’ємна різниця.
-   Виняток — «Огляд»: карта й смуги будинків мають одну теплу шкалу --pwv-map-1 → --pwv-map-2 (більше спожив — насиченіший колір).
+   Виняток — «Огляд»: карта й смуги будинків мають одну голубу шкалу --pwv-map-1 → --pwv-map-2 (більше спожив — насиченіший колір).
    Картки мають вигляд .card застосунку, тут лише розкладка й графіки. Усі назви з префіксом pwv-, щоб не зачепити інші модулі. */
 :root{--pwv-1:#9BAFBF;--pwv-2:#6D808F;--pwv-3:#3E5466;--pwv-4:#1A2129;--pwv-t1:#0C1116;--pwv-t2:#0C1116;--pwv-t3:#fff;--pwv-t4:#fff;/* шкала: більше — темніше; t — текст на ній */
   --pwv-bar:#627483;--pwv-top:#1A2129;--pwv-on:#fff;--pwv-mark:#C98A2B;--pwv-debt:#B23A31;--pwv-debt-t:#9A332B;--pwv-ok-t:#1F6044;
   --pwv-axis:rgba(28,35,43,.55);--pwv-hair:rgba(28,35,43,.13);--pwv-hov:rgba(28,35,43,.055);
-  --pwv-map-bg:#EEF2F4;--pwv-map-f:brightness(1.26) saturate(1.2);--pwv-map-1:#FFE08A;--pwv-map-2:#E0690A;--pwv-map-edge:rgba(74,36,8,.7);--pwv-ring-1:#1A2129;--pwv-ring-2:#fff;/* обвід вибраного однаковий в обох темах */--pwv-tag:rgba(255,255,255,.95);--pwv-tag-t:#1A2129;--pwv-tag-l:rgba(26,33,41,.22)}
+  --pwv-map-bg:#EEF2F4;--pwv-map-f:brightness(1.26) saturate(1.2);--pwv-map-1:#C4EAFB;--pwv-map-2:#1E8FDB;--pwv-map-edge:rgba(6,48,80,.7);
+  --pwv-gl-1:rgba(255,255,255,.92);--pwv-gl-2:rgba(228,243,252,.82);--pwv-gl-e:rgba(255,255,255,.9);--pwv-hot-1:rgba(30,66,94,.86);--pwv-hot-2:rgba(8,28,44,.8);--pwv-hot-e:rgba(190,228,250,.5);--pwv-gl-s:rgba(8,34,54,.5);--pwv-gl-h:rgba(255,255,255,.34);
+  --pwv-ring-1:#1A2129;--pwv-ring-2:#fff;/* обвід вибраного однаковий в обох темах */--pwv-tag:rgba(255,255,255,.95);--pwv-tag-t:#1A2129;--pwv-tag-l:rgba(26,33,41,.22)}
 :root[data-theme="dark"]{--pwv-1:#5C6E7C;--pwv-2:#8C9EAD;--pwv-3:#AEC1D0;--pwv-4:#ECF1F5;--pwv-t1:#fff;--pwv-t2:#10161C;--pwv-t3:#10161C;--pwv-t4:#10161C;
   --pwv-bar:#899BAA;--pwv-top:#ECF1F5;--pwv-on:#10161C;--pwv-mark:#D9A23A;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
   --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);
-  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-map-1:#8A5A2E;--pwv-map-2:#FFB22E;--pwv-map-edge:rgba(255,235,200,.7);--pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}
+  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-map-1:#2C5D7C;--pwv-map-2:#5CCBFA;--pwv-map-edge:rgba(205,236,255,.7);
+  --pwv-gl-1:rgba(54,80,99,.86);--pwv-gl-2:rgba(14,25,34,.84);--pwv-gl-e:rgba(200,230,250,.34);--pwv-hot-1:rgba(255,255,255,.94);--pwv-hot-2:rgba(204,234,250,.8);--pwv-hot-e:rgba(255,255,255,.9);--pwv-gl-s:rgba(0,0,0,.6);--pwv-gl-h:rgba(255,255,255,.2);
+  --pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pwv-1:#5C6E7C;--pwv-2:#8C9EAD;--pwv-3:#AEC1D0;--pwv-4:#ECF1F5;--pwv-t1:#fff;--pwv-t2:#10161C;--pwv-t3:#10161C;--pwv-t4:#10161C;
   --pwv-bar:#899BAA;--pwv-top:#ECF1F5;--pwv-on:#10161C;--pwv-mark:#D9A23A;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
   --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);
-  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-map-1:#8A5A2E;--pwv-map-2:#FFB22E;--pwv-map-edge:rgba(255,235,200,.7);--pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}}
+  --pwv-map-bg:#141B22;--pwv-map-f:brightness(.85);--pwv-map-1:#2C5D7C;--pwv-map-2:#5CCBFA;--pwv-map-edge:rgba(205,236,255,.7);
+  --pwv-gl-1:rgba(54,80,99,.86);--pwv-gl-2:rgba(14,25,34,.84);--pwv-gl-e:rgba(200,230,250,.34);--pwv-hot-1:rgba(255,255,255,.94);--pwv-hot-2:rgba(204,234,250,.8);--pwv-hot-e:rgba(255,255,255,.9);--pwv-gl-s:rgba(0,0,0,.6);--pwv-gl-h:rgba(255,255,255,.2);
+  --pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}}
 .pwv{--pm:var(--muted);--ps:color-mix(in srgb,var(--fg) 6%,transparent);--pc:var(--surface);min-width:0;line-height:1.45}
 .pwv *{box-sizing:border-box}.pwv [hidden]{display:none!important}
 :where(.pwv) button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
@@ -4367,20 +4373,20 @@ window.DLS=(function(){var t0=performance.now(),root=document.getElementById('dl
 .pwv-map{container:pwvm/inline-size;position:relative;overflow:hidden;border-radius:14px;background:var(--pwv-map-bg);box-shadow:0 0 0 1px var(--pwv-hair)}
 .pwv-map img{display:block;width:100%;height:auto;filter:var(--pwv-map-f)}.pwv-map svg.pwv-svg{position:absolute;inset:0;width:100%;height:100%}
 .pwv-map .ar{fill:color-mix(in oklch,var(--pwv-map-2) var(--t),var(--pwv-map-1));fill-opacity:.62;stroke:var(--pwv-map-edge);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .15s}.pwv-map .ar.dim{fill-opacity:.16;stroke-opacity:.45}.pwv-map .ar:hover{fill-opacity:.76}
-.pwv-map .ring{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}.pwv-map .ring.a{stroke:var(--pwv-ring-1);stroke-width:3.5}.pwv-map .ring.b{stroke:var(--pwv-ring-2);stroke-width:1.5}.pwv-map .pwv-dot{box-shadow:0 0 0 1.5px var(--pwv-ring-1)}
-.pwv-map .pwv-tag{position:absolute;transform:translate(var(--sx,-50%),-50%)!important;display:flex;align-items:center;gap:8px;padding:4px 11px;border-radius:99px;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap;background:var(--pwv-tag);color:var(--pwv-tag-t);box-shadow:0 0 0 1px var(--pwv-tag-l)}
-.pwv-map .pwv-tag small{display:none;font-size:inherit;font-weight:500;color:color-mix(in srgb,currentColor 78%,transparent)}@container pwvm (min-width:560px){.pwv-map .pwv-tag small{display:inline}}
+.pwv-map .ring{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}.pwv-map .ring.a{stroke:var(--pwv-ring-1);stroke-width:3.5}.pwv-map .ring.b{stroke:var(--pwv-ring-2);stroke-width:1.5}.pwv-map .pwv-dot{background:var(--pwv-map-1);box-shadow:none}
+.pwv-map .pwv-tag{position:absolute;transform:translate(var(--sx,-50%),-50%)!important;display:flex;align-items:center;gap:8px;padding:4px 11px;border-radius:99px;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap;/* скло: заливка, світла грань, тінь; розмиття в застосунку вимкнено загальним правилом */background:linear-gradient(180deg,var(--pwv-gl-1),var(--pwv-gl-2));color:var(--pwv-tag-t);box-shadow:inset 0 0 0 1px var(--pwv-gl-e),0 0 0 1px var(--pwv-tag-l),0 8px 16px -8px var(--pwv-gl-s)}
+.pwv-map .pwv-tag small{display:none;font-size:inherit;font-weight:500;color:color-mix(in srgb,currentColor 90%,transparent)}@container pwvm (min-width:560px){.pwv-map .pwv-tag small{display:inline}}
 .pwv-ramp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px}.pwv-ramp span{display:inline-flex;align-items:center;gap:8px}
 .pwv-ramp i{width:72px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--pwv-map-1),color-mix(in oklch,var(--pwv-map-2),var(--pwv-map-1)),var(--pwv-map-2));box-shadow:inset 0 0 0 1px var(--pwv-map-edge)}
 .pwv-map button.pwv-tag::before{content:"";position:absolute;inset:-9px -4px}.pwv-map button.pwv-tag:hover{text-decoration:underline;text-underline-offset:3px}
-.pwv-map .pwv-tag.hot{background:var(--pwv-top);color:var(--pwv-on);box-shadow:0 0 0 1.5px var(--pwv-tag)}.pwv-map .pwv-tag.no{background:color-mix(in srgb,var(--pwv-tag) 92%,transparent);color:var(--pm);font-weight:500;font-size:12px;pointer-events:none}
+.pwv-map .pwv-tag.hot{--pwv-gl-1:var(--pwv-hot-1);--pwv-gl-2:var(--pwv-hot-2);--pwv-gl-e:var(--pwv-hot-e);color:var(--pwv-on)}.pwv-map .pwv-tag.no{color:color-mix(in srgb,var(--pwv-tag-t) 86%,transparent);font-weight:500;font-size:12px;pointer-events:none}
 
 /* ---------- смуги від однієї лінії ---------- */
 .pwv-bars{--n:120px;--t:0px;--v:66px;--p:54px}
 .pwv-bars .r{display:grid;width:100%;grid-template-columns:var(--n) var(--t) minmax(0,1fr) var(--v) var(--p);align-items:center;min-height:36px;font-variant-numeric:tabular-nums}
 .pwv-bars .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;padding-right:12px}.pwv-bars .n small{display:none;margin-left:6px;font-size:12px;font-weight:500;color:var(--pm)}.pwv-bars .t{overflow:hidden;white-space:nowrap;color:var(--pm);font-size:13px}
 .pwv-bars .k{align-self:stretch;display:flex;align-items:center;border-left:1px solid var(--pwv-axis)}.pwv-bars .k i{position:relative;display:block;height:18px;width:var(--w);min-width:2px;background:var(--pwv-bar);border-radius:0 4px 4px 0}.pwv-bars .hot .k i{background:var(--pwv-top)}
-.pwv-bars.heat .k i{background:color-mix(in oklch,var(--pwv-map-2) var(--w),var(--pwv-map-1));box-shadow:inset 0 0 0 1px var(--pwv-map-edge)}.pwv-bars.heat [aria-pressed=true] .k i{box-shadow:inset 0 0 0 1.5px var(--pwv-ring-1),0 0 0 1.5px var(--pwv-ring-2)}.pwv-bars.heat .pwv-dot{display:none}
+.pwv-bars.heat .k i{background:linear-gradient(180deg,var(--pwv-gl-h),transparent 60%) color-mix(in oklch,var(--pwv-map-2) var(--w),var(--pwv-map-1));box-shadow:inset 0 0 0 1px var(--pwv-map-edge)}.pwv-bars.heat [aria-pressed=true] .k i{box-shadow:inset 0 0 0 1.5px var(--pwv-ring-1),0 0 0 1.5px var(--pwv-ring-2)}.pwv-bars.heat .pwv-dot{display:none}
 .pwv-bars .pwv-dot{position:absolute;right:7px;top:50%;margin-top:-4px}
 .pwv-bars .v{text-align:right;font-weight:600;white-space:nowrap}.pwv-bars .p{text-align:right;color:var(--pm);font-size:13px;white-space:nowrap}.pwv-bars .hot :is(.n,.v){font-weight:700}
 .pwv-bars.two .r{grid-template-columns:minmax(0,1fr) auto var(--p);grid-template-areas:"n v p" "k k k";row-gap:3px;padding:7px 0;min-height:48px}
@@ -6303,7 +6309,7 @@ const PWV=(()=>{
   const Nums=o=>el('div',{class:'pwv-nums'},el('div',{},el('div',{class:'l'},el('span',{text:o.label}),...(o.btns||[]).filter(Boolean).map(([t,f,k])=>pwBtn('ghost sm',null,t,f,{'data-k':k}))),el('div',{class:'v'},o.v,el('small',{text:o.u}))),
     el('dl',{class:'f'+o.facts.length},o.facts.map(([v,t])=>el('div',{},el('dt',{text:t}),el('dd',{text:v})))));
 
-  /* карта: кольорове фото, будинки підсвічено однією теплою шкалою — більше спожив, насиченіший колір. {items [{id, v, p — частка, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
+  /* карта: кольорове фото, будинки підсвічено однією голубою шкалою — більше спожив, насиченіший колір. {items [{id, v, p — частка, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
      shortcut: знімок для телефона чи комп’ютера обираємо під час малювання; після повороту екрана він оновиться з наступним перемальовуванням */
   function CMap(o){const K=matchMedia('(max-width:640px)').matches?'m':'w',M=PW_MAP[K],mx=Math.max(1,...o.items.map(i=>i.v)),go=id=>pwPick(o.sel===id?'':id),at=id=>'left:'+pct(M.at[id][0],M.W)+';top:'+pct(M.at[id][1],M.H)+(M.at[id][0]/M.W>.85?';--sx:-62%':'');
     const img=PWS.img[K]=PWS.img[K]||el('img',{src:PW_IMG[K],alt:'',width:M.W,height:M.H});

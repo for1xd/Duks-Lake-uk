@@ -26,7 +26,7 @@ const PWV=(()=>{
   const Nums=o=>el('div',{class:'pwv-nums'},el('div',{},el('div',{class:'l'},el('span',{text:o.label}),...(o.btns||[]).filter(Boolean).map(([t,f,k])=>pwBtn('ghost sm',null,t,f,{'data-k':k}))),el('div',{class:'v'},o.v,el('small',{text:o.u}))),
     el('dl',{class:'f'+o.facts.length},o.facts.map(([v,t])=>el('div',{},el('dt',{text:t}),el('dd',{text:v})))));
 
-  /* карта: кольорове фото, будинки підсвічено однією теплою шкалою — більше спожив, насиченіший колір. {items [{id, v, p — частка, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
+  /* карта: кольорове фото, будинки підсвічено однією голубою шкалою — більше спожив, насиченіший колір. {items [{id, v, p — частка, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
      shortcut: знімок для телефона чи комп’ютера обираємо під час малювання; після повороту екрана він оновиться з наступним перемальовуванням */
   function CMap(o){const K=matchMedia('(max-width:640px)').matches?'m':'w',M=PW_MAP[K],mx=Math.max(1,...o.items.map(i=>i.v)),go=id=>pwPick(o.sel===id?'':id),at=id=>'left:'+pct(M.at[id][0],M.W)+';top:'+pct(M.at[id][1],M.H)+(M.at[id][0]/M.W>.85?';--sx:-62%':'');
     const img=PWS.img[K]=PWS.img[K]||el('img',{src:PW_IMG[K],alt:'',width:M.W,height:M.H});
