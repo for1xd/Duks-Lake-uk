@@ -4320,213 +4320,183 @@ window.DLS=(function(){var t0=performance.now(),root=document.getElementById('dl
 
 <style id="pw-dashboard-css">
 /* ===== Облік електроенергії: карта, графіки, «Орендарі», «Генератори», «Питання» =====
+   Стиль «Графіт»: одна шкала графіту, бурштин — лише позначка лідера або вибраного, червоний — лише борг і від’ємна різниця.
    Картки мають вигляд .card застосунку, тут лише розкладка й графіки. Усі назви з префіксом pwv-, щоб не зачепити інші модулі. */
-:root{--pwv-b11:#4aa3df;--pwv-b12:#7c5cd6;--pwv-b13:#0f9d8a;--pwv-b2:#e59a0c;--pwv-b4:#1f6fd1;--pwv-b5:#e2603a;--pwv-bx:#8593a0;--pwv-g1:#ffc14d;--pwv-g2:#7cc4f0;--pwv-g3:#b79cf5;
-  --pwv-ok:#1f7a50;--pwv-no:#b23a31;--pwv-none:#66757f;--pwv-abs:#33444f;--pwv-warn:#b07a12;--pwv-okc:#1f6f49;--pwv-noc:#b23a31;--pwv-now:#17232d;--pwv-old:#a9b7c0;--pwv-cell:#f5f8f9}
-:root[data-theme="dark"]{--pwv-b11:#52a4db;--pwv-b12:#8063dd;--pwv-b13:#17a591;--pwv-b2:#ca8810;--pwv-b4:#2f7be0;--pwv-b5:#e2683f;--pwv-bx:#7d8c98;
-  --pwv-ok:#43b27c;--pwv-no:#e0685d;--pwv-none:#8fa0ab;--pwv-abs:#c3d0d7;--pwv-warn:#d9a23a;--pwv-okc:#237048;--pwv-noc:#b23a31;--pwv-now:#e9f0f3;--pwv-old:#5f717d;--pwv-cell:#22333d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pwv-b11:#52a4db;--pwv-b12:#8063dd;--pwv-b13:#17a591;--pwv-b2:#ca8810;--pwv-b4:#2f7be0;--pwv-b5:#e2683f;--pwv-bx:#7d8c98;
-  --pwv-ok:#43b27c;--pwv-no:#e0685d;--pwv-none:#8fa0ab;--pwv-abs:#c3d0d7;--pwv-warn:#d9a23a;--pwv-okc:#237048;--pwv-noc:#b23a31;--pwv-now:#e9f0f3;--pwv-old:#5f717d;--pwv-cell:#22333d}}
+:root{--pwv-1:#9BAFBF;--pwv-2:#6D808F;--pwv-3:#3E5466;--pwv-4:#1A2129;--pwv-t1:#0C1116;--pwv-t2:#0C1116;--pwv-t3:#fff;--pwv-t4:#fff;/* шкала: більше — темніше; t — текст на ній */
+  --pwv-bar:#627483;--pwv-top:#1A2129;--pwv-on:#fff;--pwv-mark:#C98A2B;--pwv-debt:#B23A31;--pwv-debt-t:#9A332B;--pwv-ok-t:#1F6044;
+  --pwv-axis:rgba(28,35,43,.55);--pwv-hair:rgba(28,35,43,.13);--pwv-hov:rgba(28,35,43,.055);
+  --pwv-map-bg:#EEF2F4;--pwv-map-f:grayscale(1) contrast(.82) brightness(1.32);--pwv-map-ink:#1A2129;--pwv-map-edge:rgba(26,33,41,.75);--pwv-tag:rgba(255,255,255,.95);--pwv-tag-t:#1A2129;--pwv-tag-l:rgba(26,33,41,.22)}
+:root[data-theme="dark"]{--pwv-1:#5C6E7C;--pwv-2:#8C9EAD;--pwv-3:#AEC1D0;--pwv-4:#ECF1F5;--pwv-t1:#fff;--pwv-t2:#10161C;--pwv-t3:#10161C;--pwv-t4:#10161C;
+  --pwv-bar:#899BAA;--pwv-top:#ECF1F5;--pwv-on:#10161C;--pwv-mark:#D9A23A;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
+  --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);
+  --pwv-map-bg:#141B22;--pwv-map-f:grayscale(1) contrast(.95) brightness(.72);--pwv-map-ink:#DCE5EC;--pwv-map-edge:rgba(236,241,245,.65);--pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pwv-1:#5C6E7C;--pwv-2:#8C9EAD;--pwv-3:#AEC1D0;--pwv-4:#ECF1F5;--pwv-t1:#fff;--pwv-t2:#10161C;--pwv-t3:#10161C;--pwv-t4:#10161C;
+  --pwv-bar:#899BAA;--pwv-top:#ECF1F5;--pwv-on:#10161C;--pwv-mark:#D9A23A;--pwv-debt:#E87C72;--pwv-debt-t:#F9BDB5;--pwv-ok-t:#8AD7B0;
+  --pwv-axis:rgba(232,237,241,.5);--pwv-hair:rgba(232,237,241,.13);--pwv-hov:rgba(232,237,241,.06);
+  --pwv-map-bg:#141B22;--pwv-map-f:grayscale(1) contrast(.95) brightness(.72);--pwv-map-ink:#DCE5EC;--pwv-map-edge:rgba(236,241,245,.65);--pwv-tag:rgba(20,28,34,.92);--pwv-tag-t:#ECF1F5;--pwv-tag-l:rgba(236,241,245,.3)}}
 .pwv{--pm:var(--muted);--ps:color-mix(in srgb,var(--fg) 6%,transparent);--pc:var(--surface);min-width:0;line-height:1.45}
 .pwv *{box-sizing:border-box}.pwv [hidden]{display:none!important}
 :where(.pwv) button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:where(.pwv) :is(ul,dl,dd,dt,p){margin:0;padding:0;list-style:none}
 .pwv button:active{transform:none}.pwv button:disabled{cursor:default}
-.pwv svg.pwv-svg{display:block;fill:currentColor;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;overflow:visible}
+.pwv svg.pwv-svg{display:block;stroke-linecap:butt;overflow:visible}
 .pwv .muted{color:var(--pm)}
-.pwv-in{display:flex;flex-direction:column;gap:14px}
-.pwv-g{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
-.pwv-c5{grid-column:span 5}.pwv-c6{grid-column:span 6}.pwv-c7{grid-column:span 7}.pwv-c12{grid-column:span 12}
-.pwv-card{padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:0}
-.pwv-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin-bottom:12px}
-.pwv-h h3{margin:0;font:800 17px/1.3 var(--body);letter-spacing:0;text-wrap:balance}.pwv-h>span{font-size:13px;color:var(--pm)}
-.pwv-lnk{font-weight:800!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
-.pwv-more,.pwv-note{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--pm);font-weight:600}.pwv-note .pwv-lnk,.pwv-more .pwv-lnk{color:var(--fg)}
-/* «Огляд»: дві незалежні колонки; до 1240 px картки йдуть одна за одною в порядку o1…o6 */
-.pwv-l,.pwv-r{display:flex;flex-direction:column;gap:14px;min-width:0}.pwv-l{grid-column:span 8}.pwv-r{grid-column:span 4}.pwv-l>.pwv-card,.pwv-r>.pwv-card:last-child{flex:1 1 auto}
+.pwv-in{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pwv-g{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}.pwv-g>.pwv-in>:last-child{flex:1 1 auto}
+.pwv-card{padding:20px 22px;min-width:0;display:flex;flex-direction:column;gap:0}
+.pwv-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:12px}
+.pwv-h h3{margin:0;font:700 18px/1.3 var(--body);letter-spacing:-.01em;text-wrap:balance}.pwv-h p{margin-top:2px;font-size:13px;line-height:1.45;color:var(--pm)}
+.pwv-h2{margin:22px 0 4px}
+.pwv-lnk{font-weight:700!important;color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.pwv-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--pm)}.pwv-slim{padding-block:14px}.pwv-slim .pwv-note{margin:0}
+.pwv-foot{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;color:var(--pm);font-size:13px}.pwv-bars+.pwv-foot{border-top:1px solid var(--pwv-hair)}.pwv-act+.pwv-foot{padding-top:14px}
+/* бурштинова позначка завжди на графіті, тому її видно в обох темах */
+.pwv-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--pwv-mark);box-shadow:0 0 0 3px #1A2129}
+
+/* ---------- велике число й показники ---------- */
+.pwv-nums>div:first-child{flex:1 1 320px;min-width:0}
+.pwv-nums{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 36px;flex-wrap:wrap}
+.pwv-nums .l{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font-weight:600;font-size:15px;color:var(--pm);min-height:40px;margin-top:-6px}
+.pwv-nums .v{font:600 clamp(44px,5.6cqi,64px)/1.05 var(--display);letter-spacing:-.04em;white-space:nowrap}.pwv-nums .v small{font:600 17px/1 var(--body);letter-spacing:0;color:var(--pm);margin-left:.6em}
+.pwv-nums dl{display:flex;margin-bottom:4px}.pwv-nums dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 22px;border-left:1px solid var(--pwv-axis)}.pwv-nums dl>div:last-child{padding-right:0}
+.pwv-nums dt{font-size:13px;line-height:1.4;color:var(--pm)}.pwv-nums dd{font:600 24px/1.2 var(--display);letter-spacing:-.02em;white-space:nowrap}
 
 /* ---------- карта комплексу ---------- */
-.pwv-hero{position:relative;flex:none;align-self:stretch;border-radius:20px;overflow:hidden;background:#16222b;color:#f4f8fa;box-shadow:0 0 0 1px rgba(10,22,30,.35),0 24px 44px -26px rgba(12,30,42,.9);--pm:#c9d6de;
-  --pwv-b11:#4fb0ee;--pwv-b12:#9a7cf2;--pwv-b13:#14b8a0;--pwv-b2:#f5ab1c;--pwv-b4:#2f86f6;--pwv-b5:#f2683f;--pwv-bx:#93a5b2}
-.pwv-hero.in{border-radius:16px;box-shadow:none}
-/* темне тло в обох темах: рамка фокуса світла */
-.pwv-hero,.pwv-night{--gg-focus:#fff}.pwv-map .pwv-tag:focus-visible{box-shadow:0 0 0 3px #14212b}html.gg .pwv-tr:focus-visible{outline-offset:-2px}
-.pwv-map{position:relative;line-height:0}.pwv-map svg.pwv-svg{width:100%;height:auto;overflow:hidden}
-.pwv-map image{filter:brightness(.9) saturate(.88)}
-.pwv-map .t{transition:fill-opacity .45s,fill .45s;pointer-events:none}.pwv-map .t.z{fill:#fff!important}
-.pwv-map .sh{fill:#0b141a;opacity:0;transition:opacity .45s;pointer-events:none}.pwv-map.has .sh{opacity:.58}
-.pwv-map .e{fill:transparent;stroke:#fff;stroke-width:0;stroke-linejoin:round;cursor:pointer;transition:stroke-width .2s,fill .2s;vector-effect:non-scaling-stroke}
-.pwv-map .e.hv{stroke-width:2;fill:rgba(255,255,255,.10)}.pwv-map .e.on{stroke-width:2.5}
-.pwv-map .e.z{stroke-width:1.5;stroke-dasharray:5 4;stroke:rgba(255,255,255,.85)}.pwv-map .e.z.hv,.pwv-map .e.z.on{stroke-width:2.5}
-.pwv-map .pwv-tag{position:absolute;transform:translate(-50%,-50%);padding:5px 11px 6px;border-radius:12px;background:rgba(255,255,255,.95);color:#14212b;text-align:center;line-height:1.2;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(0,0,0,.65);transition:opacity .35s,transform .2s,background .2s;z-index:1}
-.pwv-tag b{display:flex;gap:6px;align-items:center;justify-content:center;font-weight:800;font-size:13.5px}.pwv-tag b::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
-.pwv-tag small{display:block;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:#40525e}
-.pwv-map .pwv-tag:hover,.pwv-map .pwv-tag.hv,.pwv-map .pwv-tag:active{transform:translate(-50%,-50%) scale(1.06)!important}/* тема скидає transform під час натискання, і підпис тікав з-під курсора */
-.pwv-map .pwv-tag[aria-pressed=true]{background:#14212b;color:#fff}.pwv-tag[aria-pressed=true] small{color:#d5e0e7}
-.pwv-map.has .pwv-tag[aria-pressed=false]{opacity:.72}.pwv-map.has .pwv-tag[aria-pressed=false]:hover{opacity:1}
-.pwv-map .pwv-tag.no{background:rgba(20,33,43,.62);color:#dfe8ed;box-shadow:none;pointer-events:none}.pwv-tag.no b{font-size:12.5px;font-weight:700}.pwv-tag.no b::before{display:none}.pwv-tag.no small{font-size:11.5px;font-weight:600;color:#c3d0d8}
-.pwv-hero.in .pwv-tag{padding:3px 8px 4px;border-radius:9px}.pwv-hero.in .pwv-tag b,.pwv-hero.in .pwv-tag small{font-size:12px}
-.pwv-main{min-width:0}.pwv-main .l{font-size:15px;color:var(--pm);font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:30px}
-.pwv-main .v{font:600 clamp(34px,7cqi,54px)/1.08 var(--display);letter-spacing:-.025em;margin-top:2px;white-space:nowrap}.pwv-main .v small{font:700 max(13px,.32em)/1 var(--body);letter-spacing:0;margin-left:.45em;color:var(--pm)}
-.pwv-all{padding:5px 12px!important;border-radius:99px;background:rgba(255,255,255,.12)!important;font-weight:700!important;font-size:13px!important;color:#fff!important}.pwv-all:hover{background:rgba(255,255,255,.2)!important}
-.pwv-facts{display:flex;flex-wrap:wrap;gap:10px 30px}.pwv-facts div{min-width:104px}.pwv-facts b{display:block;font:600 20px/1.2 var(--display);letter-spacing:-.015em;white-space:nowrap}.pwv-facts span{font-size:13px;color:var(--pm)}
-.pwv-hero>.pwv-main{position:absolute;left:0;top:0;padding:16px 130px 84px 20px;background:radial-gradient(120% 130% at 0 0,rgba(9,17,23,.86) 0,rgba(9,17,23,.72) 52%,transparent 78%);pointer-events:none}.pwv-hero>.pwv-main>*{pointer-events:auto}
-.pwv-hero>.pwv-main .v small{color:#fff}.pwv-hero>.pwv-main .v{font-size:clamp(26px,4.2cqi,40px)}.pwv-hero>.pwv-main .l{min-height:27px;color:#e6eef2}
-.pwv-hero>.pwv-facts{position:absolute;right:20px;bottom:14px;display:grid;grid-template-columns:auto auto;gap:6px 24px}.pwv-hero>.pwv-facts div{min-width:0}.pwv-hero>.pwv-facts b{font-size:17px}.pwv-hero>.pwv-facts span{font-size:12.5px;color:#d3dee5}
-.pwv-hint{position:absolute;left:20px;bottom:12px;font-size:12px;font-weight:600;color:#fff;padding:4px 10px;border-radius:99px;background:rgba(11,20,26,.55);transition:opacity .3s}.pwv-map.has~.pwv-hint{opacity:0}
+.pwv-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:28px;margin-top:18px;padding-top:20px;border-top:1px solid var(--pwv-hair)}
+.pwv-map{position:relative;overflow:hidden;border-radius:14px;background:var(--pwv-map-bg);box-shadow:0 0 0 1px var(--pwv-hair)}
+.pwv-map img{display:block;width:100%;height:auto;filter:var(--pwv-map-f);opacity:.62}.pwv-map svg.pwv-svg{position:absolute;inset:0;width:100%;height:100%}
+.pwv-map .ar{fill:var(--pwv-map-ink);fill-opacity:var(--o);stroke:var(--pwv-map-edge);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .15s}.pwv-map .ar:hover{fill-opacity:calc(var(--o) + .12)}
+.pwv-map .ring{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}.pwv-map .ring.a{stroke:#1A2129;stroke-width:3.5}.pwv-map .ring.b{stroke:var(--pwv-mark);stroke-width:1.5}
+.pwv-map .pwv-tag{position:absolute;transform:translate(var(--sx,-50%),-50%)!important;display:flex;align-items:center;gap:8px;padding:4px 11px;border-radius:99px;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap;background:var(--pwv-tag);color:var(--pwv-tag-t);box-shadow:0 0 0 1px var(--pwv-tag-l)}
+.pwv-map button.pwv-tag::before{content:"";position:absolute;inset:-9px -4px}.pwv-map button.pwv-tag:hover{text-decoration:underline;text-underline-offset:3px}
+.pwv-map .pwv-tag.hot{background:var(--pwv-top);color:var(--pwv-on);box-shadow:0 0 0 1.5px var(--pwv-tag)}.pwv-map .pwv-tag.no{background:color-mix(in srgb,var(--pwv-tag) 80%,transparent);color:var(--pm);font-weight:500;font-size:12px;pointer-events:none}
 
-/* ---------- кільце зі структурою ---------- */
-.pwv-sun{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:20px;align-items:center;flex:1}
-.pwv-ring{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1}.pwv-ring svg.pwv-svg{width:100%;height:100%}
-.pwv-ring path{cursor:pointer;transition:filter .2s,opacity .2s}.pwv-ring svg.hv path:not(.on){opacity:.38}.pwv-ring svg.hv text{opacity:0}
-.pwv-ring text{pointer-events:none;font:800 13px var(--body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
-.pwv-mid{position:absolute;inset:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;line-height:1.2}
-.pwv-mid b{font:600 clamp(17px,2vw,23px)/1.15 var(--display);letter-spacing:-.02em;white-space:nowrap}.pwv-mid span{font-size:12.5px;color:var(--pm);font-weight:600;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.pwv-leg{display:flex;flex-direction:column;min-width:0}
-.pwv-leg button,.pwv-leg>div{display:grid;grid-template-columns:12px minmax(0,1fr) auto 48px;gap:9px;align-items:center;width:100%;padding:6px;border-radius:10px;font-weight:700;font-size:14.5px;line-height:1.25}
-.pwv-leg button:hover,.pwv-leg button.on{background:var(--ps)}.pwv-leg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pwv-leg i{width:12px;height:12px;border-radius:4px;background:var(--c);opacity:var(--o,1)}.pwv-leg em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.pwv-leg em+em,.pwv-leg>div{color:var(--pm);font-weight:600}
-.pwv-sun.v{display:flex;flex-direction:column;gap:12px}.pwv-sun.v .pwv-ring{width:262px;max-width:100%}.pwv-sun.v .pwv-mid b{font-size:19px}.pwv-sun.v .pwv-ring text{font-size:13px}
-.pwv-sun.v .pwv-leg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-content:start;min-height:104px;width:100%}.pwv-sun.v .pwv-leg em:not(:last-child){display:none}
-.pwv-sun.v .pwv-leg button,.pwv-sun.v .pwv-leg>div{grid-template-columns:11px minmax(0,1fr) auto;gap:7px;padding:4px 5px;font-size:13.5px}
+/* ---------- смуги від однієї лінії ---------- */
+.pwv-bars{--n:120px;--t:0px;--v:66px;--p:54px}
+.pwv-bars .r{display:grid;width:100%;grid-template-columns:var(--n) var(--t) minmax(0,1fr) var(--v) var(--p);align-items:center;min-height:36px;font-variant-numeric:tabular-nums}
+.pwv-bars .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;padding-right:12px}.pwv-bars .n small{display:none;margin-left:6px;font-size:12px;font-weight:500;color:var(--pm)}.pwv-bars .t{overflow:hidden;white-space:nowrap;color:var(--pm);font-size:13px}
+.pwv-bars .k{align-self:stretch;display:flex;align-items:center;border-left:1px solid var(--pwv-axis)}.pwv-bars .k i{position:relative;display:block;height:18px;width:var(--w);min-width:2px;background:var(--pwv-bar);border-radius:0 4px 4px 0}.pwv-bars .hot .k i{background:var(--pwv-top)}
+.pwv-bars .pwv-dot{position:absolute;right:7px;top:50%;margin-top:-4px}
+.pwv-bars .v{text-align:right;font-weight:600;white-space:nowrap}.pwv-bars .p{text-align:right;color:var(--pm);font-size:13px;white-space:nowrap}.pwv-bars .hot :is(.n,.v){font-weight:700}
+.pwv-bars.two .r{grid-template-columns:minmax(0,1fr) auto var(--p);grid-template-areas:"n v p" "k k k";row-gap:3px;padding:7px 0;min-height:48px}
+.pwv-bars.two .n{grid-area:n;white-space:normal;line-height:1.3}.pwv-bars.two .v{grid-area:v}.pwv-bars.two .p{grid-area:p}.pwv-bars.two .k{grid-area:k;height:14px}.pwv-bars.two .k i{height:12px}.pwv-bars.two .t{display:none}
+@media (hover:hover){button.pwv-tr:hover{background:var(--ps)}button.pwv-day:hover,.pwv-bars button.r:hover,.pwv-act button.r:hover,.pwv-stack button.r:hover{background:var(--pwv-hov)}.pwv-bars button.r:hover .n,.pwv-act button.r:hover b,.pwv-stack button.r:hover .pwv-st,.pwv-mini:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
 
-/* ---------- стовпчики ---------- */
-.pwv-cols{position:relative;flex:1 1 330px;min-height:330px}
-.pwv-base{position:absolute;left:0;right:0;bottom:78px;height:1px;background:var(--line)}
-.pwv-col{position:absolute;bottom:0;top:0}html.gg .pwv .pwv-col{transition:left .55s cubic-bezier(.3,.8,.3,1),width .55s,opacity .35s}.pwv-col{display:block}
-.pwv-col i{position:absolute;left:50%;bottom:78px;width:min(28px,62%);transform:translateX(-50%);height:var(--h);min-height:3px;border-radius:7px 7px 0 0;background:var(--c);transition:height .55s cubic-bezier(.3,.8,.3,1),background .3s,filter .2s}.pwv-col:hover i{filter:brightness(1.12)}
-.pwv-col b{position:absolute;left:-8px;right:-8px;bottom:calc(78px + var(--h) + 6px);text-align:center;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;transition:bottom .55s cubic-bezier(.3,.8,.3,1)}
-.pwv-col span{position:absolute;left:0;right:0;top:calc(100% - 71px);text-align:center;font-size:11.5px;line-height:1.22;font-weight:600;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pwv-col small{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:11.5px;color:var(--pm);font-weight:600;white-space:nowrap}
+/* ---------- одна смуга на 100% ---------- */
+.pwv-stack .b{display:flex;gap:2px;height:24px;margin:2px 0 6px}.pwv-stack .b i{display:block;min-width:3px;flex:var(--f) 1 0}.pwv-stack .b i:last-child{border-radius:0 4px 4px 0}
+.pwv-stack .c-ok{background:var(--pwv-3)}.pwv-stack .c-no{background:var(--pwv-debt)}.pwv-stack .c-none{background:repeating-linear-gradient(135deg,var(--pwv-bar) 0 2px,transparent 2px 5px)}.pwv-stack .c-abs{box-shadow:inset 0 0 0 1.5px var(--pwv-bar)}
+.pwv-stack .r{display:grid;width:100%;grid-template-columns:14px minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:54px;padding:6px 0;border-top:1px solid var(--pwv-hair);font-variant-numeric:tabular-nums}.pwv-stack li:first-child .r{border-top:0}
+.pwv-stack .q{width:14px;height:14px;border-radius:3px}.pwv-stack b{display:block;font:600 18px/1.3 var(--display)}.pwv-stack small{display:block;font-size:13px;color:var(--pm)}.pwv-stack .e{text-align:right}.pwv-stack .pwv-st.ok{color:var(--fg)}
+.pwv-st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap;color:var(--fg)}.pwv-st svg{width:15px;height:15px;flex:none}.pwv-st.ok{color:var(--pwv-ok-t)}.pwv-st:is(.no,.part){color:var(--pwv-debt-t)}
 
-/* ---------- порівняння з минулим місяцем: горизонтальні стовпчики ---------- */
-.pwv-hb{display:grid;gap:10px;padding:2px 0 4px}
-.pwv-hr{display:grid;grid-template-columns:78px minmax(0,1fr) 74px;gap:10px;align-items:center}
-.pwv-hr span{font-weight:700;font-size:14px;color:var(--pm)}.pwv-hr:last-child span{color:var(--fg);font-weight:800}
-.pwv-hr u{display:block;height:34px;text-decoration:none;border-left:1px solid var(--line)}
-.pwv-hr i{display:block;height:100%;width:var(--w,0%);border-radius:0 9px 9px 0;background:var(--c);transition:width .7s cubic-bezier(.3,.8,.3,1),background .3s}
-.pwv-hr b{font:600 17px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.pwv-hr.no i{background:repeating-linear-gradient(-45deg,var(--ps) 0 6px,transparent 6px 12px);border:1.5px dashed color-mix(in srgb,var(--fg) 26%,transparent);border-left:0}.pwv-hr.no b{color:var(--pm)}
+/* ---------- рівність: від мережі − спожито = різниця ---------- */
+.pwv-eqv{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 12px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.pwv-eqv b{display:block;font:600 21px/1.25 var(--display);letter-spacing:-.02em;white-space:nowrap}.pwv-eqv small{display:block;font-size:13px;line-height:1.35;color:var(--pm)}.pwv-eqv .o{font-size:19px;line-height:1.4;color:var(--pm)}.pwv-eqv .bad b{color:var(--pwv-debt-t)}
 
-/* ---------- оплата: два кола, площа кола = кВт·год ---------- */
-.pwv-duo{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}.pwv-duo>:last-child{flex:1 1 160px}.pwv-duo>.pwv-rows{flex-basis:182px}
-.pwv-ballw{display:flex;align-items:flex-end;min-height:128px}.pwv-balls{position:relative;transition:width .55s,height .55s}
-.pwv-ball{position:absolute;bottom:0;width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 62%)!important;color:#fff!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center!important;line-height:1.1;overflow:hidden}html.gg .pwv .pwv-ball{transition:width .55s cubic-bezier(.3,.8,.3,1),height .55s cubic-bezier(.3,.8,.3,1),left .55s cubic-bezier(.3,.8,.3,1),filter .2s}
-.pwv-ball:hover{filter:brightness(1.08)}.pwv-ball b{font:600 25px/1.05 var(--display);letter-spacing:-.03em}.pwv-ball span{font-size:12.5px;font-weight:700;margin-top:3px}
-.pwv-ball.s b{font-size:16px}.pwv-ball.s span,.pwv-ball.xs b{display:none}
-.pwv-mks{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pwv-mk{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 9px;align-items:center;width:100%;padding:8px 6px!important;border-radius:12px;line-height:1.25}.pwv-mk:not(:disabled):hover{background:var(--ps)}
-.pwv-mk i{width:12px;height:12px;border-radius:50%;background:var(--c)}.pwv-mk b{font-weight:800;font-size:15px}.pwv-mk em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}.pwv-mk small{grid-column:2/4;font-size:12.5px;color:var(--pm);font-weight:600}
-
-/* ---------- кільце ціни, рядки з відмітками ---------- */
-.pwv-arc{position:relative;width:148px;height:148px}.pwv-arc svg.pwv-svg{width:100%;height:100%;transform:rotate(-90deg)}.pwv-arc circle{fill:none}
-.pwv-arc>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}.pwv-arc b{font:600 21px/1.1 var(--display);letter-spacing:-.025em}.pwv-arc span{font-size:12px;color:var(--pm);font-weight:600;max-width:86px}
-.pwv-rows{display:flex;flex-direction:column;margin-top:10px}.pwv-duo .pwv-rows{margin-top:0}
-.pwv-rows>div{display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:2px 9px;align-items:center;padding:7px 6px;line-height:1.25}
-.pwv-rows i{width:11px;height:11px;border-radius:50%;background:var(--c)}.pwv-rows b{font-weight:800;font-size:14.5px}.pwv-rows small{grid-column:2/4;font-size:12.5px;color:var(--pm);font-weight:600}.pwv-rows em{font-style:normal;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
-.pwv-att{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px 18px}
-.pwv-att button{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:10px 6px;border-radius:12px;width:100%}.pwv-att button:hover{background:var(--ps)}
-.pwv-att i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}.pwv-att svg{width:18px;height:18px}
-.pwv-att b{display:block;font-weight:800;line-height:1.3}.pwv-att small{font-size:13px;color:var(--pm);font-weight:600;line-height:1.35;display:block}
+/* ---------- що зробити ---------- */
+.pwv-act{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 1px}.pwv-act li{border-left:1px solid var(--pwv-hair);padding:0 6px 0 10px}.pwv-act li:first-child{border-left:0;padding-left:0;margin-left:-8px}
+.pwv-act .r{display:grid;width:100%;height:100%;grid-template-columns:minmax(0,1fr) 16px;grid-template-areas:"v g" "x x";gap:4px 8px;align-content:start;padding:6px 8px;border-radius:10px}
+.pwv-act .v{grid-area:v;font:600 22px/1.2 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.pwv-act .v small{font:500 13px/1 var(--body);letter-spacing:0;color:var(--pm);margin-left:6px}.pwv-act .bad .v{color:var(--pwv-debt-t)}
+.pwv-act .x{grid-area:x}.pwv-act b{display:block;font-weight:600;line-height:1.35;text-wrap:pretty}.pwv-act .x small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--pm)}.pwv-act svg{grid-area:g;width:16px;height:16px;color:var(--pm);align-self:center}
 
 /* ---------- кнопки будинків і фільтри ---------- */
 .pwv-bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 .pwv-chip{min-width:0;padding:9px 12px!important;border-radius:16px;background:var(--pc)!important;box-shadow:var(--shadow);line-height:1.22;transition:background .2s}
-.pwv-chip b{display:flex;gap:7px;align-items:center;font-weight:800;font-size:15px;white-space:nowrap}.pwv-chip b::before{content:"";width:10px;height:10px;border-radius:4px;background:var(--c)}
-.pwv-chip.all b::before{background:conic-gradient(var(--pwv-b4),var(--pwv-b11),var(--pwv-b13),var(--pwv-b2),var(--pwv-b5),var(--pwv-b4))}
-.pwv-chip small i{font-style:normal}.pwv-chip small{font-size:12.5px;color:var(--pm);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pwv-chip[aria-pressed=true]{background:var(--fg)!important;color:var(--pc)!important}.pwv-chip[aria-pressed=true] small{color:inherit;opacity:.75}
-.pwv-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pwv-tools input{flex:1 1 230px;max-width:360px;width:auto;border-radius:99px;font-weight:600}
-.pwv-f{padding:8px 14px!important;border-radius:99px;background:var(--pc)!important;box-shadow:inset 0 0 0 1px var(--line);font-weight:700!important;font-size:14px!important;display:flex;gap:7px;align-items:center;white-space:nowrap}.pwv-f i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.pwv-chip b{display:block;font-weight:700;font-size:15px;white-space:nowrap}.pwv-chip small i{font-style:normal}.pwv-chip small{font-size:12.5px;color:var(--pm);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pwv-chip[aria-pressed=true]{background:var(--fg)!important;color:var(--pc)!important}.pwv-chip[aria-pressed=true] small{color:inherit;opacity:.9}
+.pwv-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pwv-tools input{flex:1 1 280px;max-width:380px;width:auto;border-radius:99px;font-weight:600}
+.pwv-f{padding:8px 14px!important;border-radius:99px;background:var(--pc)!important;box-shadow:inset 0 0 0 1px var(--line);font-weight:600!important;font-size:14px!important;color:var(--fg);white-space:nowrap}
 .pwv-f[aria-pressed=true]{background:var(--fg)!important;color:var(--pc)!important;box-shadow:none}
 .pwv-hd{font-weight:600;color:var(--pm)}
+.pwv-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--pm)}.pwv-key span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.pwv-key i{width:14px;height:12px;border-radius:3px}
 
-/* ---------- розріз будинку ---------- */
-.pwv-house{display:flex;flex-direction:column;gap:6px}.pwv-floor{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:stretch}
-.pwv-floor>span{font-size:13px;font-weight:700;color:var(--pm);display:flex;align-items:center;justify-content:flex-end;text-align:right;line-height:1.2}
-.pwv-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:6px}
-.pwv-cell{position:relative;min-height:72px;padding:8px 10px!important;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;line-height:1.18;background:color-mix(in srgb,var(--c) calc(var(--k)*1%),var(--pwv-cell))!important;box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
-.pwv-cell.w{color:#fff!important}.pwv-cell.d{color:#000!important}.pwv-cell small{font-size:12px;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.pwv-cell small i{display:block;font-style:normal;font-weight:600}
-.pwv-cell u{text-decoration:none;display:flex;justify-content:space-between;align-items:baseline;gap:6px}.pwv-cell b{font:600 13px/1 var(--display)}.pwv-cell em{font-style:normal;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
-.pwv-cell.off{background:transparent!important;color:var(--pm)!important}.pwv-cell:hover,.pwv-cell.hl{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--fg)}
-.pwv-scale{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--pm);font-weight:600}.pwv-scale i{width:130px;height:9px;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,var(--pwv-cell)),var(--c));box-shadow:inset 0 0 0 1px var(--line)}
-.pwv-minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.pwv-mini{padding:12px!important;border-radius:16px;background:var(--ps)!important;display:flex;flex-direction:column;gap:3px;justify-content:flex-end}.pwv-mini:hover{box-shadow:inset 0 0 0 2px var(--fg)}
-.pwv-mini p{display:flex;gap:3px;margin:0}.pwv-mini p i{flex:1;height:17px;border-radius:4px;background:color-mix(in srgb,var(--c) calc(var(--k)*1%),var(--pwv-cell));box-shadow:inset 0 0 0 1px var(--line)}.pwv-mini b{margin-top:8px;font-weight:800}.pwv-mini small{font-size:12.5px;color:var(--pm);font-weight:600}
+/* ---------- будинки по поверхах: шкала одна для всіх ---------- */
+.pwv .c1{background:var(--pwv-1)!important;color:var(--pwv-t1);box-shadow:inset 0 0 0 1px var(--pwv-bar)}.pwv .c2{background:var(--pwv-2)!important;color:var(--pwv-t2)}.pwv .c3{background:var(--pwv-3)!important;color:var(--pwv-t3)}.pwv .c4{background:var(--pwv-4)!important;color:var(--pwv-t4)}
+.pwv .c0{box-shadow:inset 0 0 0 1px var(--pwv-axis)}.pwv .cw{border:1.5px dashed var(--pwv-bar)!important}
+.pwv-minis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 20px}.pwv-mini{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding:8px 0 4px!important}
+.pwv-mini .fls{display:block;padding-bottom:3px;margin-bottom:9px;border-bottom:1px solid var(--pwv-axis)}.pwv-mini .fl{display:flex;gap:2px;height:15px;margin-top:2px}.pwv-mini .fl i{flex:1 1 0;min-width:0;border-radius:2px}
+.pwv-mini b{font-weight:600;line-height:1.35}.pwv-mini small{font-size:13px;color:var(--pm);font-variant-numeric:tabular-nums}.pwv-mini small i{font-style:normal}
+.pwv-house{display:flex;flex-direction:column;gap:2px}.pwv-floor{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:stretch}.pwv-floor>span{font-size:13px;color:var(--pm);align-self:center;line-height:1.2}
+.pwv-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:2px;padding-left:3px;border-left:1px solid var(--pwv-axis)}
+.pwv-cell{min-height:64px;border-radius:4px;padding:7px 9px!important;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.3;min-width:0}
+.pwv-cell>span{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap}.pwv-cell>span b{display:inline-flex;align-items:center;gap:8px;font:600 15px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.pwv-cell em{font-style:normal;font-weight:600;font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;hyphens:auto}.pwv-cell:is(.c0,.cw){color:var(--pm)}.pwv-cell:is(.c0,.cw) em{font-weight:500}
+.pwv-cell.hl{outline:2px solid var(--fg);outline-offset:-1px;z-index:1}
 
 /* ---------- список за номерами приміщень ---------- */
 .pwv-list{padding:6px 0 4px;overflow:hidden}
 .pwv-tr{display:grid;grid-template-columns:112px minmax(0,1.5fr) minmax(130px,1fr) 104px 150px 112px 132px;gap:14px;align-items:center;width:100%;padding:9px 20px!important;border-top:1px solid var(--line)!important;transition:background .15s}
 .pwv-tr.g{grid-template-columns:112px minmax(0,1.5fr) minmax(130px,1fr) 130px 112px 124px}
-.pwv-tr.th{border:0!important;font-size:12.5px;color:var(--pm);font-weight:700;line-height:1.25;padding-block:10px!important}button.pwv-tr:hover{background:var(--ps)}
-.pwv-tr .r{text-align:right;font-variant-numeric:tabular-nums}.pwv-tr .big{font-weight:800;font-size:16px}
+.pwv-tr.th{border:0!important;font-size:12.5px;color:var(--pm);font-weight:600;line-height:1.25;padding-block:10px!important}html.gg :is(.pwv-tr,.pwv-day):focus-visible{outline-offset:-2px}
+/* рамка фокуса на карті й між клітинками лежить на підкладці, інакше зливається з графітом */
+html.gg .pwv-map .pwv-tag:focus-visible,html.gg .pwv-cells .pwv-cell:focus-visible{outline-offset:2px;box-shadow:0 0 0 6px var(--surface);z-index:2}
+.pwv-tr .pp,.pwv-tr.th>:last-child:not(.r){padding-left:10px}.pwv-tr .r{text-align:right;font-variant-numeric:tabular-nums}.pwv-tr .big{font-weight:700;font-size:16px}
 .pwv-rm{font:600 15px/1.2 var(--display);letter-spacing:-.02em}.pwv-rm small{font:600 12px/1.2 var(--body);color:var(--pm);letter-spacing:0}
-.pwv-nm{min-width:0}.pwv-nm b{display:block;font-weight:800;line-height:1.25}.pwv-nm small{display:block;font-size:12.5px;color:var(--pm);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
-.pwv-sh{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--pm);font-variant-numeric:tabular-nums}.pwv-sh i{height:9px;border-radius:0 5px 5px 0;background:linear-gradient(90deg,var(--c) var(--w),var(--ps) var(--w))}
+.pwv-nm{min-width:0}.pwv-nm b{display:block;font-weight:700;line-height:1.25}.pwv-nm small{display:block;font-size:12.5px;color:var(--pm);font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+.pwv-sh{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--pm);font-variant-numeric:tabular-nums}.pwv-sh i{height:10px;border-radius:0 4px 4px 0;background:linear-gradient(90deg,var(--pwv-bar) var(--w),var(--ps) var(--w))}
 .pwv-tr.off{color:var(--pm)}.pwv-tr.off .pwv-rm,.pwv-tr.off b{font-weight:600}
-.pwv-fl{padding:9px 20px 7px;font-weight:800;font-size:13.5px;color:var(--pm);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;background:var(--ps);font-variant-numeric:tabular-nums}.pwv-fl.b{color:var(--fg)}
-.pwv-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:13px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap}.pwv-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.pwv-tot{padding:13px 20px;border-top:2px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:800;font-variant-numeric:tabular-nums}.pwv-tot span{color:var(--pm);font-weight:600}
+.pwv-fl{padding:9px 20px 7px;font-weight:700;font-size:13.5px;color:var(--pm);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;background:var(--ps);font-variant-numeric:tabular-nums}.pwv-fl.b{color:var(--fg)}
+.pwv-tot{padding:13px 20px;border-top:2px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:700;font-variant-numeric:tabular-nums}.pwv-tot span{color:var(--pm);font-weight:600}
 .pwv-none{margin:0;padding:14px 20px;color:var(--pm);font-weight:600}
 .pw-ns.pwv-ns4{grid-template-columns:repeat(4,minmax(0,1fr))}
 
+/* ---------- ввід проти спожитого ---------- */
+.pwv-bal{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+.pwv-bal .r{display:grid;grid-template-columns:136px minmax(0,1fr) 116px;column-gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--pwv-hair);font-variant-numeric:tabular-nums}
+.pwv-bal .n b{display:flex;align-items:center;gap:10px;font-weight:600}.pwv-bal small{display:block;font-size:12.5px;line-height:1.4;color:var(--pm)}
+.pwv-bal .k{border-left:1px solid var(--pwv-axis);display:flex;flex-direction:column;gap:4px;padding:2px 0}.pwv-bal .k>div{display:flex;align-items:center;height:18px;font-size:13px;white-space:nowrap}
+.pwv-bal .k i{display:block;height:16px;width:calc((100% - 118px)*var(--w));min-width:2px;border-radius:0 4px 4px 0}.pwv-bal .k em{font-style:normal;margin-left:8px}.pwv-bal .k .no{color:var(--pm)}
+:is(.pwv-bal,.pwv-key) .in{background:var(--pwv-bar)}:is(.pwv-bal,.pwv-key) .us{background:var(--pwv-4)}
+.pwv-bal .d{text-align:right}.pwv-bal .d b{display:block;font:600 20px/1.25 var(--display);letter-spacing:-.02em;white-space:nowrap}.pwv-bal .bad .d b{color:var(--pwv-debt-t)}
+
 /* ---------- генератори ---------- */
-.pwv-night{position:relative;overflow:hidden;border-radius:20px;padding:22px 26px 18px;color:#eef4f7;display:flex;flex-direction:column;--pm:#a9bcc7;background:radial-gradient(120% 70% at 62% 78%,rgba(255,196,112,.13),transparent 60%),linear-gradient(180deg,#131e28 0%,#1a2b37 58%,#25414c 100%);box-shadow:0 0 0 1px rgba(10,22,30,.5),inset 0 1px 0 rgba(255,255,255,.10),0 24px 44px -26px rgba(12,30,42,.9)}
-.pwv-top{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between;align-items:flex-end}
-.pwv-days{position:relative;flex:1 1 232px;min-height:232px;margin-top:18px;display:flex;gap:6px;align-items:stretch}.pwv-days::after{content:"";position:absolute;left:0;right:0;bottom:51px;height:1px;background:rgba(255,255,255,.22);pointer-events:none}
-.pwv-day{flex:1 1 0;min-width:0;position:relative;border-radius:12px;transition:opacity .3s;--k:0;--hh:calc((100% - 84px)*var(--k))}button.pwv-day:hover{background:rgba(255,255,255,.05)}
-.pwv-day u{position:absolute;left:50%;transform:translateX(-50%);bottom:52px;height:var(--hh);transition:height .45s cubic-bezier(.3,.8,.3,1);width:min(34px,64%);display:flex;flex-direction:column;gap:2px;text-decoration:none}
-.pwv-day u i{display:block;flex:1 1 0;min-height:0}.pwv-day u i.top{border-radius:7px 7px 0 0}
-.pwv-day b{position:absolute;left:0;right:0;bottom:calc(60px + var(--hh));text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;transition:bottom .45s cubic-bezier(.3,.8,.3,1)}
-.pwv-day span{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-weight:800;font-size:14px}.pwv-day small{position:absolute;left:-4px;right:-4px;bottom:6px;text-align:center;font-size:11.5px;color:var(--pm);font-weight:600;white-space:nowrap}
-.pwv-day small i{font-style:normal}.pwv-day small i+i{display:none}.pwv-day.z span{color:var(--pm);font-weight:600}.pwv-days.has .pwv-day[aria-pressed=false] u{opacity:.35}
-.pwv-days.many{gap:3px;overflow-x:auto}.pwv-days.many .pwv-day{min-width:24px}.pwv-days.many small{display:none}.pwv-days.many b{left:50%;right:auto;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:12.5px}.pwv-days.many .pwv-day{--hh:calc((100% - 112px)*var(--k))}
-.pwv-nod{align-self:center;margin:0 auto 40px;color:var(--pm);font-weight:600;text-align:center}
-.pwv-glg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:13px;color:var(--pm);font-weight:600}.pwv-glg span{display:flex;gap:7px;align-items:center}.pwv-glg i{width:11px;height:11px;border-radius:4px}
-.pwv-gens{grid-column:span 7;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.pwv-kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;margin:0;font-size:14px}.pwv-kv dt{color:var(--pm);font-weight:600}.pwv-kv dd{margin:0;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
-.pwv-eq{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:14px;font-weight:700;font-size:14px;color:var(--pm)}.pwv-eq span{padding:5px 12px;border-radius:99px;background:var(--ps);color:var(--fg)}
-.pwv-det summary{cursor:pointer;font-weight:700}.pwv-det p{margin:6px 0 10px}
+.pwv-days{display:flex;flex:1 1 auto;margin-top:14px;overflow-x:auto}.pwv-day{flex:1 1 0;min-width:0;display:flex!important;flex-direction:column;text-align:center!important;font-variant-numeric:tabular-nums;border-radius:8px 8px 0 0}.pwv-days.many .pwv-day{min-width:38px}
+.pwv-day u{flex:1 1 auto;min-height:204px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-decoration:none;border-bottom:1px solid var(--pwv-axis)}.pwv-day b{font-weight:600;font-size:13px;line-height:1.3;margin:6px 0 4px}
+.pwv-day .pr{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;height:calc(var(--m)*168px)}.pwv-day .pr i{width:min(20px,38%);height:var(--y);border-radius:4px 4px 0 0}
+:is(.pwv-days,.pwv-key) .g1{background:var(--pwv-4)}:is(.pwv-days,.pwv-key) .g2{background:var(--pwv-bar)}:is(.pwv-days,.pwv-key) .g3{background:var(--pwv-1);box-shadow:inset 0 0 0 1px var(--pwv-bar)}
+.pwv-day span{padding:7px 0 5px;font-size:13px;font-weight:600}.pwv-day.z span{font-weight:500;color:var(--pm)}.pwv-days.has .pwv-day[aria-pressed=false] .pr{opacity:.55}.pwv-day[aria-pressed=true] span{text-decoration:underline;text-decoration-color:var(--pwv-top);text-decoration-thickness:3px;text-underline-offset:4px}
+.pwv table.pwv-cmp{min-width:0;width:100%;border-collapse:collapse;font-size:14px}.pwv .pwv-cmp :is(th,td){padding:6px 0 6px 14px!important;border-top:1px solid var(--pwv-hair);text-align:right;background:none;font-weight:600;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;color:var(--fg)!important;white-space:nowrap;position:static}.pwv .pwv-cmp thead :is(th,td){border-top:0;padding-top:0!important}
+.pwv .pwv-cmp tbody th{text-align:left;font-weight:500!important;color:var(--pm)!important;white-space:normal;padding-left:0!important}
 .pwv-ck{flex-direction:row!important;align-items:center;gap:10px!important;color:var(--fg)!important;font-size:15px!important}.pwv-ck input{width:20px!important;height:20px!important;min-height:0!important;margin:0!important;flex:none}
+.pwv-det summary{cursor:pointer;font-weight:700}.pwv-det p{margin:6px 0 10px}
 .pwv-dfs{display:flex;flex-direction:column;gap:2px;margin-top:8px}.pwv-dfs b{font-size:13.5px}.pwv-dfs small{color:var(--muted);font-size:13px}
 
 /* ---------- питання ---------- */
-.pwv-q{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px 30px;align-items:start}.pwv-q h3{margin:0 0 8px;font:800 17px/1.35 var(--body)}.pwv-q p{margin:0 0 8px;color:var(--pm);line-height:1.5}
+.pwv-q{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px 30px;align-items:start}.pwv-q h3{margin:0 0 8px;font:700 17px/1.35 var(--body)}.pwv-q p{margin:0 0 8px;color:var(--pm);line-height:1.5}
 .pwv-q .a{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--ps)}.pwv-q .a p{margin:2px 0 0;color:var(--fg);font-weight:600}.pwv-q .a textarea{width:100%}
-.pwv-dn summary{cursor:pointer;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:12px;list-style:none}.pwv-dn summary::-webkit-details-marker{display:none}.pwv-dn summary span{font-size:13.5px;font-weight:600}
-.pwv-fx{padding:10px 0;border-top:1px solid var(--line)}.pwv-fx:first-of-type{margin-top:12px}.pwv-fx b{display:block;font-weight:800}.pwv-fx p{margin:2px 0}.pwv-fx small{display:block;color:var(--pm);font-size:13.5px;line-height:1.45}
+.pwv-dn summary{min-height:44px;align-items:center;cursor:pointer;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:12px;list-style:none}.pwv-dn summary::-webkit-details-marker{display:none}.pwv-dn summary span{font-size:13.5px;font-weight:600}
+.pwv-fx{padding:10px 0;border-top:1px solid var(--line)}.pwv-fx:first-of-type{margin-top:12px}.pwv-fx b{display:block;font-weight:700}.pwv-fx p{margin:2px 0}.pwv-fx small{display:block;color:var(--pm);font-size:13.5px;line-height:1.45}
 
-.pwv-tip{position:fixed;z-index:95;left:0;top:0;pointer-events:none;max-width:270px;padding:10px 13px;border-radius:13px;background:#14212b;color:#eef4f7;font-size:13.5px;line-height:1.4;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);opacity:0;transition:opacity .12s}.pwv-tip.on{opacity:1}.pwv-tip b{display:block;font-size:14.5px}.pwv-tip span{display:block;color:#b9c9d2}
+.pwv-tip{position:fixed;z-index:95;left:0;top:0;pointer-events:none;max-width:270px;padding:10px 13px;border-radius:12px;background:#1A2129;color:#F4F7F9;font-size:13px;line-height:1.45;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 14px 30px -12px rgba(0,0,0,.6);opacity:0;transition:opacity .12s}.pwv-tip.on{opacity:1}.pwv-tip b{display:block;font-size:15px;font-weight:600}.pwv-tip span{display:block;color:#C6D0D8}
 
-/* під липкою шапкою тут буває темна карта: шапка щільніша */
+/* під липкою шапкою тут карта й темні смуги: шапка щільніша */
 html.gg:has(.pwv) header.top{background:color-mix(in srgb,var(--surface) 86%,transparent)!important}
 /* кнопки «Генераторів»: на телефоні переносяться, а не ховаються */
 .pwv-acts{display:flex;flex-wrap:wrap;gap:8px}
 
-/* Ширину рахуємо від самого модуля (pwv) і від колонки з картою (pwh), а не від вікна: збоку меню застосунку */
-.pwv-w{container-type:inline-size;container-name:pwv pwh;min-width:0}.pwv-l{container-type:inline-size;container-name:pwh}.pwv-night{container-type:inline-size;container-name:pwn}
-@container pwv (max-width:1100px){.pwv-tr{grid-template-columns:96px minmax(0,1.4fr) minmax(110px,1fr) 92px 130px 128px;gap:12px}.pwv-tr .tz{display:none}}
-@container pwv (max-width:999px){.pwv-c5,.pwv-c6,.pwv-c7,.pwv-gens{grid-column:span 12}
-  /* без власного блока .pwv-l не може бути контейнером: ширину карти тоді беремо від .pwv-w */
-  .pwv-l,.pwv-r{display:contents}.pwv-l{container-type:normal}.o1,.o2,.o3{grid-column:span 12}.o4,.o5{grid-column:span 6}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}
-  .pwv-sun.v{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px}.pwv-sun.v .pwv-ring{width:100%}.pwv-sun.v .pwv-leg{grid-template-columns:1fr}.pwv-sun.v .pwv-leg em:not(:last-child){display:inline}.pwv-sun.v .pwv-leg button,.pwv-sun.v .pwv-leg>div{grid-template-columns:12px minmax(0,1fr) auto 52px}}
-@container pwv (max-width:1060px){.pwv-chip small i{display:none}}
-@container pwv (max-width:900px){.pwv-q{grid-template-columns:1fr}.pwv-bar{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.pwv-chip small i{display:inline}
+/* Ширину рахуємо від самого модуля, а не від вікна: збоку меню застосунку */
+.pwv-w{container-type:inline-size;container-name:pwv;min-width:0}
+@container pwv (min-width:901px){.pwv-g>.pwv-card>.pwv-bars:not(.two){flex:1 1 auto;display:flex;flex-direction:column}.pwv-g>.pwv-card>.pwv-bars:not(.two)>li{flex:1 1 auto;display:flex;max-height:52px}}
+@container pwv (max-width:1100px){.pwv-tr{grid-template-columns:96px minmax(0,1.4fr) minmax(110px,1fr) 92px 130px 128px;gap:12px}.pwv-tr .tz{display:none}.pwv-chip small i{display:none}.pwv-nums dl>div{padding:0 16px}.pwv-nums dd{font-size:21px}}
+@container pwv (max-width:900px){.pwv-g,.pwv-spread{grid-template-columns:minmax(0,1fr)}.pwv-spread{gap:18px}.pwv-q{grid-template-columns:1fr}.pwv-bar{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.pwv-chip small i{display:inline}.pwv-minis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pwv-act{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.pwv-act li:nth-child(odd){border-left:0;padding-left:0;margin-left:-8px}.pwv-act li:last-child:nth-child(odd){grid-column:1/-1}
   .pwv-tr{grid-template-columns:78px minmax(104px,1.5fr) minmax(60px,.8fr) 78px 104px 122px;gap:10px}.pwv-tr.g{grid-template-columns:78px minmax(104px,1.5fr) minmax(60px,.8fr) 90px 80px 100px}}
-@container pwh (max-width:790px){.pwv-hero:not(.in){display:flex;flex-direction:column}.pwv-hero>.pwv-facts{position:static;grid-template-columns:repeat(4,auto);justify-content:space-between;padding:12px 20px 15px}.pwv-hint{display:none}}
-@container pwh (max-width:760px){.pwv-map .pwv-tag{padding:3px 8px 4px;border-radius:10px}.pwv-tag b{font-size:12.5px}.pwv-tag small{font-size:12px}}
-@container pwv (max-width:660px){.pwv-g,.pwv-in,.pwv-l,.pwv-r{gap:12px}.o4,.o5{grid-column:span 12}.pwv-card{padding:15px 14px}.pwv-list{padding:0 0 4px}.pwv-tr.th+.pwv-fl{border-top:0}.pwv-fl{flex-wrap:wrap;gap:2px 12px}.pwv-fl>:last-child{margin-left:auto;text-align:right}.pwv-tools input{flex:1 1 100%;max-width:none}.pwv-f,.pwv-q .btn{min-height:44px}.pwv-leg button,.pwv-leg>div{padding-block:10px}.pwv-night{padding:18px 16px 14px;border-radius:20px}
-  .pwv-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;width:100%}.pwv-facts div{min-width:0}.pwv-facts b{font-size:17px}.pwv-facts span{display:block;line-height:1.3}
-  .pwv-hero>.pwv-main{position:static;order:-1;background:none;padding:15px 16px 12px}.pwv-hero>.pwv-facts{padding:12px 16px 15px;gap:10px 16px;grid-template-columns:1fr 1fr}
-  .pwv-map .pwv-tag{padding:3px 7px 4px;border-radius:9px}.pwv-tag b{font-size:11.5px;gap:4px}.pwv-tag b::before{width:7px;height:7px}.pwv-tag small{font-size:11px}.pwv-map .pwv-tag.no{padding:3px 6px}.pwv-tag.no b{font-size:10.5px}.pwv-tag.no small{display:none}
-  .pwv-sun,.pwv-sun.v{grid-template-columns:1fr;gap:12px}.pwv-ring,.pwv-sun.v .pwv-ring{max-width:270px;justify-self:center}.pwv-cols{min-height:310px;flex-basis:310px}
-  .pwv-floor{grid-template-columns:1fr;gap:4px}.pwv-floor>span{justify-content:flex-start}.pwv-cells{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}
+@container pwv (max-width:660px){.pwv-g,.pwv-in{gap:12px}.pwv-card{padding:17px 15px}.pwv-list{padding:0 0 4px}.pwv-tr.th+.pwv-fl{border-top:0}.pwv-fl{flex-wrap:wrap;gap:2px 12px}.pwv-fl>:last-child{margin-left:auto;text-align:right}.pwv-tools input{flex:1 1 100%;max-width:none}.pwv-f,.pwv-q .btn,:is(.pwv-foot,.pwv-fx) .pwv-lnk{min-height:44px}
+  .pwv-nums{display:block}.pwv-nums .l{min-height:0;margin:0 0 2px}.pwv-nums .v{font-size:48px}.pwv-nums .v small{font-size:15px;margin-left:.5em}.pwv-nums dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 0;margin:14px 0 0}.pwv-nums dl.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.pwv-nums dl>div{padding:0 8px 0 10px}.pwv-nums dd{font-size:19px}.pwv-nums dt{font-size:12.5px}
+  .pwv-map .pwv-tag{font-size:12px;padding:2px 8px;gap:7px}.pwv-bars .r{min-height:44px}.pwv-key{gap:4px 12px}
+  .pwv-bars.auto .r{grid-template-columns:minmax(0,1fr) auto var(--p);grid-template-areas:"n v p" "k k k";row-gap:3px;padding:7px 0;min-height:48px}.pwv-bars.auto .n{grid-area:n}.pwv-bars.auto .n small{display:inline}.pwv-bars.auto .v{grid-area:v}.pwv-bars.auto .p{grid-area:p}.pwv-bars.auto .k{grid-area:k;height:14px}.pwv-bars.auto .k i{height:12px}.pwv-bars.auto .t{display:none}
+  .pwv-eqv{gap:6px 8px}.pwv-eqv b{font-size:17px}.pwv-eqv small{font-size:12px}.pwv-eqv .o{font-size:16px;line-height:1.33}
+  .pwv-act{grid-template-columns:minmax(0,1fr);row-gap:0}.pwv-act li{border-left:0;padding:0!important;margin:0!important;border-top:1px solid var(--pwv-hair)}.pwv-act li:first-child{border-top:0}.pwv-act .r{grid-template-columns:78px minmax(0,1fr) 16px;grid-template-areas:"v x g";column-gap:12px;align-items:center;padding:10px 0;border-radius:0}.pwv-act .v{font-size:17px;text-align:right}.pwv-act .v small{display:block;font-size:12px;line-height:1.35;margin:0}
+  .pwv-floor{grid-template-columns:1fr;gap:3px;margin-top:6px}.pwv-cells{padding-left:0;border-left:0;grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}
   .pwv-tr,.pwv-tr.g{grid-template-columns:minmax(0,1fr) 124px;gap:3px 12px;padding:11px 14px!important}.pwv-tr.th{display:none}.pwv-tr .pwv-rm{grid-column:1;grid-row:1}.pwv-tr .pwv-nm{grid-column:1;grid-row:2}.pwv-tr .pwv-sh{grid-column:1;grid-row:3;margin-top:3px}
   .pwv-tr .big{grid-column:2;grid-row:1}.pwv-tr .pwv-av,.pwv-tr .kw{grid-column:2;grid-row:2;font-size:13px}.pwv-tr .pp{grid-column:2;grid-row:3;justify-self:end;margin-top:3px}.pwv-tr.g .pwv-av{display:none}.pwv-tr.off .pwv-av,.pwv-tr.off .kw,.pwv-tr.off .big{display:none}.pwv-tr.off .pp{grid-row:1/3;align-self:center}
   .pwv-tr .r[data-l]::after{content:" " attr(data-l);font-size:12px;font-weight:600;color:var(--pm)}.pwv-fl,.pwv-tot{padding-inline:14px}
-  .pwv-bar{gap:6px}.pwv-chip{padding:7px 4px 8px!important;border-radius:13px;text-align:center!important}.pwv-chip b{font-size:12px;gap:4px;justify-content:center}.pwv-chip b::before{width:7px;height:7px;border-radius:3px}.pwv-chip small{font-size:11.5px}.pwv-chip small i{display:none}
-  .pwv-minis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pwv-days{gap:2px;min-height:210px;overflow-x:auto}.pwv-day{flex:1 0 24px}.pwv-day small{white-space:normal;line-height:1.1;font-size:10.5px;bottom:auto;top:calc(100% - 23px)}.pwv-day small i:not(:only-child){display:none}.pwv-day small i+i{display:inline!important}.pwv-day b{font-size:12px}.pwv-gens{grid-template-columns:1fr}.pwv-arc{width:126px;height:126px}}
-@container pwn (max-width:690px){.pwv-day small{white-space:normal;line-height:1.1;font-size:10.5px;bottom:auto;top:calc(100% - 23px);left:0;right:0}.pwv-days.many small{display:none}}
-@container pwv (max-width:360px){.pwv-hr{grid-template-columns:70px minmax(0,1fr) 68px}}
-@media (prefers-reduced-motion:reduce){.pwv *,.pwv *::before,.pwv *::after{transition:none!important;animation:none!important}}
+  .pwv-bar{gap:6px}.pwv-chip{padding:7px 4px 8px!important;border-radius:13px;text-align:center!important}.pwv-chip b{font-size:12.5px}.pwv-chip small{font-size:11.5px}.pwv-chip small i{display:none}
+  .pwv-minis{gap:12px 14px}.pwv-mini .fl{height:12px}.pwv-mini small i{display:none}
+  .pwv-bal .r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n d" "k k";row-gap:8px}.pwv-bal .n{grid-area:n}.pwv-bal .k{grid-area:k}.pwv-bal .d{grid-area:d}
+  .pwv-day{min-width:28px}.pwv-day u{min-height:176px}.pwv-day .pr{height:calc(var(--m)*140px)}.pwv-day :is(b,span){font-size:12px}}
+@media (pointer:coarse){.pwv-f,.pwv-bars button.r{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.pwv *,.pwv *::before,.pwv *::after,.pwv-tip{transition:none!important;animation:none!important}}
 </style>
 <script>
 
@@ -6174,17 +6144,17 @@ const PW_IMG={
 /* договірну потужність сховано; дані eSet/power і код імпорту лишаються. true — повернути блоки в «Мережу» й картку резидента */
 const PW_POWER=false;
 const PW_TABS=[['home','Огляд'],['ten','Орендарі'],['net','Мережа та баланс'],['gen','Генератори'],['dq','Питання']];
-/* порядок і колір будинків сталі в усьому модулі; x — усі, хто не закріплений за будинком */
-const PW_B=[['1.1','Будинок 1.1','Буд. 1.1','b11'],['1.2','Будинок 1.2','Буд. 1.2','b12'],['1.3','Будинок 1.3','Буд. 1.3','b13'],['2','Будинок 2','Буд. 2','b2'],['4','Будинок 4','Буд. 4','b4'],['5','Ресторан La Luce','Ресторан','b5'],['x','Інші, поза будинками','Інші','bx']].map(([id,n,sh,c])=>({id,n,sh,c:'var(--pwv-'+c+')'}));
+/* порядок будинків сталий в усьому модулі; x — усі, хто не закріплений за будинком */
+const PW_B=[['1.1','Будинок 1.1','Буд. 1.1'],['1.2','Будинок 1.2','Буд. 1.2'],['1.3','Будинок 1.3','Буд. 1.3'],['2','Будинок 2','Буд. 2'],['4','Будинок 4','Буд. 4'],['5','Ресторан La Luce','Ресторан'],['x','Інші, поза будинками','Інші']].map(([id,n,sh])=>({id,n,sh}));
 const PW_BY=Object.fromEntries(PW_B.map(b=>[b.id,b]));
 const PW_MN={g:['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],l:['січні','лютому','березні','квітні','травні','червні','липні','серпні','вересні','жовтні','листопаді','грудні'],i:['січнем','лютим','березнем','квітнем','травнем','червнем','липнем','серпнем','вереснем','жовтнем','листопадом','груднем']};
 /* назва місяця: без k — «листопад», g — «листопада», l — «листопаді», i — «листопадом» */
 const pwMon=(per,k)=>k?PW_MN[k][+per.slice(5,7)-1]:perLabel(per).split(' ')[0].toLowerCase();
 const pwDm=d=>+d.slice(8)+' '+pwMon(d,'g');
-const pwRez=n=>n+' '+plural(n,'резидент','резиденти','резидентів');
+const pwRez=n=>n+'\u00a0'+plural(n,'резидент','резиденти','резидентів');
 const pwAdd=(L,f)=>L.reduce((s,x)=>s+(+f(x)||0),0);
-/* вузли екранів живуть між перемальовуваннями: діаграми плавно переходять, а не будуються заново */
-const PWS={home:null,gen:null,D:null,G:null};
+/* знімки карти живуть між перемальовуваннями, щоб не блимали; ask — ще не збережені відповіді на питання */
+const PWS={img:{}};
 /* обгортка: від її ширини залежить розкладка */
 const pwW=(c,...k)=>el('div',{class:'pwv-w'},el('div',{class:'pwv '+c},...k));
 
@@ -6234,18 +6204,18 @@ function pwPrev(D){if(D.prevS!==undefined)return D.prevS;if(!D.pp)return D.prevS
 function pwPayG(D,b){const G={};pwO(D).filter(o=>o.on&&o.pay!=='other'&&pwIn(o,b)).forEach(o=>{const g=G[o.pay]=G[o.pay]||{k:0,L:[]};g.k+=o.net;g.L.push(o);});for(const k in G)G[k].n=pwUniq(G[k].L);return G;}
 
 /* ---- питання місяця: лише те, на що в таблицях і договорах немає відповіді, по одному на тему ----
-   id — стала частина ключа, v — числа, від яких залежить відповідь: змінились числа — питання повертається. D.fix — що розібрано за правилами */
+   id — стала частина ключа, v — числа, від яких залежить відповідь: змінились числа — питання повертається; n — [скільки, одиниця, що зробити, пояснення] для «Потребує уваги». D.fix — що розібрано за правилами */
 function pwWarn(D){const {P,C,per}=D,R=P.rows,W=[];const chk=((S.eS||{}).checks||{}).m||{},N=v=>pwN(v,0),uq=L=>[...new Set(L)],mon=pwMon(per);
   const ask=(k,id,v,o)=>{const h=pwHash(per+'|?'+k+'|'+id),q=chk[h];W.push({k,h,v:String(v),b:[],...o,d:o.d.filter(Boolean),done:!!(q&&q.a&&q.v===String(v)),dn:q});};const fix=(n,t,d)=>{if(n)D.fix.push({n,t,d});};
   const bill=r=>['ten','part','est'].includes(r.t),nm=r=>r.c?pwShort(pwRes(r.c)):r.b||pwTypeName(r.t),ct=c=>(pwE(c)||{}).ct||{},bs=L=>uq(L.flat()).filter(x=>PW_BY[x]);
   /* показник знято до кінця місяця: той самий лічильник є ще раз, попередній = поточному, а нового показника немає */
   R.forEach(a=>{if(!a.c||!pwSn(a.f)||a.h==null||!bill(a))return;const z=R.find(q=>q!==a&&q.c===a.c&&pwSn(q.f)===pwSn(a.f)&&q.k===a.h&&q.h==null);if(!z)return;const c=pwRes(a.c),m=(a.s||'').match(/(\d{3,})\s+(\d{1,2}\.\d{1,2})/),dk=m&&+m[1]>a.h?(+m[1]-a.h)*pwCoef(a):0;
     const tm=(Object.values(z.bad||{}).join(' ').match(/(\d{1,2})\.(\d{1,2})\.?\s*(\d{1,2}:\d{2})?/)||[]),day=tm[1]?+tm[1]+' '+PW_MN.g[+tm[2]-1]:'',cn=pwAdd(R.filter(q=>q.c===a.c&&q.t==='ctrl'&&q.n>0),q=>q.n),p2=dk&&P.sup!=null?(P.sup-C.net-dk)/(C.net+dk)*100:null;
-    ask('early',pwSn(a.f),a.h+'/'+dk,{sh:pwShort(c),c:[c],b:bs([a.x]),t:dk?pwShort(c)+': '+N(dk)+' кВт·год'+(day?' після '+day:'')+' нікому не виставлено':pwShort(c)+': показник знято до кінця місяця',
+    ask('early',pwSn(a.f),a.h+'/'+dk,{sh:pwShort(c),c:[c],b:bs([a.x]),n:dk?[dk,pwKwh,'Виставити рахунок «'+pwShort(c)+'»','спожито'+(day?' після '+day:'')+', нікому не виставлено']:null,t:dk?pwShort(c)+': '+N(dk)+' кВт·год'+(day?' після '+day:'')+' нікому не виставлено':pwShort(c)+': показник знято до кінця місяця',
       d:[(day?'Показник знято '+day+(tm[3]?' о '+tm[3]:''):'Показник знято раніше')+' ('+N(a.h)+')'+(dk?', а '+m[2]+' лічильник уже показував '+N(+m[1])+'.':'.')+(cn?' Контрольний лічильник за ті самі дні нарахував '+N(cn)+' кВт·год, тож споживання справжнє.':''),p2!=null?'Поки що ці кВт·год у транзиті: без них він був би '+pwN(p2,2)+'%, а не '+pwN(C.pct,2)+'%.':null],w:'Енергетик',a:'Включити їх у '+pwMon(perShift(per,1))+' чи донарахувати за '+mon+'?'});});
   /* реактивна енергія, яку немає кому виставити */
   if(Math.abs(C.kvarFree)>.5){const x=(C.kvarRow||{}).x||'',M={};R.filter(r=>r.c&&bill(r)&&(!x||r.x===x)&&(r.hr!=null||r.kr!=null)).forEach(r=>{const z=M[nm(r)]=M[nm(r)]||{v:0,no:0};if(r.hr!=null&&r.kr!=null)z.v+=(r.hr-r.kr)*pwCoef(r);else z.no++;});const L=Object.entries(M).map(([n,z])=>n+(z.no?' (немає попереднього показника)':' ('+N(z.v)+' за '+mon+')'));
-    ask('kvar',x,C.kvarFree,{sh:'реактивна'+(x?' в '+x:''),b:bs([x]),t:'Кому виставити '+N(C.kvarFree)+' кВАр·год реактивної енергії'+(x?' в будинку '+x:''),d:[C.kvarRow?'У таблиці це число стоїть на рядку «'+C.kvarRow.b+'», без резидента.':'Це різниця між загальною й виставленою реактивною енергією.',L.length?'Реактивну'+(x?' в '+x:'')+' рахують лічильники: '+L.join(', ')+'.':null],w:'Енергетик',a:'Кому з них виставити чи як поділити?'});}
+    ask('kvar',x,C.kvarFree,{sh:'реактивна'+(x?' в '+x:''),b:bs([x]),n:[C.kvarFree,'кВАр·год','Вирішити, кому виставити реактивну енергію',x?'будинок '+x:''],t:'Кому виставити '+N(C.kvarFree)+' кВАр·год реактивної енергії'+(x?' в будинку '+x:''),d:[C.kvarRow?'У таблиці це число стоїть на рядку «'+C.kvarRow.b+'», без резидента.':'Це різниця між загальною й виставленою реактивною енергією.',L.length?'Реактивну'+(x?' в '+x:'')+' рахують лічильники: '+L.join(', ')+'.':null],w:'Енергетик',a:'Кому з них виставити чи як поділити?'});}
   /* вводи будинків */
   {const L=[],xs=[],V=[];const ext=(y,x)=>pwO(D).filter(o=>o.on&&o.b==='x'&&o.nb===x&&y.cs.includes(o.c)).map(o=>o.s);
     C.tree.forEach(t=>t.kids.forEach(b=>b.kids.forEach(y=>{const un=y.rows.filter(r=>r.t==='input'&&r.n==null&&r.h!=null&&r.k!=null&&r.h!==r.k),x=b.x;
@@ -6253,18 +6223,18 @@ function pwWarn(D){const {P,C,per}=D,R=P.rows,W=[];const chk=((S.eS||{}).checks|
     if(L.length){const u=uq(xs).sort();L.sort();ask('input','',V.join(),{sh:'вводи '+u.join(', '),b:bs(u),t:(u.length>1?'Вводи будинків '+u.slice(0,-1).join(', ')+' і '+u[u.length-1]+' показують':'Ввід будинку '+u[0]+' показує')+' менше, ніж спожили резиденти',d:[L.join(' '),'На рахунки резидентів це не впливає, лише на баланс мережі.'],w:'Енергетик',a:'Перевірити лічильники вводів і коефіцієнти.'});}}
   /* початковий показник за договором (картка резидента, «Дані з договору») більший, ніж узяв облік */
   R.forEach(r=>{if(!r.c||!bill(r)||r.k==null||r.h==null)return;const c=pwRes(r.c),z=ct(c);if(z.k0==null||r.k>=z.k0||z.sn&&pwSn(r.f)&&pwSn(r.f)!==pwSn(z.sn))return;const t=C.by[c]||{},v=(z.k0-r.k)*pwCoef(r);
-    ask('start',c+(pwSn(r.f)?'|'+pwSn(r.f):''),z.k0+'/'+r.k,{sh:pwShort(c),c:[c],b:bs([r.x]),t:pwShort(c)+' могли нарахувати '+N(v)+' кВт·год зайвого',d:['У договорі на комунальні початковий показник лічильника'+(z.sn?' '+z.sn:'')+' дорівнює '+N(z.k0)+', а в обліку взято '+N(r.k)+'.'+(t.pay==='ok'?' Рахунок за '+N(t.net)+' кВт·год уже сплачено.':'')],w:'Бухгалтерія',a:'Зробити перерахунок чи ці '+N(v)+' кВт·год справді їхні?'});});
+    ask('start',c+(pwSn(r.f)?'|'+pwSn(r.f):''),z.k0+'/'+r.k,{sh:pwShort(c),c:[c],b:bs([r.x]),n:[v,pwKwh,'Перевірити нарахування «'+pwShort(c)+'»','можливо, нараховано зайве'],t:pwShort(c)+' могли нарахувати '+N(v)+' кВт·год зайвого',d:['У договорі на комунальні початковий показник лічильника'+(z.sn?' '+z.sn:'')+' дорівнює '+N(z.k0)+', а в обліку взято '+N(r.k)+'.'+(t.pay==='ok'?' Рахунок за '+N(t.net)+' кВт·год уже сплачено.':'')],w:'Бухгалтерія',a:'Зробити перерахунок чи ці '+N(v)+' кВт·год справді їхні?'});});
   /* номери лічильників */
   {const M={},L=[],who=new Set(),xs=[];const hit=(c,x)=>{who.add(c);xs.push(x);};R.filter(r=>r.c&&bill(r)&&pwSn(r.f)&&(r.h!=null||r.k!=null)).forEach(r=>(M[pwSn(r.f)]=M[pwSn(r.f)]||[]).push(r));
     Object.entries(M).forEach(([s,q])=>{const c=uq(q.map(r=>pwRes(r.c)));if(c.length>1){q.forEach(r=>hit(pwRes(r.c),r.x));L.push('Номер '+s+' записано різним резидентам: '+c.map(pwShort).join(', ')+'.');}});
     const no=R.filter(r=>r.c&&bill(r)&&!pwSn(r.f)&&r.h!=null&&!ct(pwRes(r.c)).sn);if(no.length){no.forEach(r=>hit(pwRes(r.c),r.x));L.push('Номера немає ні в обліку, ні в договорі: '+uq(no.map(nm)).join(', ')+'.');}
     pwEnt().filter(e=>e.ct&&pwSn(e.ct.sn)&&!(e.left&&e.left<=per)).forEach(e=>{const r=R.find(q=>q.c&&bill(q)&&pwSn(q.f)===pwSn(e.ct.sn));if(r&&pwRes(r.c)!==e.c){hit(e.c,r.x);hit(pwRes(r.c),r.x);L.push('Лічильник '+pwSn(e.ct.sn)+' в обліку записано на «'+pwShort(pwRes(r.c))+'», а в договорі на «'+pwShort(e.c)+'».');}});
-    if(who.size)ask('sn','',[...who].sort().join('|'),{sh:'номери лічильників',c:[...who],b:bs(xs),t:'Звірити на місці номери лічильників: '+who.size,d:[L.join(' '),'Показники в них різні, тож на споживання це не впливає, лише на заміну лічильників.'],w:'Енергетик',a:'Переписати номери з корпусів лічильників.'});}
+    if(who.size)ask('sn','',[...who].sort().join('|'),{sh:'номери лічильників',c:[...who],b:bs(xs),n:[who.size,plural(who.size,'номер','номери','номерів'),'Звірити на місці номери лічильників','будинки '+bs(xs).sort().join(', ')],t:'Звірити на місці номери лічильників: '+who.size,d:[L.join(' '),'Показники в них різні, тож на споживання це не впливає, лише на заміну лічильників.'],w:'Енергетик',a:'Переписати номери з корпусів лічильників.'});}
   /* зв’язок із дебіторкою */
-  {const L=C.T.filter(t=>!t.other&&t.pay==='abs');if(L.length&&D.dzPer)ask('dzno','',L.map(t=>t.c).join('|'),{sh:'немає в ДЗ',c:L.map(t=>t.c),b:bs(L.map(t=>t.x)),t:'Немає в ДЗ «Комунальні»: '+L.map(t=>pwShort(t.c)).join(', '),d:['Ні назва, ні приміщення не збігаються з жодним вільним рядком ДЗ, тому статус оплати невідомий.'],w:'Дебіторка',a:'Обрати рядок ДЗ у картці резидента або уточнити назву.'});
-    const Q=D.orph.filter(r=>pwPay([r])==='ok'&&+r.charge);if(Q.length)ask('dzpay','',Q.map(r=>r.tenant).join('|'),{sh:'немає в обліку',b:bs(Q.map(r=>r.bld)),t:'Комунальні сплачено, а в таблиці енергетика їх немає: '+uq(Q.map(r=>pwShort(r.tenant))).join(', '),d:['Резидент платить за комунальні, але рядка в обліку електроенергії немає.'],w:'Енергетик',a:'Чи є в них лічильник і куди його записано?'});}
+  {const L=C.T.filter(t=>!t.other&&t.pay==='abs');if(L.length&&D.dzPer)ask('dzno','',L.map(t=>t.c).join('|'),{sh:'немає в ДЗ',c:L.map(t=>t.c),b:bs(L.map(t=>t.x)),n:[L.length,plural(L.length,'резидент','резиденти','резидентів'),'Знайти рядок у ДЗ «Комунальні»',L.slice(0,3).map(t=>pwShort(t.c)).join(', ')],t:'Немає в ДЗ «Комунальні»: '+L.map(t=>pwShort(t.c)).join(', '),d:['Ні назва, ні приміщення не збігаються з жодним вільним рядком ДЗ, тому статус оплати невідомий.'],w:'Дебіторка',a:'Обрати рядок ДЗ у картці резидента або уточнити назву.'});
+    const Q=D.orph.filter(r=>pwPay([r])==='ok'&&+r.charge);if(Q.length)ask('dzpay','',Q.map(r=>r.tenant).join('|'),{sh:'немає в обліку',b:bs(Q.map(r=>r.bld)),n:[Q.length,plural(Q.length,'резидент','резиденти','резидентів'),'Сплатили, а в таблиці енергетика їх немає',uq(Q.map(r=>pwShort(r.tenant))).slice(0,3).join(', ')],t:'Комунальні сплачено, а в таблиці енергетика їх немає: '+uq(Q.map(r=>pwShort(r.tenant))).join(', '),d:['Резидент платить за комунальні, але рядка в обліку електроенергії немає.'],w:'Енергетик',a:'Чи є в них лічильник і куди його записано?'});}
   /* арифметика таблиці */
-  {const wh=r=>nm(r)+(r.f?' (№ '+pwSn(r.f)+')':r.b&&r.c?' ('+r.b+')':'');const T=L=>L.slice(0,12).join('; ')+(L.length>12?'; і ще '+(L.length-12):'')+'.';const ar=(k,t,L,d)=>{if(L.length)ask(k,'',L.map(x=>x[1]).join(),{sh:t.toLowerCase(),c:uq(L.map(x=>x[2]).filter(Boolean)),b:bs(L.map(x=>x[3])),t:t+': '+L.length,d:[d,T(L.map(x=>x[0]))],w:'Енергетик',a:'Виправити в таблиці й завантажити ще раз.'});};const B=R.filter(r=>r.t!=='sum'&&r.t!=='head'),cc=r=>r.c&&bill(r)?pwRes(r.c):'';
+  {const wh=r=>nm(r)+(r.f?' (№ '+pwSn(r.f)+')':r.b&&r.c?' ('+r.b+')':'');const T=L=>L.slice(0,12).join('; ')+(L.length>12?'; і ще '+(L.length-12):'')+'.';const ar=(k,t,L,d)=>{if(L.length)ask(k,'',L.map(x=>x[1]).join(),{sh:t.toLowerCase(),c:uq(L.map(x=>x[2]).filter(Boolean)),b:bs(L.map(x=>x[3])),n:[L.length,plural(L.length,'рядок','рядки','рядків'),t,'виправити в таблиці й завантажити ще раз'],t:t+': '+L.length,d:[d,T(L.map(x=>x[0]))],w:'Енергетик',a:'Виправити в таблиці й завантажити ще раз.'});};const B=R.filter(r=>r.t!=='sum'&&r.t!=='head'),cc=r=>r.c&&bill(r)?pwRes(r.c):'';
     ar('type','Рядки без типу',B.filter(r=>!r.t).map(r=>['рядок '+r.i+' «'+nm(r)+'»',r.i,cc(r),r.x]),'Вони не входять у суми.');
     ar('sum','Підсумки не сходяться',C.sums.filter(z=>z.bad).map(z=>[z.b+': у таблиці '+pwN(z.f)+', пораховано '+pwN(z.v),z.b+z.d]),'Рядок «Підсумок» відрізняється від перерахунку більш як на 1 кВт·год.');
     ar('calc','Споживання не дорівнює різниці показників',B.map(r=>[r,pwOwn(r,R)]).filter(([r,o])=>r.n!=null&&o!=null&&Math.abs(o-r.n)>1).map(([r,o])=>[wh(r)+': у таблиці '+pwN(r.n)+', за показниками '+pwN(o),r.i+':'+r.n,cc(r),r.x]),'Беремо число з таблиці, але різниця показників × коефіцієнт дає інше.');
@@ -6304,166 +6274,155 @@ const PW_MAP={
   'hotel':'693.87,108.08 694.86,103.96 617.13,86.17 574.15,99.35 562.95,179.46 559.49,181.19 551.09,177.74 545.22,180.05 543.19,197.83 547.47,199.97 546.81,210.01 607.08,233.56 673.12,200.13 682.67,157.81 688.44,154.68 697.99,109.39'}}};
 
 /* ---------- Облік електроенергії: графіки ----------
-   Компоненти без даних застосунку: карта, кільце, стовпчики, горизонтальні смуги, два кола, розріз будинку. Стилі — .pwv-… */
+   Стиль «Графіт»: одна шкала графіту, бурштинова позначка на лідері або вибраному, червоний лише для боргу й від’ємної різниці.
+   Кожна функція бере готові числа й повертає вузол. Стилі — .pwv-… */
 const PWV=(()=>{
-  const NS='http://www.w3.org/2000/svg',quiet=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,N=(v,k)=>pwN(v,k||0),P1=v=>N(v,1)+'%',sum=pwAdd;
-  const se=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const x in a||{}){const v=a[x];if(v==null)continue;if(x==='text')n.textContent=v;else if(x.startsWith('on'))n.addEventListener(x.slice(2),v);else n.setAttribute(x,v);}n.append(...k);return n;};
-  /* число плавно переходить від старого до нового */
-  function count(n,to,k){const from=n._v||0;n._v=to;const set=v=>{n.textContent=N(v,k);};if(quiet()||from===to)return set(to);const t0=performance.now(),id=n._i=(n._i||0)+1;(function f(t){if(n._i!==id)return;const p=Math.max(0,Math.min(1,(t-t0)/520)),e=1-Math.pow(1-p,3);set(from+(to-from)*e);if(p<1)requestAnimationFrame(f);})(t0);}
+  const N=(v,k)=>pwN(v,k||0),P1=v=>(+v||0).toLocaleString('uk-UA',{minimumFractionDigits:1,maximumFractionDigits:1})+'%',PT=v=>N(v,1)+'%';/* P1 — у стовпцях, PT — у реченнях */
+  const NS='http://www.w3.org/2000/svg',se=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const x in a||{}){const v=a[x];if(v==null)continue;if(x.startsWith('on'))n.addEventListener(x.slice(2),v);else n.setAttribute(x,v);}n.append(...k);return n;};
+  const dot=()=>el('span',{class:'pwv-dot','aria-hidden':'true'}),pct=(v,t)=>(v/(t||1)*100).toFixed(2)+'%';
   /* підказка: значення першим рядком, далі пояснення; працює і з клавіатури */
   let box=null,own=null;const hide=()=>{own=null;if(box)box.classList.remove('on');};
   function tip(n,f){const show=e=>{const L=f().filter(Boolean);if(!L.length)return;if(!box){box=el('div',{class:'pwv-tip','aria-hidden':'true'});document.body.append(box);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();},true);document.addEventListener('pointermove',v=>{if(own&&(!own.isConnected||!own.contains(v.target)))hide();},true);addEventListener('scroll',hide,true);}
       own=n;box.replaceChildren(el('b',{text:L[0]}),...L.slice(1).map(t=>el('span',{text:t})));box.classList.add('on');const q=n.getBoundingClientRect(),x=e.clientX||q.left+q.width/2,y=e.clientY||q.top,w=box.offsetWidth,h=box.offsetHeight;box.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px';box.style.top=(y-h-16<8?y+20:y-h-16)+'px';};
     n.addEventListener('pointermove',show);n.addEventListener('focus',()=>{if(n.matches(':focus-visible'))show({});});n.addEventListener('pointerleave',hide);n.addEventListener('blur',hide);n.addEventListener('click',hide);return n;}
+  /* рядок графіка: кнопка, якщо є дія */
+  const row=(cls,o,...k)=>{const e=el(o.go?'button':'div',{...(o.go?{type:'button',onclick:o.go,'data-k':o.k,'aria-pressed':o.on==null?null:String(!!o.on)}:{}),class:cls},...k);return o.tip?tip(e,o.tip):e;};
+  const Head=(t,s,x)=>el('div',{class:'pwv-h'},el('div',{},el('h3',{text:t}),s?el('p',{text:s}):null),x||null);
+  const Card=(...k)=>el('section',{class:'card pwv-card'},...k);
+  /* частка словом, коли вона близька до простого дробу */
+  const frac=p=>{const f=[[50,'половину'],[100/3,'третину'],[25,'чверть']].find(x=>Math.abs(p-x[0])<=1.6);return f?(p<f[0]-.4?'майже ':'')+f[1]:PT(p);};
+  /* скільки найбільших дають половину суми: {n, p} */
+  const half=(L,v,tot)=>{let c=0,i=0;while(i<L.length&&c<tot/2)c+=v(L[i++]);return {n:i,w:c/(tot||1)<.525?'половину':'більше половини'};};
 
-  /* Карта комплексу: будинок на рендері — кнопка.
-     o: ids — що натискається; col(b) — колір; v(b) — число, від якого залежить насиченість; op(b) — або стала прозорість; t(b) — [назва, число] на підписі; tip(b);
-     box — вирізати частину широкого кадру [x,y,w,h]; at — свої місця підписів; only — без готелю */
-  function CMap(o){const host=el('div',{class:'pwv-map'});let A=null;const cur=()=>o.sel();
-    function build(){const K=o.box?'w':host.clientWidth<560?'m':'w';if(!host.clientWidth||(A&&A.K===K))return;const D=PW_MAP[K],V=o.box||[0,0,D.W,D.H],P={...D.at,...o.at},id='pwvm'+(CMap.n=(CMap.n||0)+1);
-      const svgN=se('svg',{viewBox:V.join(' '),class:'pwv-svg','aria-hidden':'true'}),hole=se('polygon',{fill:'#000'}),T={},E={},L={};const shade=se('rect',{class:'sh',width:D.W,height:D.H,mask:'url(#'+id+')'});
-      svgN.append(se('defs',{},se('mask',{id},se('rect',{width:D.W,height:D.H,fill:'#fff'}),hole)),se('image',{href:PW_IMG[K],width:D.W,height:D.H}));
-      const hov=(b,on)=>{E[b].classList.toggle('hv',on);L[b].classList.toggle('hv',on);},go=b=>pwPick(cur()===b?'':b),z=b=>b==='x'?' z':'';const wire=(n,b)=>{n.addEventListener('pointerenter',()=>hov(b,true));n.addEventListener('pointerleave',()=>hov(b,false));return tip(n,()=>o.tip(b));};
-      o.ids.forEach(b=>{T[b]=se('polygon',{class:'t'+z(b),points:D.p[b]});svgN.append(T[b]);});svgN.append(shade);o.ids.forEach(b=>{E[b]=se('polygon',{class:'e'+z(b),'data-b':b,points:D.p[b],onclick:()=>go(b)});svgN.append(wire(E[b],b));});
-      const at=b=>'left:'+((P[b][0]-V[0])/V[2]*100).toFixed(2)+'%;top:'+((P[b][1]-V[1])/V[3]*100).toFixed(2)+'%';
-      host.replaceChildren(svgN,...o.ids.map(b=>wire(L[b]=el('button',{type:'button',class:'pwv-tag','data-b':b,style:at(b)+';--c:'+o.col(b),onclick:()=>go(b)},el('b'),el('small')),b)));if(!o.only)host.append(el('span',{class:'pwv-tag no',style:at('hotel')},el('b',{text:'Готель'}),el('small',{text:'в обліку немає'})));A={K,D,T,E,L,hole};set();}
-    function set(){if(!A)return build();const s=cur(),mx=Math.max(...o.ids.map(b=>o.v(b)),1);host.classList.toggle('has',!!s);A.hole.setAttribute('points',s?A.D.p[s]:'');
-      o.ids.forEach(b=>{const k=o.op?o.op(b):.15+.38*o.v(b)/mx,[n,x]=o.t(b),l=A.L[b];A.T[b].style.fill=o.col(b);A.T[b].style.fillOpacity=s?(s===b?Math.min(k,.34):0):k;A.E[b].classList.toggle('on',s===b);l.style.setProperty('--c',o.col(b));l.setAttribute('aria-pressed',String(s===b));l.children[0].textContent=n;l.children[1].textContent=x;l.setAttribute('aria-label',PW_BY[b].n+', '+x);});}
-    new ResizeObserver(build).observe(host);return {host,set};}
+  /* велике число й ряд показників: {label, btns, v, u, facts [[число, підпис]]} */
+  const Nums=o=>el('div',{class:'pwv-nums'},el('div',{},el('div',{class:'l'},el('span',{text:o.label}),...(o.btns||[]).filter(Boolean).map(([t,f,k])=>pwBtn('ghost sm',null,t,f,{'data-k':k}))),el('div',{class:'v'},o.v,el('small',{text:o.u}))),
+    el('dl',{class:'f'+o.facts.length},o.facts.map(([v,t])=>el('div',{},el('dt',{text:t}),el('dd',{text:v})))));
 
-  /* Кільце: будинки всередині, резиденти зовні; вибір будинку плавно розгортає його на все коло.
-     get() → {unit, groups:[{id,n,c,items:[{id,n,v}]}]}; o: all, aria, item(it), col — вузька картка */
-  const T2=Math.PI*2;
-  function arc(a0,a1,r0,r1,g){if(a1-a0<1e-4)return '';if(a1-a0>T2-1e-3){const c=(r,s)=>'M0 '+-r+'A'+r+' '+r+' 0 1 '+s+' 0 '+r+'A'+r+' '+r+' 0 1 '+s+' 0 '+-r+'Z';return c(r1,1)+c(r0,0);}
-    const p=(a,r)=>(Math.sin(a)*r).toFixed(2)+' '+(-Math.cos(a)*r).toFixed(2),d1=Math.min(g/2/r1,(a1-a0)/2.2),d0=Math.min(g/2/r0,(a1-a0)/2.2),big=a1-a0>Math.PI?1:0;return 'M'+p(a0+d1,r1)+'A'+r1+' '+r1+' 0 '+big+' 1 '+p(a1-d1,r1)+'L'+p(a1-d0,r0)+'A'+r0+' '+r0+' 0 '+big+' 0 '+p(a0+d0,r0)+'Z';}
-  function Sun(get,o){const s0=se('svg',{viewBox:'-150 -150 300 300',role:'img',class:'pwv-svg'}),gs=se('g'),gt=se('g');s0.append(gs,gt);const mid=el('div',{class:'pwv-mid'}),leg=el('div',{class:'pwv-leg'}),host=el('div',{class:'pwv-sun'+(o.col?' v':'')},el('div',{class:'pwv-ring'},s0,mid),leg);const cur=new Map();let raf=0,D={groups:[]},tot=1;const gv=g=>sum(g.items,i=>i.v),pal=(j,n)=>Math.max(.34,1-j*(n<6?.17:.105)),sel=()=>S.pwBld||'';
-    function target(b){const M=new Map(),one=b&&D.groups.find(g=>g.id===b);let a=0,past=false;D.groups.forEach(g=>{const v=gv(g),a0=one?(g===one?0:past?T2:0):a,a1=one?(g===one?T2:a0):a+v/tot*T2;if(g===one)past=true;M.set('@'+g.id,{a0,a1,r0:one?74:70,r1:one?82:113,o:1,c:g.c,g:1});let q=a0;
-        g.items.slice().sort((x,y)=>y.v-x.v).forEach((it,i)=>{const w=v?it.v/v*(a1-a0):0;M.set(it.id,{a0:q,a1:q+w,r0:one?86:117,r1:146,o:one?pal(i,g.items.length):Math.max(.42,.86-i*.07),c:g.c});q+=w;});if(!one)a=a1;});return M;}
-    function draw(L){cur.forEach((q,k)=>{if(!L.has(k)){q.n.remove();cur.delete(k);}});L.forEach((v,k)=>{let q=cur.get(k);if(!q){q={n:se('path',{'data-k':k,onclick:()=>click(k)})};q.n.addEventListener('pointerenter',()=>hover(k));q.n.addEventListener('pointerleave',()=>hover(null));gs.append(q.n);cur.set(k,q);}q.v=v;q.n.setAttribute('d',arc(v.a0,v.a1,v.r0,v.r1,2.2));q.n.style.fill=v.c;q.n.setAttribute('fill-opacity',v.o);});}
-    function labels(b){gt.replaceChildren();cur.forEach((q,k)=>{const v=q.v,s=v.a1-v.a0;if(b?v.g:!v.g)return;const r=(v.r0+v.r1)/2;if(s*r<40)return;const a=(v.a0+v.a1)/2;gt.append(se('text',{x:(Math.sin(a)*r).toFixed(1),y:(-Math.cos(a)*r).toFixed(1),fill:ink(v.c,v.o*100)==='w'?'#fff':'#000',text:s>T2-1e-3?'100%':P1(s/T2*100)}));});}
-    const find=k=>{for(const g of D.groups){if('@'+g.id===k)return {g,n:g.n,v:gv(g)};const it=g.items.find(i=>i.id===k);if(it)return {g,it,n:it.n,v:it.v};}return null;};
-    function center(k){const b=D.groups.find(g=>g.id===sel()&&gv(g)),f=k&&find(k),base=b?gv(b):D.groups.length?sum(D.groups,gv):0;mid.replaceChildren(el('span',{text:f?f.n:b?b.n:o.all}),el('b',{text:N(f?f.v:base)}),el('span',{text:f?P1(f.v/(base||1)*100)+(b&&b.id!=='x'?' будинку':''):D.unit}));}
-    function hover(k){s0.classList.toggle('hv',!!k);cur.forEach((q,kk)=>q.n.classList.toggle('on',kk===k));leg.querySelectorAll('[data-k]').forEach(n=>n.classList.toggle('on',n.dataset.k===k));center(k);}
-    function click(k){const f=find(k);if(!f)return;if(!f.it)pwPick(sel()===f.g.id?'':f.g.id);else if(o.item)o.item(f.it);}
-    function legend(b){const one=b&&D.groups.find(g=>g.id===b);const row=(k,c,op,n,v,base,fn)=>{const r=el(fn?'button':'div',{...(fn?{type:'button',onclick:fn}:{}),'data-k':k,style:'--c:'+c+';--o:'+op},el('i'),el('span',{text:n,title:n}),el('em',{text:N(v)}),el('em',{text:P1(v/(base||1)*100)}));if(fn){r.addEventListener('pointerenter',()=>hover(k));r.addEventListener('pointerleave',()=>hover(null));}return r;};
-      if(!one){leg.replaceChildren(...D.groups.filter(gv).map(g=>row('@'+g.id,g.c,1,g.n,gv(g),tot,()=>pwPick(g.id))));return;}
-      const base=gv(one),L=one.items.filter(i=>i.v>0).sort((x,y)=>y.v-x.v),mx=o.col?6:8,head=L.slice(0,L.length>mx?mx-1:mx),rest=L.slice(head.length);leg.replaceChildren(...head.map((i,j)=>row(i.id,one.c,pal(j,L.length),i.n,i.v,base,()=>o.item&&o.item(i))));if(rest.length)leg.append(row('',one.c,.3,'ще '+pwRez(rest.length),sum(rest,i=>i.v),base,null));}
-    function set(anim){D=get();tot=sum(D.groups,gv)||1;const b=D.groups.some(g=>g.id===sel()&&gv(g))?sel():'',to=target(b);s0.setAttribute('aria-label',o.aria+': '+D.groups.filter(gv).map(g=>g.n+' '+P1(gv(g)/tot*100)).join(', '));legend(b);center();cancelAnimationFrame(raf);
-      const from=new Map([...to].map(([k,v])=>[k,cur.has(k)?cur.get(k).v:{...v,a1:v.a0}]));if(quiet()||!anim){draw(to);labels(b);return;}gt.replaceChildren();const t0=performance.now();
-      (function f(t){const p=Math.max(0,Math.min(1,(t-t0)/680)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,L=new Map();to.forEach((v,k)=>{const q=from.get(k),m={c:v.c,g:v.g};for(const x of ['a0','a1','r0','r1','o'])m[x]=q[x]+(v[x]-q[x])*e;L.set(k,m);});draw(L);if(p<1)raf=requestAnimationFrame(f);else labels(b);})(t0);}
-    return {host,set};}
+  /* карта: темніший (у темній темі світліший) будинок спожив більше. {items [{id, v, tip}], hot, sel}. Картинка одна на весь час роботи, щоб не блимала.
+     shortcut: знімок для телефона чи комп’ютера обираємо під час малювання; після повороту екрана він оновиться з наступним перемальовуванням */
+  function CMap(o){const K=matchMedia('(max-width:640px)').matches?'m':'w',M=PW_MAP[K],mx=Math.max(1,...o.items.map(i=>i.v)),go=id=>pwPick(o.sel===id?'':id),at=id=>'left:'+pct(M.at[id][0],M.W)+';top:'+pct(M.at[id][1],M.H)+(M.at[id][0]/M.W>.85?';--sx:-62%':'');
+    const img=PWS.img[K]=PWS.img[K]||el('img',{src:PW_IMG[K],alt:'',width:M.W,height:M.H});
+    const sv=se('svg',{viewBox:'0 0 '+M.W+' '+M.H,class:'pwv-svg','aria-hidden':'true'},...o.items.map(i=>tip(se('polygon',{class:'ar',points:M.p[i.id],style:'--o:'+(.16+.6*i.v/mx).toFixed(3),onclick:()=>go(i.id)}),i.tip)),...(o.sel?['a','b'].map(c=>se('polygon',{class:'ring '+c,points:M.p[o.sel]})):[]));
+    return el('div',{class:'pwv-map',role:'group','aria-label':'Карта будинків'},img,sv,o.items.map(i=>tip(el('button',{type:'button',class:'pwv-tag'+(i.id===o.hot?' hot':''),'data-k':'pwm-'+i.id,'aria-pressed':String(o.sel===i.id),'aria-label':PW_BY[i.id].sh+', '+N(i.v)+' кВт·год',style:at(i.id),onclick:()=>go(i.id)},i.id===o.hot?dot():null,K==='m'?PW_BY[i.id].sh.replace('Буд. ',''):PW_BY[i.id].sh),i.tip)),el('span',{class:'pwv-tag no',style:at('hotel'),text:'Готель'}));}
 
-  /* Стовпчики з числами зверху: скільки вміститься, решту рахує done(n, L) */
-  function Cols(o){const host=el('div',{class:'pwv-cols'},el('div',{class:'pwv-base'})),nodes=new Map();let L=[],W0=0,H0=0;
-    function lay(){const W=host.clientWidth;if(!W)return;W0=W;H0=host.clientHeight;const n=Math.min(L.length,Math.max(4,Math.floor(W/(W<520?54:62)))),V=L.slice(0,n),mx=Math.max(...V.map(x=>x.v),1),slot=Math.min(W/Math.max(n,1),112),x0=(W-slot*n)/2,H=host.clientHeight-108,keep=new Set();
-      V.forEach((x,i)=>{keep.add(x.id);let q=nodes.get(x.id);if(!q){q=tip(el('button',{type:'button',class:'pwv-col',onclick:()=>o.item(q._x)},el('i'),el('b'),el('span'),el('small')),()=>[N(q._x.v)+' '+o.unit,q._x.full||q._x.n,...(q._x.tip||[])]);q.style.cssText='left:'+(x0+slot*i)+'px;width:'+slot+'px;--h:0px;opacity:0';host.append(q);nodes.set(x.id,q);q.getBoundingClientRect();}
-        q._x=x;q.style.setProperty('--c',x.c);q.style.left=x0+slot*i+'px';q.style.width=slot+'px';q.style.opacity=1;q.style.setProperty('--h',Math.max(3,x.v/mx*H)+'px');const [,b,s,m]=q.children;b.textContent=N(x.v);s.textContent=x.n.replace('&','&\u200B').replace(/[A-Za-z]{11,}/g,w=>w.slice(0,-6)+'\u00AD'+w.slice(-6));m.textContent=x.sub||'';q.setAttribute('aria-label',x.n+', '+N(x.v)+' '+o.unit);});
-      nodes.forEach((q,k)=>{if(!keep.has(k)){nodes.delete(k);q.style.opacity=0;q.style.setProperty('--h','0px');setTimeout(()=>q.remove(),quiet()?0:380);}});if(o.done)o.done(n,L);}
-    new ResizeObserver(()=>{if(Math.abs(host.clientWidth-W0)>6||Math.abs(host.clientHeight-H0)>6)lay();}).observe(host);return {host,set(x){L=x;lay();}};}
+  /* смуги від однієї лінії: {rows [{k, n, t, v, p, tip, go, on}], hot, f — формат числа, cls: two — назва над смугою, w {n,t,v,p} — ширини стовпців} */
+  function Bars(o){const mx=Math.max(...o.rows.map(r=>r.v),0)||1,F=o.f||N;return el('ul',{class:'pwv-bars '+(o.cls||''),style:Object.entries(o.w||{}).map(([k,v])=>'--'+k+':'+v+'px').join(';')||null},o.rows.map(r=>{const h=r.k===o.hot,w=r.v/mx*100;
+      return el('li',{},row('r'+(h?' hot':''),{...r,k:'pwb-'+String(r.k).replace(/["\\]/g,'')},el('span',{class:'n'},r.n,r.t?' ':null,r.t?el('small',{text:r.t}):null),el('span',{class:'t',text:r.t||''}),el('span',{class:'k'},r.v>0?el('i',{style:'--w:'+w.toFixed(2)+'%'},h&&w>=18?dot():null):null),el('span',{class:'v',text:F(r.v)}),el('span',{class:'p',text:r.p==null?'':P1(r.p)})));}));}
 
-  /* Горизонтальні стовпчики: [{n, v, c}], v:null — ще немає даних (пунктирний контур) */
-  function HBars(){const host=el('div',{class:'pwv-hb'}),R=[];return {host,set(L){while(R.length<L.length){const r=el('div',{class:'pwv-hr'},el('span'),el('u',{},el('i')),el('b'));R.push(r);host.append(r);r.getBoundingClientRect();}const mx=Math.max(...L.map(x=>x.v||0),1);
-      L.forEach((x,i)=>{const [n,u,b]=R[i].children;R[i].classList.toggle('no',x.v==null);n.textContent=x.n;u.firstChild.style.setProperty('--w',(x.v==null?100:Math.max(1,x.v/mx*100)).toFixed(2)+'%');u.firstChild.style.setProperty('--c',x.c);if(x.v==null){b._v=0;b._i=(b._i||0)+1;b.textContent='—';}else count(b,x.v);});}};}
+  /* одна смуга на 100%: {parts [{k, n, v, s, go, tip}], u} */
+  function Stack(o){const A=o.parts.filter(p=>p.v>0),t=pwAdd(A,p=>p.v);return el('div',{class:'pwv-stack'},el('div',{class:'b','aria-hidden':'true'},A.map(p=>tip(el('i',{class:'c-'+p.k,style:'--f:'+p.v}),p.tip))),
+    el('ul',{},A.map(p=>el('li',{},row('r',{go:p.go,k:'pwp-'+p.k},el('i',{class:'q c-'+p.k}),el('span',{},pwTag(p.k,p.n),el('small',{text:p.s})),el('span',{class:'e'},el('b',{text:P1(p.v/t*100)}),el('small',{text:N(p.v)+' '+o.u})))))));}
 
-  /* Два кола, площі яких відповідають числам; стоять поруч на одній лінії й торкаються. o: [{k, n, c}] — дві відмітки, go(k), tip(k) */
-  function Balls(o){const host=el('div',{class:'pwv-balls'});const B=o.m.map(m=>{const n=tip(el('button',{type:'button',class:'pwv-ball',style:'--c:'+m.c,onclick:()=>o.go(m.k)},el('b'),el('span',{text:m.n})),()=>o.tip(m.k));host.append(n);return n;});const W=190,R0=64;
-    return {host,set(v,t){const [a,b]=v.map(x=>x||0),mx=Math.max(a,b)||1,q=Math.sqrt(Math.sqrt(Math.min(a,b)/mx)),R=Math.min(R0,W/((1+q)*(1+q)));const ra=R*Math.sqrt(a/mx),rb=R*Math.sqrt(b/mx),xs=[0,a&&b?ra+2*Math.sqrt(ra*rb)-rb:0];
-      host.style.width=(a&&b?ra+2*Math.sqrt(ra*rb)+rb:2*Math.max(ra,rb)).toFixed(1)+'px';host.style.height=(2*Math.max(ra,rb)).toFixed(1)+'px';
-      B.forEach((n,i)=>{const r=[ra,rb][i],p=v[i]/(t||1)*100;n.hidden=!v[i];n.style.setProperty('--d',(2*r).toFixed(1)+'px');n.style.left=xs[i].toFixed(1)+'px';n.classList.toggle('s',r<46);n.classList.toggle('xs',r<21);n.children[0].textContent=N(p,p<1?1:0)+'%';n.setAttribute('aria-label',o.m[i].n+': '+P1(p));});}};}
+  /* рівність a − b = c: parts [[число, підпис, bad]], ops */
+  const Eq=(parts,ops)=>el('div',{class:'pwv-eqv'},parts.flatMap(([v,t,bad],i)=>[i?el('span',{class:'o',text:ops[i-1]}):null,el('div',{class:bad?'bad':null},el('b',{text:v}),el('small',{text:t}))]));
 
-  /* невелике кільце з часток, parts: [{v: 0…1, c}] */
-  function Ring(parts,big,small){let a=0;const g=parts.length>1?1.1:0,s=se('svg',{viewBox:'0 0 148 148',class:'pwv-svg','aria-hidden':'true'});parts.forEach(p=>{const l=Math.max(0,p.v*100-g),c=se('circle',{cx:74,cy:74,r:62,'stroke-width':18,pathLength:100,'stroke-dasharray':l+' '+(100-l),'stroke-dashoffset':-a});c.style.stroke=p.c;a+=p.v*100;s.append(c);});return el('div',{class:'pwv-arc'},s,el('div',{},el('b',{text:big}),el('span',{text:small})));}
+  /* справи: [{v, u, n, s, bad, go}] */
+  const Act=L=>el('ul',{class:'pwv-act'},L.map((r,i)=>el('li',{class:r.bad?'bad':null},row('r',{go:r.go,k:'pwa-'+i},el('span',{class:'v'},r.v,el('small',{text:r.u})),el('span',{class:'x'},el('b',{text:r.n}),r.s?el('small',{text:r.s}):null),r.go?svg('<path d="m9 6 6 6-6 6"/>'):null))));
 
-  /* чорний чи білий текст на кольоровому тлі: що контрастніше */
-  const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);}).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
-  function ink(col,k){const a=rgb(cv(col.slice(4,-1))||'#888888'),b=rgb(cv('--pwv-cell')||'#ffffff'),L=lum(a.map((v,i)=>v*k/100+b[i]*(1-k/100)));return 1.05/(L+.05)>(L+.05)/.05?'w':'d';}
+  /* ввід проти спожитого разом із МЗК на одній шкалі: rows [{k, n, i, u, c, d}] */
+  function Bal(rows,hot){const mx=Math.max(1,...rows.flatMap(r=>[r.i||0,r.u+(r.c||0)])),w=v=>'--w:'+(v/mx).toFixed(5);return el('ul',{class:'pwv-bal'},rows.map(r=>{const bad=r.d!=null&&r.d<-1,u=r.u+(r.c||0);return el('li',{class:bad?'bad':null},el('div',{class:'r'},el('div',{class:'n'},el('b',{},r.n,r.k===hot?dot():null),el('small',{text:'МЗК '+(r.c==null?'не вписано':N(r.c))})),
+      el('div',{class:'k'},el('div',{},...(r.i==null?[el('em',{class:'no',text:'ввід не вписано'})]:[el('i',{class:'in',style:w(r.i)}),el('em',{text:'ввід '+N(r.i)})])),el('div',{},el('i',{class:'us',style:w(u)}),el('em',{text:'спожито '+N(u)}))),
+      el('div',{class:'d'},el('b',{text:r.d==null?'—':(r.d>0?'+':'')+N(r.d)}),el('small',{text:r.d==null?'не порахувати':bad?'ввід менший':r.d>1?'ввід більший':'зійшлось'}))));}));}
+  const Key=L=>el('div',{class:'pwv-key'},L.map(([c,t])=>el('span',{},el('i',{class:c}),t)));
 
-  /* Розріз будинку: поверхи зверху вниз, приміщення зліва направо, темніший колір — більше за добу. o: mini, mon, open(x) */
-  function House(L,col,o){const F=new Map(),add=(f,c)=>{if(!F.has(f))F.set(f,[]);F.get(f).push(c);};L.forEach(x=>{if(x.terr)add(-1,{x,k:9e4,l:''});else if(x.rm.length)x.rm.forEach((r,i)=>add(pwFlr(r),{x,k:pwRk(r),l:/^\d{1,2}$/.test(r)?r+' пов.':r,many:x.rm.length>1,w:i?x.rm[0]:''}));else add(x.fl||0,{x,k:9e3,l:x.fl?'без №':'будинок'});});
-    const mx=Math.max(...L.map(x=>x.a),1),fk=v=>v>0?12+80*Math.sqrt(v/mx):0,ord=[...F.keys()].sort((a,b)=>b-a),by=f=>F.get(f).sort((a,b)=>a.k-b.k);if(o.mini)return ord.filter(f=>f>=0).map(f=>el('p',{},by(f).map(c=>el('i',{style:'--k:'+fk(c.x.a).toFixed(0)}))));
-    const host=el('div',{class:'pwv-house',style:'--c:'+col});const hl=(id,on)=>host.querySelectorAll('[data-id]').forEach(n=>n.classList.toggle('hl',on&&n.dataset.id===id));
-    host.append(...ord.map(f=>el('div',{class:'pwv-floor'},el('span',{text:f===-1?'Територія':f===0?'Увесь будинок':f+' поверх'}),el('div',{class:'pwv-cells'},by(f).map(c=>{const x=c.x,k=fk(x.a);const n=tip(el(x.c?'button':'div',{...(x.c?{type:'button',onclick:()=>o.open(x)}:{}),class:'pwv-cell '+(x.on?ink(col,k):'off'),'data-id':x.id,style:'--k:'+k.toFixed(0)},el('u',{},el('b',{text:c.l||'№ немає'}),el('em',{text:!x.on?'—':c.w?'':N(x.a,x.a<10?1:0)})),el('small',{},x.s,c.w&&x.on?el('i',{text:'разом з '+c.w}):null)),
+  /* шкала одна для всіх будинків: кВт·год за добу */
+  const STEP=[50,150,400],step=v=>v<=0?0:1+STEP.filter(s=>v>s).length;
+  const Leg=()=>Key([['c1','до 50'],['c2','50–150'],['c3','150–400'],['c4','понад 400'],['c0','не споживає'],['cw','разом з іншим']]);
+  /* будинок по поверхах: поверхи зверху вниз, приміщення зліва направо. Кілька приміщень — повне споживання в першому, решта контуром. o: mini, mon, hot, open(x) */
+  function House(L,o){const F=new Map(),add=(f,c)=>{if(!F.has(f))F.set(f,[]);F.get(f).push(c);};L.forEach(x=>{if(x.terr)add(-1,{x,k:9e4,l:''});else if(x.rm.length)x.rm.forEach((r,i)=>add(pwFlr(r),{x,k:pwRk(r),l:/^\d{1,2}$/.test(r)?r+' пов.':'№ '+r,many:x.rm.length>1,w:i?x.rm[0]:''}));else add(x.fl||0,{x,k:9e3,l:x.fl?'без номера':'будинок'});});
+    const ord=[...F.keys()].sort((a,b)=>b-a),by=f=>F.get(f).sort((a,b)=>a.k-b.k),cls=c=>c.w&&c.x.on?'cw':'c'+step(c.x.a);if(o.mini)return el('span',{class:'fls','aria-hidden':'true'},ord.filter(f=>f>=0).map(f=>el('span',{class:'fl'},by(f).map(c=>el('i',{class:cls(c)})))));
+    const host=el('div',{class:'pwv-house'});const hl=(id,on)=>host.querySelectorAll('[data-id]').forEach(n=>n.classList.toggle('hl',on&&n.dataset.id===id));
+    host.append(...ord.map(f=>el('div',{class:'pwv-floor'},el('span',{text:f===-1?'Територія':f===0?'Увесь будинок':f+' поверх'}),el('div',{class:'pwv-cells'},by(f).map(c=>{const x=c.x;const n=tip(el(x.c?'button':'div',{...(x.c?{type:'button',onclick:()=>o.open(x)}:{}),class:'pwv-cell '+cls(c),'data-id':x.id},el('span',{},c.l||'№ немає',el('b',{},x.on&&!c.w&&x.id===o.hot?dot():null,!x.on?'—':c.w?'':N(x.a,x.a<10?1:0))),el('em',{text:c.w&&x.on?'разом з № '+c.w:x.s})),
       ()=>x.on?[N(x.a,1)+' кВт·год за добу',x.full,c.many?'Разом на приміщення '+x.rm.join(', '):x.rm.length?'Приміщення '+x.rm[0]:null,N(x.net)+' кВт·год за '+o.mon]:['Ще не споживає',x.full]);n.addEventListener('pointerenter',()=>hl(x.id,true));n.addEventListener('pointerleave',()=>hl(x.id,false));return n;})))));return host;}
 
   /* кнопки будинків у рядок: [[id, назва, підпис]] */
-  function Bar(L){const n=el('div',{class:'pwv-bar',role:'group','aria-label':'Вибір будинку'},L.map(([id,t,s])=>el('button',{type:'button',class:'pwv-chip'+(id?'':' all'),'data-k':'pwb-'+(id||'all'),'aria-pressed':String((S.pwBld||'')===id),style:id?'--c:'+PW_BY[id].c:null,onclick:()=>pwPick(id)},el('b',{text:t}),el('small',{},s,el('i',{text:' кВт·год'})))));return n;}
-  return {se,count,tip,CMap,Sun,Cols,HBars,Balls,Ring,House,Bar,N,P1};
+  const Bar=L=>el('div',{class:'pwv-bar',role:'group','aria-label':'Вибір будинку'},L.map(([id,t,s])=>el('button',{type:'button',class:'pwv-chip','data-k':'pwc-'+(id||'all'),'aria-pressed':String((S.pwBld||'')===id),onclick:()=>pwPick(id)},el('b',{text:t}),el('small',{},s,el('i',{text:' кВт·год'})))));
+
+  /* дні роботи: по стовпчику на генератор, висота — години. {days [{d, h, g [години]}], gens, sel, go(d)} */
+  function Days(o){const mx=Math.max(.01,...o.days.flatMap(x=>x.g));return el('div',{class:'pwv-days'+(o.days.length>16?' many':'')+(o.sel?' has':''),role:'group','aria-label':'Дні роботи генераторів'},o.days.map(x=>{const m=Math.max(...x.g),d=+x.d.slice(8);if(!m)return el('div',{class:'pwv-day z'},el('u'),el('span',{text:d},el('i',{class:'sr-only',text:', не працювали'})));
+      return tip(el('button',{type:'button',class:'pwv-day','data-k':'pwd-'+d,'aria-pressed':String(o.sel===x.d),'aria-label':d+' '+pwDm(x.d).replace(/^\d+\s*/,'')+': '+x.g.map((h,i)=>'генератор '+o.gens[i].n+' — '+pwHt(h)).join(', '),onclick:()=>o.go(x.d)},el('u',{},el('b',{text:pwHm(m)}),el('i',{class:'pr',style:'--m:'+(m/mx).toFixed(4)},x.g.map((h,i)=>el('i',{class:'g'+(i%3+1),style:'--y:'+pct(h,m)})))),el('span',{text:d})),()=>[pwHt(m),pwDm(x.d),...x.g.map((h,i)=>'Генератор '+o.gens[i].n+': '+pwHt(h))]);}));}
+  return {N,P1,PT,Head,Card,frac,half,Nums,CMap,Bars,Stack,Eq,Act,Bal,Key,Leg,House,Bar,Days,big:STEP[2]};
 })();
-/* вибір будинку один на весь модуль. «Огляд» і «Генератори» оновлюємо на місці, решту перемальовуємо */
-function pwPick(b){S.pwBld=b;const t=S.pwTab||'home';if(t==='home'&&PWS.home)pwHomeSet();else if(t==='gen'&&PWS.gen)pwGenSet();else render();}
+/* вибір будинку один на весь модуль */
+function pwPick(b){S.pwBld=b;render();}
 function pwGo(tab,o){Object.assign(S,{pwTab:tab,pwQ:'',pwPay:''},o||{});SC().scrollTop=0;render();}
 
 /* ---------- Облік електроенергії: екрани ---------- */
-/* ---- Огляд ---- */
-function pwHomeNew(){const H={},V=PWV,D=()=>PWS.D,bv=b=>pwAdd(pwO(D()).filter(o=>o.b===b),o=>o.net),open=it=>{const o=pwO(D()).find(x=>x.id===it.id);if(o&&o.c)pwTenSheet(D(),o.c);};
-  H.lbl=el('div',{class:'l'});H.val=el('span');H.facts=el('div',{class:'pwv-facts'});
-  H.map=V.CMap({ids:PW_B.map(b=>b.id),sel:()=>S.pwBld||'',col:b=>PW_BY[b].c,v:bv,t:b=>[PW_BY[b].sh,V.N(bv(b))],tip:b=>{const L=pwO(D()).filter(o=>o.b===b&&o.on).sort((x,y)=>y.net-x.net);return [V.N(bv(b))+' кВт·год',PW_BY[b].n,V.P1(bv(b)/(D().C.net||1)*100)+' усього, '+V.N(bv(b)/D().days)+' за добу',...(b==='x'?L.map(o=>o.s+': '+V.N(o.net)):L.length>1?['Найбільше: '+L[0].s+', '+V.N(L[0].net)]:[])];}});
-  H.sun=V.Sun(()=>({unit:'кВт·год',groups:PW_B.map(b=>({id:b.id,n:b.sh,c:b.c,items:pwO(D()).filter(o=>o.b===b.id&&o.on).map(o=>({id:o.id,n:o.s,v:o.net}))}))}),{all:'Усі будинки',aria:'Структура споживання',item:open,col:1});
-  H.sunT=el('h3');H.colT=el('h3');H.colS=el('span');H.more=el('p',{class:'pwv-more'});
-  H.cols=V.Cols({unit:'кВт·год',item:open,done:(n,L)=>{const r=L.slice(n);H.more.replaceChildren(...(r.length?['Ще '+pwRez(r.length)+': '+V.N(pwAdd(r,x=>x.v))+' кВт·год. ']:[]),el('button',{type:'button',class:'pwv-lnk',text:r.length?'Усі за номерами приміщень':'Відкрити список за номерами приміщень',onclick:()=>pwGo('ten')}));}});
-  /* порівняння з минулим місяцем: горизонтальні стовпчики, середньодобове */
-  H.cmpT=el('h3');H.bars=V.HBars();H.cmpN=el('p',{class:'pwv-note'});
-  /* оплата: два кола й дві відмітки */
-  H.balls=V.Balls({m:[{k:'ok',n:'сплачено',c:'var(--pwv-okc)'},{k:'no',n:'не сплачено',c:'var(--pwv-noc)'}],go:k=>pwGo('ten',{pwPay:k}),tip:k=>{const g=H.g[k];return g?[V.N(g.k)+' кВт·год',pwRez(g.n)+', '+(k==='ok'?'комунальні сплачено':'є борг за комунальні'),'Натисніть, щоб побачити список']:[];}});
-  const mark=(k,n,c)=>{const b=el('button',{type:'button',class:'pwv-mk',style:'--c:'+c,onclick:()=>pwGo('ten',{pwPay:k})},el('i'),el('b',{text:n}),el('em'),el('small'));return b;};H.mk={ok:mark('ok','Сплачено','var(--pwv-okc)'),no:mark('no','Не сплачено','var(--pwv-noc)')};
-  H.payS=el('span');H.payN=el('p',{class:'pwv-note'});H.payB=el('div',{class:'pwv-duo'},el('div',{class:'pwv-ballw'},H.balls.host),el('div',{class:'pwv-mks'},H.mk.ok,H.mk.no));H.att=el('div',{class:'pwv-att'});
-  H.root=pwW('pwv-g',
-    el('div',{class:'pwv-l'},el('section',{class:'pwv-hero o1','aria-label':'Карта комплексу: оберіть будинок'},H.map.host,el('div',{class:'pwv-main'},H.lbl,el('div',{class:'v'},H.val,el('small',{text:'кВт·год'}))),H.facts,el('div',{class:'pwv-hint',text:'насиченіший колір = більше споживання'})),
-      el('section',{class:'card pwv-card o3'},el('div',{class:'pwv-h'},H.colT,H.colS),H.cols.host,H.more)),
-    el('div',{class:'pwv-r'},el('section',{class:'card pwv-card o2'},el('div',{class:'pwv-h'},H.sunT),H.sun.host),el('section',{class:'card pwv-card o4'},el('div',{class:'pwv-h'},H.cmpT),H.bars.host,H.cmpN),el('section',{class:'card pwv-card o5'},el('div',{class:'pwv-h'},el('h3',{text:'Оплата комунальних'}),H.payS),H.payB,H.payN)),
-    el('section',{class:'card pwv-card pwv-c12 o6'},el('div',{class:'pwv-h'},el('h3',{text:'Потребує уваги'})),H.att));
-  return H;}
-function pwHome(D){const {P,per}=D,out=[];
-  if(P.v>1&&P.dif&&Date.now()-P.at<30*864e5)out.push(el('div',{class:'card pw-ban',role:'status'},svg('<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>'),el('span',{},'Дані за '+pwMon(per)+' оновлено '+dm(ymd(new Date(P.at)))+' (версія '+P.v+'): змінилось '+pwRez(P.dif.n)+', '+(P.dif.dk>=0?'+':'−')+pwK(Math.abs(P.dif.dk))+' кВт·год.'),pwBtn('ghost sm',null,'Детальніше',()=>pwCompare(per,P.v-1,P.v))));
-  if(!PWS.home)PWS.home=pwHomeNew();PWS.D=D;pwHomeSet();return [...out,PWS.home.root];}
-function pwHomeSet(){const H=PWS.home,D=PWS.D,b=S.pwBld||'',dk=isDarkNow();if(!D||H.D===D&&H.b===b&&H.dk===dk)return;const anim=H.D!==D||H.b!==b;Object.assign(H,{D,b,dk});
-  const N=PWV.N,P1=PWV.P1,{C}=D,mon=pwMon(D.per),O=pwO(D),A=O.filter(o=>pwIn(o,b)),L=A.filter(o=>o.on).sort((x,y)=>y.net-x.net),T=L.filter(o=>o.pay!=='other'),v=b?pwAdd(L,o=>o.net):C.net,all=A.filter(o=>o.pay!=='other');
-  H.lbl.replaceChildren(b?({'5':'Ресторан La Luce','x':'Інші, поза будинками'}[b]||PW_BY[b].n)+', '+mon:'Спожито за '+mon,...(b?[el('button',{type:'button',class:'pwv-all',text:'Показати всі',onclick:()=>pwPick('')})]:[]));PWV.count(H.val,v);
-  H.facts.replaceChildren(...(b?[[P1(v/(C.net||1)*100),'усього споживання'],[N(v/D.days),'кВт·год за добу'],[pwUniq(T)+' з '+pwUniq(all),'резидентів споживають'],[C.pct==null?'—':N(v*(1+C.pct/100)),'кВт·год з транзитом']]:[[N(C.sup),'кВт·год від мережі'],[N(C.net/D.days),'кВт·год за добу'],[pwUniq(T)+' з '+pwUniq(all),'резидентів споживають'],[C.pct==null?'—':N(C.pct,2)+'%','транзит і втрати']]).map(([x,y])=>el('div',{},el('b',{text:x}),el('span',{text:y}))));
-  H.map.set();
-  /* заголовки — висновки, перераховуються з даних */
-  if(!L.length)H.sunT.textContent='За '+mon+' тут ніхто не споживав';else if(!b){const t=PW_B.map(x=>[x,pwAdd(O.filter(o=>o.b===x.id),o=>o.net)]).sort((x,y)=>y[1]-x[1])[0];H.sunT.textContent=(t[0].id==='x'?'Найбільше споживають поза будинками':t[0].n+' споживає найбільше')+': '+P1(t[1]/(C.net||1)*100);}
-  else H.sunT.textContent=L.length===1?'Один резидент: '+L[0].s:L[0].s+': '+P1(L[0].net/v*100)+(b==='x'?' від усіх інших':' будинку');
-  H.sun.set(anim);const tv=pwAdd(T,o=>o.net);let c=0,i=0;while(i<T.length&&c<tv/2)c+=T[i++].net;
-  H.colT.textContent=b==='x'?'Хто не закріплений за будинком':T.length<3?'Споживання резидентів':i===1?T[0].s+' споживає більше половини ('+N(c/tv*100)+'%)':i+' '+plural(i,'резидент','резиденти','резидентів')+' із '+T.length+' '+plural(i,'споживає','споживають','споживають')+' більше половини електроенергії ('+N(c/tv*100)+'%)';H.colS.textContent='кВт·год за '+mon+', нетто';
-  H.cols.set(L.filter(o=>b==='x'||o.pay!=='other').map(o=>({id:o.id,n:o.s,full:o.full,v:o.net,c:PW_BY[o.b].c,sub:b?(o.rm.length?'№ '+o.rm[0]+(o.rm.length>1?'…':''):''):PW_BY[o.b].sh.toLowerCase(),tip:[PW_BY[o.b].n+(o.rm.length?', прим. '+o.rm.join(', '):''),P1(o.net/(C.net||1)*100)+' усього, '+N(o.a)+' за добу',PW_PAY[o.pay]&&'Комунальні: '+PW_PAY[o.pay][0].toLowerCase()]})));
-  /* порівнюємо середньодобове: у місяцях різна кількість днів */
-  {const pp=perShift(D.per,-1),pv=pwPrev(D),cur=v/D.days,prev=pv&&pv.days?(b?pv.by[b]||0:pv.net)/pv.days:null,d=prev?(cur-prev)/prev*100:null,cap=s=>s[0].toUpperCase()+s.slice(1);const now=cap(mon),was=cap(pwMon(pp));
-    H.cmpT.textContent=prev==null?'Порівняння з '+pwMon(pp,'i'):!prev?'У '+pwMon(pp,'l')+' тут ще не споживали':Math.abs(d)<.5?'У '+pwMon(D.per,'l')+' стільки ж, скільки в '+pwMon(pp,'l'):'У '+pwMon(D.per,'l')+' на '+N(Math.abs(d),1)+'% '+(d>0?'більше':'менше')+', ніж у '+pwMon(pp,'l');
-    H.bars.set([{n:was,v:prev,c:'var(--pwv-old)'},{n:now,v:cur,c:b?PW_BY[b].c:'var(--pwv-now)'}]);
-    H.cmpN.replaceChildren(...(prev==null?['Кількість кВт·год за добу. '+was+' ще не завантажено.',...(canW()?[' ',el('button',{type:'button',class:'pwv-lnk',text:'Завантажити таблицю',onclick:()=>pwImport()})]:[])]:['Кількість кВт·год за добу'+(prev?', різниця '+(cur>=prev?'+':'−')+N(Math.abs(cur-prev)):'')+'.']));}
-  /* оплата: «не сплачено» — разом із частково сплаченими; без рахунку — окремим рядком */
-  {const G=pwPayG(D,b),z={k:0,n:0,L:[]},ok=G.ok||z,nL=[...(G.no||z).L,...(G.part||z).L],no={k:pwAdd(nL,o=>o.net),n:pwUniq(nL),L:nL},nb=G.none||z,ab=G.abs||z,t=ok.k+no.k+nb.k+ab.k;H.g={ok:ok.k?ok:null,no:no.k?no:null};H.payB.hidden=!t||!D.dzPer;H.payS.textContent=D.dzPer?'дебіторка, '+pwMon(D.dzPer):'';H.balls.set([ok.k,no.k],t);
-    [['ok',ok],['no',no]].forEach(([k,g])=>{const [,,e,s]=H.mk[k].children;e.textContent=P1(g.k/(t||1)*100);s.textContent=g.n?pwRez(g.n)+(k==='no'&&(G.part||z).n?', частково '+G.part.n:'')+', '+N(g.k)+'\u00A0кВт·год':'немає';H.mk[k].disabled=!g.n;});
-    const lk=(k,g,w)=>g.n?[el('button',{type:'button',class:'pwv-lnk',text:w+' '+pwRez(g.n),onclick:()=>pwGo('ten',{pwPay:k})}),', '+N(g.k)+' кВт·год ('+P1(g.k/t*100)+'). ']:[];
-    H.payN.replaceChildren(...(!D.dzPer?['Даних дебіторки за цей місяць ще немає.']:!t?['Тут немає резидентів, яким виставляють рахунки.']:[...lk('none',nb,'Без рахунку'),...lk('abs',ab,'Немає в ДЗ'),...(D.dzPer!==perShift(D.per,1)?['Рахунків за '+pwMon(perShift(D.per,1))+' у ДЗ ще немає, показано останній місяць.']:[])]));H.payN.hidden=!H.payN.childNodes.length;
-    /* потребує уваги: не більше трьох рядків */
-    const nm=q=>q.slice().sort((x,y)=>y.net-x.net).slice(0,3).map(o=>o.s).join(', ')+(q.length>3?' і ще '+(q.length-3):''),R=[];const row=(c,ic,t,s,f)=>R.push(el('button',{type:'button',onclick:f,style:'--c:var('+c+')'},el('i',{},svg(ic)),el('span',{},el('b',{text:t}),el('small',{text:s})),svg('<path d="m9 6 6 6-6 6"/>')));
-    if(no.n)row('--pwv-no','<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>','Не сплатили: '+pwRez(no.n),nm(no.L)+'. '+N(no.k)+' кВт·год',()=>pwGo('ten',{pwPay:'no'}));
-    if(nb.n){const w=[...new Set(nb.L.map(o=>pwTx((pwE(o.c)||{}).why)))];row('--pwv-warn','<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/>','Без рахунку: '+pwRez(nb.n),(w.length===1&&w[0]?w[0][0].toUpperCase()+w[0].slice(1).replace(/\.$/,'')+'. ':'')+nm(nb.L)+'. '+N(nb.k)+' кВт·год',()=>pwGo('ten',{pwPay:'none'}));}
-    const q=D.open.filter(w=>!b||!w.b.length||w.b.includes(b));if(q.length)row('--muted','<path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/>','Відкриті питання: '+q.length,q.map(w=>w.sh).join(', '),()=>pwGo('dq'));
-    H.att.replaceChildren(...(R.length?R:[el('p',{class:'pwv-note',text:'Усе гаразд: нічого не потребує уваги.'})]));}}
+const pwCap=s=>s[0].toUpperCase()+s.slice(1);
+const pwInB=b=>b==='5'?'ресторану La Luce':b==='x'?'поза будинками':'будинку '+b;
+const pwKwh='кВт·год';
+/* рядки однієї людини (кілька будинків чи лічильників) — разом, більші першими */
+const pwByP=(L,id,s,v)=>Object.values(L.reduce((m,o)=>{const k=id(o);(m[k]=m[k]||{s:s(o),v:0}).v+=v(o);return m;},{})).sort((x,y)=>y.v-x.v);
+/* баланс за будинками: i — ввід, u — споживачі від цього щита, c — МЗК, d — різниця, ext — хто живиться звідси, але стоїть поза будинком. null — у таблиці немає */
+function pwBal(D){if(D.bal)return D.bal;const M={};[...D.C.tree.flatMap(t=>t.kids),...D.C.loose].forEach(n=>{if(!PW_BY[n.x])return;const z=M[n.x],c=n.rows.some(r=>r.t==='common')?n.com:null;M[n.x]=z?{...z,i:z.i==null||n.inp==null?null:z.i+n.inp,u:z.u+n.net,c:z.c==null&&c==null?null:(z.c||0)+(c||0)}:{k:n.x,n:PW_BY[n.x].n,i:n.inp,u:n.net,c};});
+  return D.bal=Object.values(M).filter(z=>z.u||z.i).map(z=>({...z,d:z.i==null?null:z.i-z.u-(z.c||0),ext:pwO(D).filter(o=>o.on&&o.b==='x'&&o.nb===z.k)}));}
+/* куди поділася різниця між мережею і споживачами */
+function pwGap(D){const {C}=D;if(C.sup==null)return null;const t=C.sup-C.net,c=pwAdd(D.P.rows.filter(r=>r.t==='common'),r=>r.n),Q=D.W.filter(w=>w.k==='early'&&w.n),q=pwAdd(Q,w=>w.n[0]);return {t,L:[['un','Не пояснено',t-c-q],['mz','Місця загального користування',c],['q',(Q.length===1?Q[0].sh:'Показники знято раніше')+', ще не виставлено',q]].filter(x=>x[2]>0).sort((x,y)=>y[2]-x[2]),un:t-c-q};}
+function pwGapCard(D,sub){const G=pwGap(D),{N,PT}=PWV;if(!G)return null;const c=PWV.Card(PWV.Head(G.t<=0?'Споживачі показали більше, ніж дала мережа':G.un<=0?'Різницю з мережею пояснено повністю':PT(Math.round(G.un/G.t*100))+' різниці з мережею поки не пояснено',sub?'із '+N(G.t)+' '+pwKwh:pwKwh+' за '+pwMon(D.per)+' і частка від різниці'));
+  if(!sub)c.append(PWV.Eq([[N(D.C.sup),'від мережі'],[N(D.C.net),'спожито'],[N(G.t),'різниця',G.t<0]],['−','=']));if(G.t>0)c.append(PWV.Bars({cls:'two',hot:G.L[0][0],w:{p:54},rows:G.L.map(([k,n,v])=>({k,n,v,p:v/G.t*100}))}));return c;}
+/* баланс одного будинку для «Огляду» */
+function pwBalCard(D,b){const {N}=PWV,z=pwBal(D).find(x=>x.k===b);if(!z||z.i==null)return PWV.Card(PWV.Head(b==='x'?'Поза будинками окремого вводу немає':PW_BY[b].n+': ввід не вписано'),el('p',{class:'pwv-note',text:b==='x'?'Тому різницю з мережею тут окремо не порахувати.':'У таблиці немає показника вводу, тому різницю з мережею не порахувати.'}));
+  return PWV.Card(PWV.Head(z.d<-1?PW_BY[b].n+': спожито на '+N(-z.d)+' більше, ніж показав ввід':Math.abs(z.d)/z.i<.01?PW_BY[b].n+': ввід і спожите майже сходяться':PW_BY[b].n+': '+N(z.d)+' '+pwKwh+' не записано за споживачами',pwKwh+' за '+pwMon(D.per)),
+    PWV.Eq([[N(z.i),'ввід'],[N(z.u),'споживачі'],[N(z.c||0),'МЗК'],[(z.d>0?'+':'')+N(z.d),'різниця',z.d<-1]],['−','−','=']),PWV.Bars({cls:'two',w:{p:0},rows:[{k:'i',n:'Ввід',v:z.i},{k:'u',n:'Спожито разом із МЗК',v:z.u+(z.c||0)}]}),
+    z.ext.length?el('p',{class:'pwv-note',text:'Разом із «'+z.ext.map(o=>o.s).join('», «')+'»: стоїть поза будинком, але живиться звідси.'}):null);}
+/* оплата за статусом; «не сплачено» — разом із частково сплаченими */
+function pwPayP(D,b){const G=pwPayG(D,b),z={k:0,L:[]},no=[...(G.no||z).L,...(G.part||z).L],q=(k,n,g)=>({k,n,v:g.k,L:g.L.slice().sort((x,y)=>y.net-x.net),c:pwUniq(g.L)});return [q('ok','Сплачено',G.ok||z),{...q('no','Не сплачено',{k:pwAdd(no,o=>o.net),L:no}),part:(G.part||{}).n},q('none','Без рахунку',G.none||z),q('abs','Немає в ДЗ',G.abs||z)];}
+/* що зробити: борг, рахунки й відкриті питання; більші першими, без кВт·год — у кінці */
+function pwActs(D,b){const {N}=PWV,[,no,none]=pwPayP(D,b),R=[],nm=L=>{const U=[...new Set(L.map(o=>o.s))];return U.slice(0,3).join(', ')+(U.length>3?' і ще '+(U.length-3):'');};
+  if(D.dzPer&&no.c)R.push({w:no.v,v:N(no.v),u:pwKwh,bad:1,n:'Нагадати про оплату: '+pwRez(no.c),s:nm(no.L),go:()=>pwGo('ten',{pwPay:'no'})});
+  if(D.dzPer&&none.c){const y=[...new Set(none.L.map(o=>pwTx((pwE(o.c)||{}).why)))];R.push({w:none.v,v:N(none.v),u:pwKwh,n:'Виставити рахунки: '+pwRez(none.c),s:nm(none.L)+(y.length===1&&y[0]?'. '+pwCap(y[0]):''),go:()=>pwGo('ten',{pwPay:'none'})});}
+  D.open.filter(w=>!b||!w.b.length||w.b.includes(b)).forEach(w=>{const I=w.k==='input'?pwBal(D).filter(z=>w.b.includes(z.k)&&(!b||z.k===b)):[],bad=I.filter(z=>z.d<-1),mis=I.filter(z=>z.i==null),n=bad.length?[-pwAdd(bad,z=>z.d),pwKwh,(bad.length>1?'Звірити вводи будинків ':'Звірити ввід будинку ')+bad.map(z=>z.k).sort().join(' і '),(bad.length>1?'показують':'показує')+' менше, ніж спожили резиденти й МЗК'+(mis.length?'; ввід не вписано: '+mis.map(z=>z.k).join(', '):'')]:mis.length?[pwAdd(mis,z=>z.u),pwKwh,'Вписати ввід у таблицю: '+mis.map(z=>z.n.toLowerCase()).join(', '),'показники є, а споживання не пораховано']:w.n;
+    R.push({sh:w.sh,w:n&&n[1]===pwKwh?n[0]:0,v:n?N(n[0]):'1',u:n?n[1]:'питання',n:n?n[2]:w.t,s:n?n[3]:'',go:()=>pwGo(w.k==='input'&&bad.length?'net':'dq')});});return R.sort((x,y)=>y.w-x.w);}
 
-/* ---- Орендарі: розріз будинку й список за номерами приміщень ---- */
-const PW_PC={ok:'var(--ok)',part:'var(--amber-ink)',no:'var(--warn)',none:'var(--muted)',abs:'var(--pwv-abs)'};
-const pwTag=k=>el('span',{class:'pwv-pill',style:'--c:'+PW_PC[k],title:'Комунальні: '+PW_PAY[k][0].toLowerCase()},PW_PAY[k][2]||PW_PAY[k][0]);
-function pwRow(D,o,sum){const N=PWV.N,c=PW_BY[o.b].c;return el(o.c?'button':'div',{...(o.c?{type:'button',onclick:()=>pwTenSheet(D,o.c),'aria-label':[o.rm.join(', '),o.s,...(o.on?['спожито '+N(o.net)+' кВт·год',N(o.a,o.a<100?1:0)+' за добу','частка '+PWV.P1(o.net/(sum||1)*100),o.pay==='other'?'власні потреби':'комунальні: '+PW_PAY[o.pay][0].toLowerCase()]:['ще не споживає'])].filter(Boolean).join(', ')}:{}),class:'pwv-tr'+(o.on?'':' off'),style:'--c:'+c+';--w:'+(o.net/(sum||1)*100).toFixed(1)+'%'},
+/* ---- Огляд ---- */
+function pwHome(D){const {P,per,C}=D,out=[],{N,PT,Head,Card,Bars}=PWV,b=S.pwBld||'',X=b?PW_BY[b]:null,mon=pwMon(per),O=pwO(D),bv=x=>pwAdd(O.filter(o=>o.b===x),o=>o.net),A=O.filter(o=>pwIn(o,b)),L=A.filter(o=>o.on).sort((x,y)=>y.net-x.net),v=b?bv(b):C.net,cnt=q=>{const T=q.filter(o=>o.pay!=='other');return pwUniq(T.filter(o=>o.on))+' з '+pwUniq(T);};
+  if(P.v>1&&P.dif&&Date.now()-P.at<30*864e5)out.push(el('div',{class:'card pw-ban',role:'status'},svg('<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>'),el('span',{},'Дані за '+mon+' оновлено '+dm(ymd(new Date(P.at)))+' (версія '+P.v+'): змінилось '+pwRez(P.dif.n)+', '+(P.dif.dk>=0?'+':'−')+pwK(Math.abs(P.dif.dk))+' кВт·год.'),pwBtn('ghost sm',null,'Детальніше',()=>pwCompare(per,P.v-1,P.v))));
+  /* скільки спожито й де */
+  const rank=PW_B.map(x=>({...x,v:bv(x.id)})).sort((x,y)=>y.v-x.v),top=rank[0],hot=b||top.id,tipB=x=>()=>[N(x.v)+' '+pwKwh,x.n,PT(x.v/(C.net||1)*100)+' від усього',N(x.v/D.days)+' за добу',cnt(O.filter(o=>o.b===x.id))+' споживають'];
+  const hero=Card(PWV.Nums({label:X?X.n+', '+mon:'Спожито за '+mon,btns:[b&&['Показати всі будинки',()=>pwPick(''),'pw-all']],v:N(v),u:pwKwh,facts:b?[[PT(v/(C.net||1)*100),'від усього спожитого'],[N(v/D.days),pwKwh+' за добу'],[cnt(A),'резидентів споживають'],[C.pct==null?'—':N(v*(1+C.pct/100)),pwKwh+' з транзитом']]:[[N(C.sup),pwKwh+' від мережі'],[N(v/D.days),pwKwh+' за добу'],[cnt(A),'резидентів споживають'],[C.pct==null?'—':PT(C.pct),'різниця з мережею']]}),
+    el('div',{class:'pwv-spread'},el('div',{},PWV.CMap({items:rank.map(x=>({id:x.id,v:x.v,tip:tipB(x)})),hot,sel:b}),el('p',{class:'pwv-note',text:'Що помітніший будинок, то більше він спожив. Готель не в обліку.'})),
+      el('div',{},Head(!C.net?'За '+mon+' споживання немає':b?(b==='x'?'Споживачі поза будинками':X.n)+' на '+(rank.findIndex(x=>x.id===b)+1)+'-му місці: '+PT(v/(C.net||1)*100)+' усього':(top.id==='x'?'Споживачі поза будинками беруть ':top.n+' споживає ')+PWV.frac(top.v/C.net*100)+' всієї електроенергії',pwKwh+' за '+mon+' і частка від усього'),
+        Bars({hot,w:{n:86,v:66,p:54},rows:rank.map(x=>({k:x.id,n:x.sh,v:x.v,p:x.v/(C.net||1)*100,tip:tipB(x),go:()=>pwPick(b===x.id?'':x.id),on:b===x.id}))}))));
+  /* що зробити */
+  const Q=pwActs(D,b),Q4=Q.slice(0,4),act=Card(Head(Q.length?'Потребує уваги: '+Q.length+'\u00a0'+plural(Q.length,'справа','справи','справ'):'Потребує уваги'),Q.length?PWV.Act(Q4):el('p',{class:'pwv-note',text:'Усе гаразд: нічого не потребує уваги.'}));
+  if(Q.length>4)act.append(el('div',{class:'pwv-foot'},el('span',{text:'Ще '+(Q.length-4)+': '+Q.slice(4).map(r=>r.sh||r.n).join(', ')}),el('button',{type:'button',class:'pwv-lnk','data-k':'pw-dq',text:'Усі питання',onclick:()=>pwGo('dq')})));
+  /* хто споживає найбільше */
+  const T=L.filter(o=>b==='x'||o.pay!=='other'),tv=v||1,W=pwByP(T,o=>o.c||o.id,o=>o.s,o=>o.net),h=PWV.half(W,x=>x.v,tv),rn=W.length-pwUniq(T.slice(0,10)),R=T.slice(10),con=Card(Head(!T.length?'За '+mon+' тут ніхто не споживав':W.length===1?'Один резидент: '+W[0].s:b==='x'?'Хто споживає поза будинками':h.n===1?W[0].s+' споживає '+h.w+' електроенергії'+(b?' '+pwInB(b):''):h.n+' '+plural(h.n,'резидент','резиденти','резидентів')+' із '+W.length+' '+plural(h.n,'споживає','споживають','споживають')+' '+h.w+' електроенергії'+(b?' '+pwInB(b):''),pwKwh+' за '+mon+' і частка від '+(b?b==='x'?'спожитого поза будинками':pwInB(b):'усього')),
+    Bars({cls:'auto',hot:T.length>1?T[0].id:null,w:{n:b?220:190,t:b?0:74,v:66,p:54},rows:T.slice(0,10).map(o=>({k:o.id,n:o.s,t:b?'':PW_BY[o.b].sh,v:o.net,p:o.net/tv*100,go:o.c?()=>pwTenSheet(D,o.c):null,tip:()=>[N(o.net)+' '+pwKwh,o.full,PW_BY[o.b].n+(o.rm.length?', прим. '+o.rm.join(', '):''),N(o.a,1)+' за добу',PW_PAY[o.pay]?'Комунальні: '+PW_PAY[o.pay][0].toLowerCase():'Власні потреби комплексу']}))}),
+    el('div',{class:'pwv-foot'},el('span',{text:rn>0?'Ще '+pwRez(rn)+': '+N(pwAdd(R,o=>o.net))+' '+pwKwh:''}),el('button',{type:'button',class:'pwv-lnk','data-k':'pw-ten',text:R.length?'Показати всіх':'Відкрити за номерами приміщень',onclick:()=>pwGo('ten')})));
+  /* чи сплачено */
+  const G=pwPayP(D,b),pt=pwAdd(G,p=>p.v),pp=i=>N(G[i].v/pt*100)+'%',ow=pwAdd(L.filter(o=>o.pay==='other'),o=>o.net),late=D.dzPer&&D.dzPer!==perShift(per,1);
+  const pay=Card(Head(!D.dzPer||!pt||!G[0].v&&!G[1].v?'Оплата комунальних':G[0].v===pt?'Комунальні сплачено повністю':'Сплачено '+pp(0)+' спожитого, '+(G[1].v?'борг за '+pp(1):G[2].v?'решта без рахунку':'решти немає в ДЗ'),'частка '+pwKwh+', а не гроші'+(D.dzPer?'; дебіторка за '+pwMon(D.dzPer):'')),
+    !D.dzPer||!pt?el('p',{class:'pwv-note',text:D.dzPer?'Тут немає резидентів, яким виставляють рахунки.':'Даних дебіторки за цей місяць ще немає.'}):PWV.Stack({u:pwKwh,parts:G.map(p=>({...p,s:pwRez(p.c)+(p.part?', частково '+p.part:''),go:()=>pwGo('ten',{pwPay:p.k}),tip:()=>[N(p.v)+' '+pwKwh,p.n,pwRez(p.c)]}))}),
+    ow||late?el('p',{class:'pwv-note',text:[late&&'Рахунків за '+pwMon(perShift(per,1))+' у ДЗ ще немає, показано останній місяць.',ow&&'Ще '+N(ow)+' '+pwKwh+' — власні потреби комплексу, за них рахунок не виставляють.'].filter(Boolean).join(' ')}):null);
+  /* середньодобове проти минулого місяця: у місяцях різна кількість днів */
+  const p0=perShift(per,-1),pv=pwPrev(D),cur=v/D.days,prev=pv&&pv.days?(b?pv.by[b]||0:pv.net)/pv.days:null,d=prev?(cur-prev)/prev*100:null,was=pwCap(pwMon(p0));
+  const cmp=prev!=null?Card(Head(!prev?'У '+pwMon(p0,'l')+' тут ще не споживали':Math.abs(d)<.5?'У '+pwMon(per,'l')+' стільки ж, скільки в '+pwMon(p0,'l'):'У '+pwMon(per,'l')+' на '+N(Math.abs(d),1)+'% '+(d>0?'більше':'менше')+', ніж у '+pwMon(p0,'l'),pwKwh+' за добу'),Bars({hot:'n',w:{n:96,v:66,p:0},rows:[{k:'p',n:was,v:prev},{k:'n',n:pwCap(mon),v:cur}]}))
+    :canW()?el('section',{class:'card pwv-card pwv-slim'},el('p',{class:'pwv-note'},was+' ще не завантажено, тож порівняти '+mon+' поки немає з чим. ',el('button',{type:'button',class:'pwv-lnk','data-k':'pw-imp',text:'Завантажити таблицю',onclick:()=>pwImport()}))):null;
+  return [...out,pwW('pwv-in',hero,act,el('div',{class:'pwv-g'},con,el('div',{class:'pwv-in'},pay,b?pwBalCard(D,b):pwGapCard(D))),cmp)];}
+
+/* ---- Орендарі: будинки по поверхах і список за номерами приміщень ---- */
+const PW_IC={ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',no:'<path d="M12 6v7.5M12 17.6v.1"/>',part:'<path d="M12 6v7.5M12 17.6v.1"/>',none:'<path d="M6 12h12"/>',abs:'<path d="M6 12h12"/>'};
+const pwTag=(k,t)=>el('span',{class:'pwv-st '+k},PW_IC[k]?svg(PW_IC[k]):null,t||PW_PAY[k][2]||PW_PAY[k][0]);
+function pwRow(D,o,sum){const N=PWV.N;return el(o.c?'button':'div',{...(o.c?{type:'button',onclick:()=>pwTenSheet(D,o.c),'aria-label':[o.rm.join(', '),o.s,...(o.on?['спожито '+N(o.net)+' кВт·год',N(o.a,o.a<100?1:0)+' за добу','частка '+PWV.P1(o.net/(sum||1)*100),o.pay==='other'?'власні потреби':'комунальні: '+PW_PAY[o.pay][0].toLowerCase()]:['ще не споживає'])].filter(Boolean).join(', ')}:{}),class:'pwv-tr'+(o.on?'':' off'),style:'--w:'+(o.net/(sum||1)*100).toFixed(1)+'%'},
     el('span',{class:'pwv-rm'},o.rm.length?o.rm.join(', '):el('small',{text:o.terr?'територія':o.b==='5'?'увесь будинок':'без номера в ДЗ'})),el('span',{class:'pwv-nm'},el('b',{text:o.s}),pwLc(o.full)!==pwLc(o.s)?el('small',{text:o.full}):null),
     o.on?el('span',{class:'pwv-sh'},el('i'),el('span',{text:PWV.P1(o.net/(sum||1)*100)})):el('span'),el('span',{class:'r big',text:o.on?N(o.net):'—'}),el('span',{class:'r pwv-av','data-l':'за добу',text:o.on?N(o.a,o.a<100?1:0):'—'}),el('span',{class:'r tz',text:o.on&&o.bill!=null?N(o.bill):'—'}),
     el('span',{class:'pp'},o.pay==='other'?el('small',{class:'muted',text:'власні потреби'}):o.on?pwTag(o.pay):el('small',{class:'muted',text:'ще не споживає'})));}
-function pwTenants(D){const b=S.pwBld||'',O=pwO(D),N=PWV.N,mon=pwMon(D.per),pay=S.pwPay||'',vals=Object.fromEntries(PW_B.map(x=>[x.id,pwAdd(O.filter(o=>o.b===x.id),o=>o.net)])),G=pwPayG(D,b),list=el('section',{class:'card pwv-card pwv-list'}),out=[];
+function pwTenants(D){const b=S.pwBld||'',O=pwO(D),N=PWV.N,mon=pwMon(D.per),pay=S.pwPay||'',vals=Object.fromEntries(PW_B.map(x=>[x.id,pwAdd(O.filter(o=>o.b===x.id),o=>o.net)])),list=el('section',{class:'card pwv-card pwv-list'}),out=[];
+  /* «Не сплачено» — разом із частково сплаченими, як в «Огляді»; власні потреби комплексу рахуємо окремо від резидентів */
+  const is=(o,k)=>k==='off'?!o.on:!k?true:o.on&&(o.pay===k||k==='no'&&o.pay==='part'),In=O.filter(o=>pwIn(o,b)),cnt=k=>pwUniq(In.filter(o=>is(o,k)&&(k==='other'||o.pay!=='other')));
   const inp=el('input',{type:'search',placeholder:'Резидент, приміщення, лічильник',value:S.pwQ||'','aria-label':'Пошук резидента','data-k':'pwq'});inp.addEventListener('input',()=>{S.pwQ=inp.value;draw();});
   out.push(PWV.Bar([['','Усі',N(D.C.net)],...PW_B.map(x=>[x.id,x.sh,N(vals[x.id])])]));
-  out.push(el('div',{class:'pwv-tools'},inp,[['','Усі статуси'],...['ok','part','no','none','abs'].filter(k=>G[k]||pay===k).map(k=>[k,PW_PAY[k][0]]),['off','Ще не споживають']].map(([k,n])=>el('button',{type:'button',class:'pwv-f','data-k':'pwf-'+k,'aria-pressed':String(pay===k),onclick:()=>{S.pwPay=k;render();}},PW_PC[k]?el('i',{style:'--c:'+PW_PC[k]}):null,n))));
-  if(!b)out.push(el('section',{class:'card pwv-card'},el('div',{class:'pwv-h'},el('h3',{text:'Де споживають найбільше'}),el('span',{text:'насиченіший колір = більше кВт·год за добу; оберіть будинок'})),el('div',{class:'pwv-minis'},PW_B.filter(x=>x.id!=='x'&&O.some(o=>o.b===x.id)).map(x=>el('button',{type:'button',class:'pwv-mini',style:'--c:'+x.c,onclick:()=>pwPick(x.id)},PWV.House(O.filter(o=>o.b===x.id),x.c,{mini:1}),el('b',{text:x.n}),el('small',{text:N(vals[x.id]/D.days)+' кВт·год за добу'}))))));
-  else if(b!=='x'){const L=O.filter(o=>o.b===b);if(L.length)out.push(el('section',{class:'card pwv-card',style:'--c:'+PW_BY[b].c},el('div',{class:'pwv-h'},el('h3',{text:PW_BY[b].n+' по поверхах'}),el('span',{class:'pwv-scale'},'0',el('i'),N(Math.max(...L.map(o=>o.a)))+' кВт·год за добу')),PWV.House(L,PW_BY[b].c,{mon,open:o=>pwTenSheet(D,o.c)})));}
-  /* «Не сплачено» — разом із частково сплаченими, як в «Огляді» */
-  function draw(){const q=pwLc(S.pwQ||''),hit=o=>!q||pwLc([o.s,o.full,...o.rm,...(o.t?[...o.t.d,...o.t.ms.map(r=>r.f)]:[]),...((o.c&&pwE(o.c)||{}).al||[])].join(' ')).includes(q),ok=o=>pwIn(o,b)&&(!pay||(pay==='off'?!o.on:o.on&&(o.pay===pay||pay==='no'&&o.pay==='part')))&&hit(o);const A=O.filter(ok),K=[];
+  const L=O.filter(o=>o.b===b),big=pwUniq(O.filter(o=>o.b!=='x'&&o.a>PWV.big)),t0=L.slice().sort((x,y)=>y.a-x.a)[0];
+  if(!b)out.push(PWV.Card(PWV.Head(big?pwRez(big)+' '+plural(big,'споживає','споживають','споживають')+' понад '+PWV.big+' '+pwKwh+' за добу':'Де споживають найбільше','Клітинка — приміщення, шкала одна для всіх будинків. Оберіть будинок.',PWV.Leg()),el('div',{class:'pwv-minis'},PW_B.filter(x=>x.id!=='x'&&O.some(o=>o.b===x.id)).map(x=>el('button',{type:'button',class:'pwv-mini','data-k':'pwh-'+x.id,onclick:()=>pwPick(x.id)},PWV.House(O.filter(o=>o.b===x.id),{mini:1}),el('b',{text:x.n}),el('small',{},N(vals[x.id]/D.days),el('i',{text:' '+pwKwh+' за добу'})))))));
+  else if(b!=='x'&&L.length)out.push(PWV.Card(PWV.Head(PW_BY[b].n+(L.length>1&&t0.on?': найбільше споживає '+t0.s+', '+N(t0.a)+' '+pwKwh+' за добу':' по поверхах'),'Число в приміщенні: '+pwKwh+' за добу',PWV.Leg()),PWV.House(L,{mon,hot:L.length>1&&t0.id,open:o=>pwTenSheet(D,o.c)})));
+  const say=el('p',{class:'sr-only',role:'status'});out.push(say,el('div',{class:'pwv-tools',role:'group','aria-label':'Пошук і фільтр за оплатою'},inp,['','ok','no','none','abs','off','other'].map(k=>[k,cnt(k)]).filter(([k,n])=>n||!k||pay===k).map(([k,n])=>el('button',{type:'button',class:'pwv-f','data-k':'pwf-'+k,'aria-pressed':String(pay===k),onclick:()=>{S.pwPay=k;render();}},(k===''?'Усі':k==='off'?'Не споживають':k==='other'?'Власні потреби':PW_PAY[k][2]||PW_PAY[k][0])+' '+n))));
+  function draw(){const q=pwLc(S.pwQ||''),hit=o=>!q||pwLc([o.s,o.full,...o.rm,...(o.t?[...o.t.d,...o.t.ms.map(r=>r.f)]:[]),...((o.c&&pwE(o.c)||{}).al||[])].join(' ')).includes(q);const A=In.filter(o=>is(o,pay)&&hit(o)),K=[];
     K.push(el('div',{class:'pwv-tr th','aria-hidden':'true'},['Приміщення','Резидент',b==='x'?'Частка':b?'Частка будинку':'Частка свого будинку'].map(t=>el('span',{text:t})),el('span',{class:'r',text:'Спожито, кВт·год'}),el('span',{class:'r',text:'Середньодобове за '+mon+', кВт·год'}),el('span',{class:'r tz',text:'З транзитом, кВт·год'}),el('span',{text:'Комунальні'})));
     PW_B.filter(x=>!b||x.id===b).forEach(B=>{const L=A.filter(o=>o.b===B.id).sort((x,y)=>pwOk(x)-pwOk(y)||y.net-x.net);if(!L.length)return;const fl=(t,M)=>el('div',{class:'pwv-fl'+(b?'':' b')},el('span',{text:t}),el('span',{text:N(pwAdd(M,o=>o.net))+' кВт·год'}));let f=null;if(!b)K.push(fl(B.n,L));
       L.forEach(o=>{const z=pwOf(o);if(b&&b!=='x'&&z!==f){f=z;K.push(fl(z===0?'Увесь будинок':z+' поверх',L.filter(y=>pwOf(y)===z)));}K.push(pwRow(D,o,vals[B.id]));});});
     if(!A.length)K.push(el('p',{class:'pwv-none'},'За цими умовами нікого не знайдено. ',el('button',{type:'button',class:'pwv-lnk',text:'Скинути фільтри',onclick:()=>{S.pwQ='';S.pwPay='';render();}})));else{const v=pwAdd(A,o=>o.net);K.push(el('div',{class:'pwv-tot'},el('div',{text:'Разом '+N(v)+' кВт·год'}),el('div',{},el('span',{text:'за добу '}),N(v/D.days)),D.C.pct==null?null:el('div',{},el('span',{text:'з транзитом '}),N(v*(1+D.C.pct/100)))));}
-    list.replaceChildren(...K);}
+    list.replaceChildren(...K);say.textContent=q?'Знайдено: '+pwRez(pwUniq(A)):'';}
   draw();return [pwW('pwv-in',out,list)];}
 /* картка резидента */
 function pwTenSheet(D,c){const t=D.C.by[c];if(!t)return;const E=pwE(c)||{},per=D.per,mon=pwMon(per),w=canW()?null:true;const kv=(l,v,s)=>el('div',{},el('small',{text:l}),el('b',{text:v}),s?el('small',{text:s}):null);
@@ -6495,8 +6454,14 @@ function pwNode(D,n,lvl){const p=PW_POWER?pwNodeP(D,n):null;const dif=n.inp==nul
   return el('details',{class:'pw-nd l'+lvl,open:lvl===0?true:null},el('summary',{},el('span',{class:'pw-nn'},el('b',{text:lvl===1?(PW_BY[n.name]||{}).sh||pwX(n.name):n.name}),el('small',{text:n.cs.length+' '+plural(n.cs.length,'споживач','споживачі','споживачів')+' · '+n.nm+' '+plural(n.nm,'лічильник','лічильники','лічильників')})),
       el('span',{class:'pw-ns'+(p?'':' pwv-ns4')},it('Ввід',n.inp==null?'—':pwN(n.inp,0)),it('Споживачі',pwN(n.net,0)),it('МЗК',n.com?pwN(n.com,0):'—'),it('Різниця',dif==null?'—':(dif>0?'+':'')+pwN(dif,0),dif<-1?'neg':''),p?it('Договір, кВт',p.kw==null?'—':pwN(p.kw,1)):null,p?it('Середнє, кВт',pwN(p.av,1)):null),svg('<path d="m6 9 6 6 6-6"/>')),
     el('div',{class:'pw-nb'},n.kids.length?n.kids.map(k=>pwNode(D,k,lvl+1)):pwLines(n.rows,D.P.rows)));}
-function pwNet(D){const {C}=D,bad=C.sums.filter(z=>z.bad).length;
-  const out=[el('p',{class:'muted small',style:'margin:0',text:'Числа — кВт·год нетто. «Різниця» = ввід − споживачі − МЗК (місця загального користування): мінус означає, що споживачі показали більше за ввід. «—» — у таблиці немає даних.'}),el('div',{class:'pw-tree'},C.tree.map(t=>pwNode(D,t,0)),C.loose.map(t=>pwNode(D,t,0))),
+function pwNet(D){const {C}=D,{N,PT,Head,Card}=PWV,mon=pwMon(D.per),bad=C.sums.filter(z=>z.bad).length;
+  /* найбільший мінус першим, без вводу — в кінці */
+  const B=pwBal(D).sort((x,y)=>(x.d==null)-(y.d==null)||(x.d==null?y.u-x.u:x.d-y.d)),neg=B.filter(z=>z.d<-1),no=B.filter(z=>z.d==null),nv=pwAdd(no,z=>z.u),ext=B.filter(z=>z.ext.length);
+  const top=C.sup==null?null:Card(PWV.Nums({label:C.sup<C.net?'Споживачі показали більше, ніж дала мережа':'Мережа дала більше, ніж записано за споживачами',v:N(Math.abs(C.sup-C.net)),u:pwKwh,facts:[[N(C.sup),pwKwh+' від мережі'],[N(C.net),pwKwh+' спожито'],[C.pct==null?'—':PT(C.pct),'різниця від спожитого']]}));
+  const bal=B.length?Card(Head(neg.length?(neg.length>1?'У будинках ':'У будинку ')+neg.map(z=>z.k).sort().join(' і ')+' ввід показав менше, ніж спожито':B.length>no.length?'Жоден ввід не показав менше, ніж спожито':'Вводи будинків не вписано',pwKwh+' за '+mon+'. МЗК — місця загального користування',PWV.Key([['in','Ввід'],['us','Спожито разом із МЗК']])),PWV.Bal(B,S.pwBld),
+    el('p',{class:'pwv-note',text:'Мінус: спожито більше, ніж показав ввід, тож показники треба звірити.'+(ext.length?' '+ext.map(z=>PW_BY[z.k].n+' рахуємо разом із «'+z.ext.map(o=>o.s+'» ('+N(o.net)+')').join(', «')).join(', ')+': вони стоять поза будинками, але живляться звідти.':'')})):null;
+  const blind=no.length?Card(Head(PT(Math.round(nv/(C.net||1)*100))+' спожитого звірити ні з чим','Не вписано ввід, '+pwKwh+' за '+mon),PWV.Bars({cls:'two',w:{p:54},rows:no.map(z=>({k:z.k,n:z.n,v:z.u,p:z.u/(C.net||1)*100}))}),el('p',{class:'pwv-note',text:'Поки ввід не вписано, різницю тут не порахувати.'})):null;
+  const out=[pwW('pwv-in',top,el('div',{class:'pwv-g'},bal,el('div',{class:'pwv-in'},pwGapCard(D,1),blind))),el('h2',{class:'pwv-h2',text:'Щити й лічильники'}),el('p',{class:'muted small',style:'margin:0',text:'Числа — кВт·год нетто. «Різниця» = ввід − споживачі − МЗК. «—» — у таблиці немає даних.'}),el('div',{class:'pw-tree'},C.tree.map(t=>pwNode(D,t,0)),C.loose.map(t=>pwNode(D,t,0))),
     el('details',{class:'card pw-c pw-chk',open:bad?true:null},el('summary',{},el('b',{text:'Звірка з підсумками таблиці'}),el('span',{class:'pill t-'+(bad?'law':'ok')},el('i'),bad?'не сходиться: '+bad:'усі '+C.sums.length+' збігаються'),svg('<path d="m6 9 6 6 6-6"/>')),pwSums(C))];if(!PW_POWER)return out;
   const pf=(S.eS||{}).power,src=pf&&(pf.asOf||pf.file)||'',url=src.match(/https:\/\/\S+/),free=D.prem.filter(p=>!p.t.length&&!p.db),fk=free.reduce((s,p)=>s+(p.v.kw||0),0),X={};D.prem.forEach(p=>{const z=X[p.x]=X[p.x]||{kw:0,n:0,no:0};z.n++;if(p.v.kw!=null)z.kw+=p.v.kw;else z.no++;});
   return [...out,el('div',{class:'row between'},el('h2',{text:'Договірна потужність'}),canW()?el('div',{class:'row',style:'gap:6px'},pwBtn('sm',IC_UP,'Імпорт потужностей',()=>pwPowImport(D.per)),pf?pwBtn('ghost sm',null,'Пороги',pwThrSheet):null):null),
@@ -6508,7 +6473,7 @@ function pwNet(D){const {C}=D,bad=C.sums.filter(z=>z.bad).length;
    Джерело — таблиця «Облік генерованої електроенергії» (аркуш = місяць): години генераторів по днях, паливо, витрати, ставки резидентів.
    Рахуємо лише тих, хто є в таблиці. eGen/<YYYY-MM>: start — перший день обліку; gens [{n, b [будинки], lph л/год, price грн/л, serv грн/міс, h {день: години}}];
    bh {будинок: {день: години}} — якщо будинок живився не стільки, скільки працював генератор; rows [{s назва в таблиці, b, rate кВт·год за годину, man ставка вручну, c резидент, m лічильник, e приміщення, note}]; v, at, by, hist */
-const pwBo=b=>PW_BY[b]||{id:b,n:'Будинок '+b,sh:'Буд. '+b,c:'var(--pwv-bx)'};
+const pwBo=b=>PW_BY[b]||{id:b,n:'Будинок '+b,sh:'Буд. '+b};
 const pwBi=b=>{const i=PW_B.findIndex(x=>x.id===b);return i<0?99:i;};
 const pwBs=L=>L.slice().sort((x,y)=>pwBi(x)-pwBi(y));
 const pwUah=v=>(+v||0).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -6520,7 +6485,7 @@ const pwLast=per=>new Date(+per.slice(0,4),+per.slice(5,7),0).getDate();
 /* розрахунок за формулами таблиці: спожито = ставка × години; ціна = усі витрати ÷ усі кВт·год, одна для всіх; до сплати = ОКРУГЛ(спожито × ціна; 2) */
 const PW_GM=new WeakMap();
 function pwGCalc(G){if(PW_GM.has(G))return PW_GM.get(G);const per=G.per,H=[...G.gens.flatMap(g=>Object.keys(g.h||{})),...Object.values(G.bh||{}).flatMap(h=>Object.keys(h))].filter(d=>d.startsWith(per)).sort();const st=[G.start&&G.start.startsWith(per)?G.start:per+'-01',H[0]].filter(Boolean).sort()[0],days=[];for(let d=+st.slice(8);d<=pwLast(per);d++)days.push(per+'-'+String(d).padStart(2,'0'));
-  const gens=G.gens.map((g,i)=>{const hs=pwAdd(days,d=>(g.h||{})[d]),l=hs*(+g.lph||0),fuel=l*(+g.price||0),serv=+g.serv||0;return {...g,b:pwBs(g.b),h:g.h||{},col:'var(--pwv-g'+(i%3+1)+')',hs,l,fuel,serv,cost:fuel+serv};});const of=b=>gens.find(g=>g.b.includes(b))||null;
+  const gens=G.gens.map((g,i)=>{const hs=pwAdd(days,d=>(g.h||{})[d]),l=hs*(+g.lph||0),fuel=l*(+g.price||0),serv=+g.serv||0;return {...g,b:pwBs(g.b),h:g.h||{},hs,l,fuel,serv,cost:fuel+serv};});const of=b=>gens.find(g=>g.b.includes(b))||null;
   const L=(G.rows||[]).map((r,i)=>{const g=of(r.b),z=(G.bh||{})[r.b]||{},d=days.map(x=>g?(z[x]!=null?+z[x]:+g.h[x]||0)*(+r.rate||0):0);return {...r,i,id:'r'+i,d,net:pwAdd(d,v=>v)};});
   const cost=pwAdd(gens,g=>g.cost),kwh=pwAdd(L,o=>o.net),price=kwh?cost/kwh:0;L.forEach(o=>{o.sum=Math.round((o.net*price+1e-9)*100)/100;});gens.forEach(g=>{const M=L.filter(o=>g.b.includes(o.b));g.k=pwAdd(M,o=>o.net);g.s=pwAdd(M,o=>o.sum);g.own=g.k?g.cost/g.k:0;});
   const K={per,days,gens,L,of,cost,kwh,price,fuel:pwAdd(gens,g=>g.fuel),serv:pwAdd(gens,g=>g.serv),lit:pwAdd(gens,g=>g.l),sum:pwAdd(L,o=>o.sum),hs:Math.max(0,...gens.map(g=>g.hs)),hd:d=>Math.max(0,...gens.map(g=>+g.h[d]||0)),bs:pwBs([...new Set([...gens.flatMap(g=>g.b),...L.map(o=>o.b)])])};PW_GM.set(G,K);return K;}
@@ -6529,46 +6494,37 @@ function pwGRef(per){const ps=pwPers(),k=ps.includes(per)?per:ps.filter(p=>p<per
 function pwGWho(r,ref){const c=r.c?pwRes(r.c):'',t=ref&&c?ref.D.C.by[c]:null,own=pwRooms([r.e||'']);if(!t)return {n:r.s,rm:own,fl:0,auto:null};const C=ref.D.C,q=r.m?t.ms.find(z=>pwSn(z.f)===r.m):null,one=t.x.length>1&&t.x.includes(r.b),net=q?pwVal(q,ref.D.P.rows)||0:one?pwAdd(t.rows.filter(z=>z.x===r.b),z=>pwVal(z,ref.D.P.rows)||0):t.net,bill=Math.round(C.pct==null?net:net*(1+C.pct/100));
   const rm=own.length?own:q?(q.e?pwRooms([q.e]):pwRooms(t.e).filter(x=>!t.ms.some(z=>z!==q&&pwSn(z.f)&&pwRooms([z.e]).includes(x)))):pwRooms(t.e);return {n:pwShort(c)+(q?', '+(/\//.test(q.d||'')?q.d.split('/').pop().trim():r.s):''),rm,fl:+t.rows[0].fl||0,auto:C.hours&&bill&&(q||!r.m)?bill/C.hours:null,bill};}
 
-function pwGenNew(){const H={},V=PWV,K=()=>pwGCalc(PWS.G),di=()=>K().days.indexOf(S.pwDay),gv=o=>di()<0?o.net:o.d[di()];H.gv=gv;H.di=di;const bv=b=>pwAdd(K().L.filter(o=>o.b===b),gv),open=it=>{const o=K().L.find(x=>x.id===it.id);if(o&&canW())pwGRowSheet(PWS.gper,o.i);};
-  H.lbl=el('div',{class:'l'});H.val=el('span');H.facts=el('div',{class:'pwv-facts'});H.days=el('div',{class:'pwv-days',role:'group','aria-label':'Дні роботи генераторів'});H.glg=el('div',{class:'pwv-glg'});
-  const sel=()=>K().of(S.pwBld)?S.pwBld:'';H.sel=sel;H.mapH=el('div',{class:'pwv-hero in'});
-  H.gl=el('div',{class:'pwv-rows'});H.sunT=el('h3');H.colT=el('h3');H.more=el('p',{class:'pwv-more'});H.tbl=el('section',{class:'card pwv-card pwv-list'});H.price=el('section',{class:'card pwv-card pwv-c5'});H.gens=el('div',{class:'pwv-gens'});
-  H.sun=V.Sun(()=>({unit:'кВт·год',groups:K().bs.map(b=>({id:b,n:pwBo(b).n,c:pwBo(b).c,items:K().L.filter(o=>o.b===b&&o.net>0).map(o=>({id:o.id,n:H.who[o.i].n,v:gv(o)}))}))}),{all:'Усі генератори',aria:'Споживання від генераторів',item:open});
-  H.cols=V.Cols({unit:'кВт·год',item:open,done:(n,L)=>{const r=L.slice(n);H.more.textContent=r.length?'Ще '+pwRez(r.length)+': '+V.N(pwAdd(r,x=>x.v))+' кВт·год':'';}});
-  /* карта будується під будинки з таблиці; якщо їх набір змінився — заново */
-  H.mapFor=()=>{const ids=K().bs.filter(b=>PW_MAP.w.p[b]&&K().of(b)),k=ids.join();if(H.mk===k)return;H.mk=k;H.map=V.CMap({only:1,box:[60,60,1340,760],at:{'1.1':[381,214],'2':[300,430]},ids,sel,col:b=>(K().of(b)||{}).col||'var(--pwv-bx)',op:()=>.46,v:bv,t:b=>[pwBo(b).sh,V.N(bv(b))],tip:b=>[V.N(bv(b))+' кВт·год',pwBo(b).n+', генератор '+(K().of(b)||{}).n,pwUah(bv(b)*K().price)+' грн']});H.mapH.replaceChildren(H.map.host);};
-  H.root=pwW('pwv-in',el('div',{class:'pwv-g'},el('section',{class:'pwv-night pwv-c7','aria-label':'Робота генераторів по днях'},el('div',{class:'pwv-top'},el('div',{class:'pwv-main'},H.lbl,el('div',{class:'v'},H.val,el('small',{text:'кВт·год'}))),H.facts),H.days,H.glg),
-      el('section',{class:'card pwv-card pwv-c5'},el('div',{class:'pwv-h'},el('h3',{text:'Хто від якого генератора'}),el('span',{text:'оберіть будинок'})),H.mapH,H.gl)),
-    el('div',{class:'pwv-g'},el('section',{class:'card pwv-card pwv-c6'},el('div',{class:'pwv-h'},H.sunT),H.sun.host),el('section',{class:'card pwv-card pwv-c6'},el('div',{class:'pwv-h'},H.colT,el('span',{text:'кВт·год від генератора'})),H.cols.host,H.more),H.price,H.gens),H.tbl);
-  return H;}
 /* кнопки вкладки: таблицю можна завантажити будь-коли ще раз, а дні, ціни й резидентів — змінити тут */
 const PW_GF='Файл потрібен у форматі Excel. У Google Таблицях: Файл → Завантажити → Microsoft Excel (.xlsx).';
 function pwGActs(per,D){const G=(S.eG||{})[per],has=!!(G&&G.gens);return [canW()?pwBtn('sm',IC_UP,'Завантажити таблицю генераторів',()=>pwGImport()):null,canW()&&has?pwBtn('ghost sm',null,'Додати день',()=>pwGDaySheet(per)):null,canW()&&has?pwBtn('ghost sm',null,'Паливо й витрати',()=>pwGCostSheet(per)):null,canW()&&has?pwBtn('ghost sm',null,'Додати резидента',()=>pwGRowSheet(per,null)):null,D&&has?pwBtn('ghost sm',IC_DL,'Excel',()=>pwExport(D)):null,has?pwBtn('ghost sm',null,'Історія змін',()=>pwGHist(per)):null];}
 function pwGen(D,per){if(!S.eG)return [el('div',{class:'card empty'},el('p',{class:'muted',text:'Завантажую облік генераторів…'}))];const G=S.eG[per];
   if(!G||!G.gens){const pv=Object.keys(S.eG||{}).filter(k=>k<per&&S.eG[k].gens).sort().pop();return [el('div',{class:'card empty'},el('h2',{text:'За '+pwMon(per)+' обліку генераторів ще немає'}),el('p',{class:'muted',text:canW()?'Завантажте таблицю обліку генерованої електроенергії'+(pv?' або почніть місяць із тими самими резидентами й цінами, що за '+pwMon(pv)+'.':'.'):'Дані з’являться, щойно завантажать таблицю обліку генерованої електроенергії.'}),canW()?el('p',{class:'muted small',text:PW_GF}):null,canW()?el('div',{class:'row',style:'justify-content:center'},pwBtn('',IC_UP,'Завантажити таблицю генераторів',()=>pwGImport()),pv?pwBtn('ghost',null,'Почати як за '+pwMon(pv),()=>pwGStart(per,pv)):null):null)];}
-  if(!PWS.gen)PWS.gen=pwGenNew();PWS.G=G;PWS.gper=per;pwGenSet();return [PWS.gen.root];}
-function pwGenSet(){const H=PWS.gen,G=PWS.G,per=PWS.gper;if(!H||!G)return;const K=pwGCalc(G),ref=pwGRef(per),N=PWV.N,P1=PWV.P1,mon=pwMon(per);const sd=K.days.indexOf(S.pwDay);if(sd<0||!pwAdd(K.L,o=>o.d[sd]))S.pwDay='';const b=H.sel(),day=S.pwDay||'',dk=isDarkNow(),D=ref&&ref.D;if(H.G===G&&H.b===b&&H.day===day&&H.dk===dk&&H.D===D)return;const fresh=H.G!==G;Object.assign(H,{G,b,day,dk,D});
-  H.who=K.L.map(r=>pwGWho(r,ref));H.mapFor();const gv=H.gv,L=K.L.filter(o=>!b||o.b===b),k=pwAdd(L,gv),grn=M=>day?pwAdd(M,gv)*K.price:pwAdd(M,o=>o.sum),hs=day?K.hd(day):K.hs;
+  return pwGenView(G,per);}
+/* числа за обраний день або за весь місяць; будинок виділяємо, а не ховаємо решту */
+function pwGenView(G,per){const K=pwGCalc(G),ref=pwGRef(per),{N,P1,PT,Head,Card,Bars}=PWV,mon=pwMon(per),sd=K.days.indexOf(S.pwDay);if(sd<0||!K.hd(S.pwDay)&&!pwAdd(K.L,o=>o.d[sd]))S.pwDay='';
+  const day=S.pwDay||'',b=K.of(S.pwBld)?S.pwBld:'',D=ref&&ref.D,who=K.L.map(r=>pwGWho(r,ref)),nm=o=>who[o.i].n,gv=o=>day?o.d[sd]:o.net,uah=o=>day?gv(o)*K.price:o.sum,L=K.L.filter(o=>!b||o.b===b),k=pwAdd(L,gv),grn=M=>pwAdd(M,uah),all=pwAdd(K.L,gv),when=day?pwDm(day):mon,open=o=>canW()?()=>pwGRowSheet(per,o.i):null;
+  const top=Card(PWV.Nums({label:b||day?[b&&pwBo(b).n,when].filter(Boolean).join(', ')+': до сплати':'Витрати на генератори за '+mon,btns:[(b||day)&&['Показати все',()=>{S.pwDay='';pwPick('');},'pw-all'],day&&canW()&&['Змінити години',()=>pwGDaySheet(per,day),'pw-hrs']],v:N(b||day?grn(L):K.cost),u:'грн',
+    facts:[[K.kwh?pwN(K.price,2)+' грн':'—','за 1 '+pwKwh],[N(k),pwKwh+' від генераторів'],[pwHt(day?b?+(((G.bh||{})[b]||{})[day]??K.of(b).h[day]??0):K.hd(day):b?K.of(b).hs:K.hs),day?'без міської електроенергії':'працювали генератори'],...(b?[]:[[N(day?pwAdd(K.gens,g=>(+g.h[day]||0)*g.lph):K.lit)+' л','палива']])]}));
   /* дні: коли їх понад 16, показуємо лише ті, коли генератори працювали */
-  if(fresh){const many=K.days.length>16,V=many?K.days.filter(d=>K.hd(d)):K.days;H.vd=V;H.days.classList.toggle('many',V.length>16);H.dn=V.map(d=>{const h=K.hd(d);if(!h)return el('div',{class:'pwv-day z'},el('span',{text:+d.slice(8)}),el('small',{text:'0'}));
-      return PWV.tip(el('button',{type:'button',class:'pwv-day','data-d':d,'aria-pressed':'false',onclick:()=>{S.pwDay=S.pwDay===d?'':d;pwGenSet();}},el('b'),el('u',{},K.gens.map(()=>el('i'))),el('span',{text:+d.slice(8)}),el('small',{},el('i',{text:pwHt(h)}),el('i',{text:pwHm(h)}))),()=>{const x=H.dv[H.vd.indexOf(d)];return [N(pwAdd(x,v=>v))+' кВт·год',pwDm(d)+', '+pwHt(K.hd(d)),...K.gens.map((g,i)=>x[i]?'Генератор '+g.n+': '+N(x[i])+' кВт·год':null)];});});
-    H.days.replaceChildren(...(H.dn.length?H.dn:[el('p',{class:'pwv-nod',text:'У '+pwMon(per,'l')+' генератори ще не працювали. Натисніть «Додати день», щоб внести години.'})]));H.glg.replaceChildren(...K.gens.map(g=>el('span',{},el('i',{style:'background:'+g.col}),'Генератор '+g.n+': буд. '+g.b.join(', '))),...(many&&V.length?[el('span',{class:'muted',text:'показано '+V.length+' '+plural(V.length,'день','дні','днів')+' роботи з '+K.days.length})]:[]));}
-  H.lbl.replaceChildren('Від генераторів '+(day?pwDm(day):'за '+mon)+(b?', '+pwBo(b).n.toLowerCase():''),...(day||b?[el('button',{type:'button',class:'pwv-all',text:'Показати все',onclick:()=>{S.pwDay='';pwPick('');}})]:[]),...(day&&canW()?[el('button',{type:'button',class:'pwv-all',text:'Змінити години',onclick:()=>pwGDaySheet(per,day)})]:[]));PWV.count(H.val,k);
-  H.facts.replaceChildren(...[[pwHt(hs),day?'без міської електроенергії':'працювали генератори'],[pwN(K.price,2)+' грн','ціна 1 кВт·год'],b?null:[N(day?pwAdd(K.gens,g=>(+g.h[day]||0)*g.lph):K.lit)+' л','палива'],[N(grn(L))+' грн','до сплати резидентами']].filter(Boolean).map(([x,y])=>el('div',{},el('b',{text:x}),el('span',{text:y}))));
-  H.dv=H.vd.map(d=>{const i=K.days.indexOf(d);return K.gens.map(g=>pwAdd(L.filter(o=>g.b.includes(o.b)),o=>o.d[i]));});const mx=Math.max(...H.dv.map(x=>pwAdd(x,v=>v)),1);
-  H.dn.forEach((n,i)=>{if(n.tagName!=='BUTTON')return;const x=H.dv[i],t=pwAdd(x,v=>v),[v,u]=n.children;v.textContent=N(t);n.style.setProperty('--k',(t/mx).toFixed(4));const g=[...u.children];g.forEach((s,j)=>{const m=K.gens.length-1-j;s.style.flexGrow=x[m];s.style.background=K.gens[m].col;s.hidden=!x[m];});g.forEach(s=>s.classList.toggle('top',s===g.find(z=>!z.hidden)));n.setAttribute('aria-pressed',String(H.vd[i]===day));n.setAttribute('aria-label',pwDm(H.vd[i])+', '+N(t)+' кВт·год, '+pwHt(K.hd(H.vd[i])));});H.days.classList.toggle('has',!!day);
-  H.map.set();H.gl.replaceChildren(...K.gens.map(g=>{const M=K.L.filter(o=>g.b.includes(o.b));return el('div',{style:'--c:'+g.col},el('i'),el('b',{text:'Генератор '+g.n}),el('em',{text:N(pwAdd(M,gv))+' кВт·год'}),el('small',{text:'буд. '+g.b.join(', ')+', '+pwUah(grn(M))+' грн'}));}));
-  const A=L.filter(o=>o.net>0).sort((x,y)=>y.net-x.net),nm=o=>H.who[o.i].n;if(!A.length)H.sunT.textContent='Ще немає годин роботи';else if(b)H.sunT.textContent=nm(A[0])+': '+P1(A[0].net/pwAdd(L,o=>o.net)*100)+' будинку';else{const t=K.bs.map(x=>[x,pwAdd(K.L.filter(o=>o.b===x),gv)]).sort((x,y)=>y[1]-x[1])[0];H.sunT.textContent=pwBo(t[0]).n+' бере найбільше: '+P1(t[1]/(k||1)*100);}
-  H.sun.set(true);H.colT.textContent=b?'Резиденти: '+pwBo(b).n.toLowerCase():'Хто споживав від генератора найбільше';H.cols.set(A.map(o=>{const w=H.who[o.i];return {id:o.id,n:w.n,v:gv(o),c:pwBo(o.b).c,sub:b?(w.rm.length?'№ '+w.rm[0]:''):pwBo(o.b).sh.toLowerCase(),tip:[pwBo(o.b).n+(w.rm.length?', прим. '+w.rm.join(', '):''),pwUah(day?gv(o)*K.price:o.sum)+' грн']};}));
-  const line=(c,t,e,s)=>el('div',{style:'--c:'+c},el('i'),el('b',{text:t}),el('em',{text:e}),el('small',{text:s}));const cf=K.cost?K.fuel/K.cost:0;
-  H.price.replaceChildren(el('div',{class:'pwv-h'},el('h3',{text:'З чого складається ціна'}),el('span',{text:'одна для всіх резидентів'})),el('div',{class:'pwv-duo'},PWV.Ring([{v:cf,c:'var(--pwv-b2)'},{v:1-cf,c:'var(--pwv-b13)'}],pwN(K.price,2),'грн за 1 кВт·год'),el('div',{class:'pwv-rows'},line('var(--pwv-b2)','Паливо',P1(cf*100),N(K.lit,1)+' л, '+pwUah(K.fuel)+' грн'),line('var(--pwv-b13)','Обслуговування',P1((1-cf)*100),pwUah(K.serv)+' грн'))),el('div',{class:'pwv-eq'},el('span',{text:pwUah(K.cost)+' грн'}),'÷',el('span',{text:N(K.kwh,2)+' кВт·год'}),'=',el('span',{text:pwN(K.price,2)+' грн'})));
-  H.gens.replaceChildren(...K.gens.map(g=>el('section',{class:'card pwv-card'},el('div',{class:'pwv-h'},el('h3',{text:'Генератор '+g.n}),el('span',{text:'буд. '+g.b.join(', ')})),el('dl',{class:'pwv-kv'},[['Працював',pwHt(g.hs)],['Паливо',N(g.l,1)+' л (по '+N(g.lph,1)+' л/год)'],['Ціна палива',pwUah(g.price)+' грн/л'],['Витрати',pwUah(g.cost)+' грн'],['Спожито резидентами',N(g.k)+' кВт·год'],['Нараховано',pwUah(g.s)+' грн'],['Собівартість лише цього генератора',pwN(g.own,2)+' грн']].flatMap(([x,y])=>[el('dt',{text:x}),el('dd',{text:y})])))));
+  const wk=K.days.filter(d=>K.hd(d)),V=K.days.length>16?wk:K.days,mxd=wk.slice().sort((x,y)=>K.hd(y)-K.hd(x))[0],pl=n=>plural(n,'день','дні','днів');
+  const days=Card(Head(wk.length?'Генератори працювали '+wk.length+'\u00a0'+pl(wk.length)+' із\u00a0'+K.days.length+', найдовше '+pwDm(mxd)+': '+pwHt(K.hd(mxd)):'У '+pwMon(per,'l')+' генератори ще не працювали',wk.length?'Години й хвилини за добу'+(+K.days[0].slice(8)>1?', записи з '+pwDm(K.days[0]):'')+(V.length<K.days.length?', показано лише дні роботи':'')+'. Оберіть день, щоб побачити його споживання.':'Натисніть «Додати день», щоб внести години.'),
+    PWV.Key(K.gens.map((g,i)=>['g'+(i%3+1),'Генератор '+g.n+': буд. '+g.b.join(', ')])),wk.length?PWV.Days({days:V.map(d=>({d,h:K.hd(d),g:K.gens.map(g=>+g.h[d]||0)})),gens:K.gens,sel:day,go:d=>{S.pwDay=S.pwDay===d?'':d;render();}}):null);
+  const BB=K.bs.map(x=>({id:x,v:pwAdd(K.L.filter(o=>o.b===x),gv),s:grn(K.L.filter(o=>o.b===x))})).sort((x,y)=>y.v-x.v);
+  const blds=Card(Head(all?pwBo(BB[0].id).n+' узяв '+PWV.frac(BB[0].v/all*100)+' енергії генераторів':'Споживання за будинками',pwKwh+' за '+when+' і частка'),Bars({hot:b||BB[0].id,w:{n:86,v:60,p:54},rows:BB.map(x=>({k:x.id,n:pwBo(x.id).sh,v:x.v,p:x.v/(all||1)*100,go:()=>pwPick(b===x.id?'':x.id),on:b===x.id,tip:()=>[N(x.v)+' '+pwKwh,pwBo(x.id).n+', генератор '+(K.of(x.id)||{n:'не вказано'}).n,pwUah(x.s)+' грн']}))}));
+  /* хто скільки платить; хто не споживав, того не рахуємо */
+  const A=L.filter(o=>uah(o)>0).sort((x,y)=>uah(y)-uah(x)),tt=grn(A),W=pwByP(A,o=>o.c||o.id,nm,uah),h=PWV.half(W,x=>x.v,tt),R=A.slice(14);
+  const pay=Card(Head(!A.length?'До сплати ще немає':W.length===1?'Платить один резидент: '+W[0].s:h.n===1?W[0].s+' платить '+h.w+' суми':h.n+' '+plural(h.n,'резидент','резиденти','резидентів')+' із '+W.length+' '+plural(h.n,'платить','платять','платять')+' '+h.w+' суми'+(b?' '+pwInB(b):''),'До сплати за '+when+', грн'),Bars({cls:'auto',hot:A.length>1?A[0].id:null,w:{n:190,t:b?0:74,v:66,p:54},rows:A.slice(0,14).map(o=>({k:o.id,n:nm(o),t:b?'':pwBo(o.b).sh,v:uah(o),p:uah(o)/(tt||1)*100,go:open(o),tip:()=>[pwUah(uah(o))+' грн',nm(o),pwBo(o.b).n+(who[o.i].rm.length?', прим. '+who[o.i].rm.join(', '):''),N(gv(o),1)+' '+pwKwh]}))}),
+    el('div',{class:'pwv-foot'},el('span',{text:'Разом '+pwRez(W.length)+': '+N(tt)+' грн'+(R.length?'. Решта — у списку нижче':'')})));
+  /* з чого складається ціна й скільки коштує кожен генератор */
+  const cf=K.cost?K.fuel/K.cost:0,price=Card(Head(K.fuel?'Паливо — '+PT(Math.round(cf*100))+' ціни':'З чого складається ціна','Ціна одна для всіх резидентів'),PWV.Eq([[N(K.cost),'витрати, грн'],[N(K.kwh),pwKwh],[K.kwh?pwN(K.price,2):'—','грн за 1 '+pwKwh]],['÷','=']),Bars({cls:'two',f:v=>N(v)+' грн',w:{p:54},rows:[{k:'f',n:'Паливо, '+N(K.lit,1)+' л',v:K.fuel,p:cf*100},{k:'s',n:'Обслуговування',v:K.serv,p:K.cost?100-cf*100:0}]}));
+  const GG=K.gens.filter(g=>g.own>0).sort((x,y)=>y.own-x.own),gens=Card(Head(GG.length>1&&GG[0].own-GG[1].own>=.01?'Енергія генератора '+GG[0].n+' дорожча: '+pwN(GG[0].own,2)+' грн проти '+pwN(GG[1].own,2):'Витрати генераторів'),el('table',{class:'pwv-cmp'},el('thead',{},el('tr',{},el('td'),K.gens.map(g=>el('th',{scope:'col',text:'Генератор '+g.n})))),el('tbody',{},[['Працював',g=>pwHt(g.hs)],['Паливо',g=>N(g.l,1)+' л'],['Паливо за годину',g=>N(g.lph,1)+' л'],['Ціна палива, грн/л',g=>pwUah(g.price)],['Витрати, грн',g=>N(g.cost)],['Спожито, '+pwKwh,g=>N(g.k)],['Нараховано резидентам, грн',g=>N(g.s)],['Своя ціна, грн за '+pwKwh,g=>g.k?pwN(g.own,2):'—']].map(([t,f])=>el('tr',{},el('th',{scope:'row',text:t}),K.gens.map(g=>el('td',{text:f(g)})))))));
   /* список за номерами приміщень; натискання відкриває зміну рядка */
   const T=[el('div',{class:'pwv-tr g th','aria-hidden':'true'},el('span',{text:'Приміщення'}),el('span',{text:'Резидент'}),el('span',{text:'Частка будинку'}),el('span',{class:'r',text:'Ставка, кВт·год за годину'}),el('span',{class:'r',text:'Спожито, кВт·год'}),el('span',{class:'r',text:'До сплати, грн'}))];
-  K.bs.filter(x=>!b||x===b).forEach(x=>{const M=K.L.filter(o=>o.b===x).map(o=>({...o,rm:H.who[o.i].rm,fl:H.who[o.i].fl})).sort((p,q)=>pwOk(p)-pwOk(q)||q.net-p.net),tv=pwAdd(M,o=>o.net)||1,g=K.of(x);T.push(el('div',{class:'pwv-fl b'},el('span',{text:pwBo(x).n+(g?', генератор '+g.n:', генератор не вказано')}),el('span',{text:N(pwAdd(M,gv),1)+' кВт·год, '+pwUah(grn(M))+' грн'})));
-    M.forEach(o=>{const w=H.who[o.i],on=o.net>0,sub=[pwLc(w.n)!==pwLc(o.s)&&!o.m?'у таблиці: '+o.s:null,o.man?'ставку внесено вручну':null,o.note||null].filter(Boolean).join(', ');T.push(el(canW()?'button':'div',{...(canW()?{type:'button',onclick:()=>pwGRowSheet(per,o.i),'aria-label':[w.rm.join(', '),w.n,sub,...(on?['ставка '+pwN(o.rate,2)+' за годину',N(gv(o),1)+' кВт·год',pwUah(day?gv(o)*K.price:o.sum)+' грн']:['не споживав'])].filter(Boolean).join(', ')}:{}),class:'pwv-tr g'+(on?'':' off'),style:'--c:'+pwBo(x).c+';--w:'+(o.net/tv*100).toFixed(1)+'%'},el('span',{class:'pwv-rm'},w.rm.length?w.rm.join(', '):el('small',{text:o.c?'без номера в ДЗ':'не вказано'})),el('span',{class:'pwv-nm'},el('b',{text:w.n}),sub?el('small',{text:sub}):null),
+  K.bs.filter(x=>!b||x===b).forEach(x=>{const M=K.L.filter(o=>o.b===x).map(o=>({...o,rm:who[o.i].rm,fl:who[o.i].fl})).sort((p,q)=>pwOk(p)-pwOk(q)||q.net-p.net),tv=pwAdd(M,o=>o.net)||1,g=K.of(x);T.push(el('div',{class:'pwv-fl b'},el('span',{text:pwBo(x).n+(g?', генератор '+g.n:', генератор не вказано')}),el('span',{text:N(pwAdd(M,gv),1)+' кВт·год, '+pwUah(grn(M))+' грн'})));
+    M.forEach(o=>{const w=who[o.i],on=o.net>0,sub=[pwLc(w.n)!==pwLc(o.s)&&!o.m?'у таблиці: '+o.s:null,o.man?'ставку внесено вручну':null,o.note||null].filter(Boolean).join(', ');T.push(el(canW()?'button':'div',{...(canW()?{type:'button',onclick:()=>pwGRowSheet(per,o.i)}:{role:'group'}),'aria-label':[w.rm.join(', '),w.n,sub,...(on?['ставка '+pwN(o.rate,2)+' за годину',N(gv(o),1)+' кВт·год',pwUah(day?gv(o)*K.price:o.sum)+' грн']:['не споживав'])].filter(Boolean).join(', '),class:'pwv-tr g'+(on?'':' off'),style:'--w:'+(o.net/tv*100).toFixed(1)+'%'},el('span',{class:'pwv-rm'},w.rm.length?w.rm.join(', '):el('small',{text:o.c?'без номера в ДЗ':'не вказано'})),el('span',{class:'pwv-nm'},el('b',{text:w.n}),sub?el('small',{text:sub}):null),
       on?el('span',{class:'pwv-sh'},el('i'),el('span',{text:P1(o.net/tv*100)})):el('span'),el('span',{class:'r pwv-av','data-l':'кВт·год за годину',text:o.rate?pwN(o.rate,2):'—'}),el('span',{class:'r kw','data-l':'кВт·год',text:on?N(gv(o),1):'—'}),el('span',{class:'r big','data-l':'грн',text:on?pwUah(day?gv(o)*K.price:o.sum):'—'})));});});
-  T.push(el('div',{class:'pwv-tot'},el('div',{text:'Разом '+N(k,2)+' кВт·год'}),el('div',{text:pwUah(grn(L))+' грн'})));H.tbl.replaceChildren(...T);}
+  T.push(el('div',{class:'pwv-tot'},el('div',{text:'Разом '+N(k,2)+' кВт·год'}),el('div',{text:pwUah(grn(L))+' грн'})));
+  return [pwW('pwv-in',top,el('div',{class:'pwv-g'},days,blds),el('div',{class:'pwv-g'},pay,el('div',{class:'pwv-in'},price,gens)),el('section',{class:'card pwv-card pwv-list'},...T))];}
 
 /* ---- запис: версія в базі має бути та, яку людина бачила на екрані; G.at — позначка спроби, повтор після збою не створить другу версію.
    shortcut: між читанням і записом замка немає, двоє в ту саму мить — виграє останній; якщо трапиться, брати acquire, як у pwPut ---- */
@@ -6600,8 +6556,8 @@ function pwGRowSheet(per,i){const G=pwGCopy(per),bv=G.v||0,isNew=i==null,r=isNew
   const nm=el('input',{type:'text',value:r.s||'',placeholder:'Як у таблиці обліку'}),rt=el('input',{type:'text',inputmode:'decimal',value:r.rate?pwN(r.rate,4).replace(/\s/g,''):''}),rm=el('input',{type:'text',value:r.e||''}),nt=el('input',{type:'text',value:r.note||'',placeholder:'Напр.: суборендар'}),sel=el('select',{}),bw=el('div',{class:'pwv-tools'}),hint=el('p',{class:'pwv-note'});
   const opts=()=>{const L=T.filter(t=>t.x.includes(b)).sort((x,y)=>pwShort(x.c).localeCompare(pwShort(y.c),'uk')),v=sel.value||(r.c?r.c+'|'+(r.m||''):'');sel.replaceChildren(el('option',{value:'',text:'не пов’язувати'}),...L.flatMap(t=>{const M=t.ms.filter(q=>q.t==='part'&&pwSn(q.f)&&pwVal(q,ref.D.P.rows));return [el('option',{value:t.c+'|',text:pwShort(t.c)+(t.e.length?', прим. '+pwRooms(t.e).join(', '):'')}),...(M.length>1?M.map(q=>el('option',{value:t.c+'|'+pwSn(q.f),text:pwShort(t.c)+', лічильник № '+pwSn(q.f)+(q.d?' ('+q.d.split('/').pop().trim()+')':'')})):[])];}));const c0=r.c?r.c+'|'+(r.m||''):'';if(c0&&b===r.b&&![...sel.options].some(o=>o.value===c0))sel.append(el('option',{value:c0,text:pwShort(r.c)+' (як записано зараз)'}));sel.value=[...sel.options].some(o=>o.value===v)?v:'';};
   const pick=()=>{const [c,m]=(sel.value||'').split('|');return {c:c||'',m:m||''};},auto=()=>{const w=pwGWho({s:nm.value,b,...pick()},ref);rm.placeholder=pwGWho({s:'',b,...pick()},ref).rm.join(', ')||'напр.: 403, 405';hint.replaceChildren(...(w.auto?['За обліком електроенергії'+(ref.pre?' (попередньо, за '+pwMon(ref.k)+')':'')+': '+pwN(w.bill,0)+' кВт·год з транзитом, це '+pwN(w.auto,2)+' за годину. ',el('button',{type:'button',class:'pwv-lnk',text:'Підставити',onclick:()=>{rt.value=pwN(w.auto,4).replace(/\s/g,'');}})]:['Ставка — скільки кВт·год резидент у середньому споживає за годину.']));return w;};
-  const bb=()=>bw.replaceChildren(...pwBs(G.gens.flatMap(g=>g.b)).map(x=>el('button',{type:'button',class:'pwv-f','aria-pressed':String(b===x),onclick:()=>{b=x;bb();opts();sel.dispatchEvent(new Event('change'));}},el('i',{style:'--c:'+pwBo(x).c}),pwBo(x).sh)));bb();opts();auto();sel.addEventListener('change',()=>{const w=auto();if(!nm.value.trim())nm.value=w.n;if(!rt.value.trim()&&w.auto)rt.value=pwN(w.auto,4).replace(/\s/g,'');});
-  openSheet(el('h2',{text:isNew?'Додати резидента':'Змінити: '+r.s}),el('div',{class:'pwv'},el('span',{class:'flabel',text:'Будинок'}),bw),el('label',{},'Назва в таблиці',nm),el('label',{},'Резидент в обліку електроенергії',sel),el('label',{},'Ставка, кВт·год за годину',rt),el('div',{class:'pwv'},hint),el('div',{class:'grid2'},el('label',{},'Приміщення, якщо інше',rm),el('label',{},'Примітка',nt)),
+  const bb=()=>bw.replaceChildren(...pwBs(G.gens.flatMap(g=>g.b)).map(x=>el('button',{type:'button',class:'pwv-f','aria-pressed':String(b===x),onclick:()=>{b=x;bb();opts();sel.dispatchEvent(new Event('change'));}},pwBo(x).sh)));bb();opts();auto();sel.addEventListener('change',()=>{const w=auto();if(!nm.value.trim())nm.value=w.n;if(!rt.value.trim()&&w.auto)rt.value=pwN(w.auto,4).replace(/\s/g,'');});
+  openSheet(el('h2',{text:isNew?'Додати резидента':'Змінити: '+r.s}),pwW('',el('span',{class:'flabel',text:'Будинок'}),bw),el('label',{},'Назва в таблиці',nm),el('label',{},'Резидент в обліку електроенергії',sel),el('label',{},'Ставка, кВт·год за годину',rt),el('div',{class:'pwv'},hint),el('div',{class:'grid2'},el('label',{},'Приміщення, якщо інше',rm),el('label',{},'Примітка',nt)),
     pwGBtns(async()=>{const s=nm.value.trim(),v=rt.value.trim()===''?0:pwNum(rt.value),p=pick();if(!s){toast('Впишіть назву резидента');nm.focus();return;}if(v==null||v<0){toast('Ставка — це число, наприклад 11,88');rt.focus();return;}const w=pwGWho({s,b,...p},ref),rate=w.auto&&Math.abs(v-w.auto)<5e-4?w.auto:v,n={s,b,rate,...p,e:rm.value.trim(),note:nt.value.trim(),man:!!(v&&(!w.auto||rate!==w.auto))};if(!isNew&&Math.abs(v-r.rate)<5e-4){n.rate=r.rate;n.man=!!r.man;if(r.kwh)n.kwh=r.kwh;}for(const k in n)if(n[k]===''||n[k]===false)delete n[k];
       if(isNew)G.rows.push(n);else G.rows[i]=n;closeSheet();await pwGSave(per,G,bv,'Генератори, '+pwMon(per)+': '+(isNew?'додано «':'змінено «')+s+'»');},isNew?null:el('button',{class:'btn danger',type:'button',onclick:()=>confirmSheet('Прибрати «'+r.s+'» з обліку генераторів за '+pwMon(per)+'? Ціна 1 кВт·год для решти перерахується.','Прибрати',async()=>{G.rows.splice(i,1);await pwGSave(per,G,bv,'Генератори, '+pwMon(per)+': прибрано «'+r.s+'»');})},'Прибрати')));}
 /* новий місяць без таблиці: ті самі генератори й резиденти, ставки — з обліку електроенергії цього місяця, якщо він уже є */
@@ -6696,8 +6652,6 @@ function powerView(){pwLoad();const per=pwCurPer(),P=(S.eP||{})[per],D=S.eLoaded
   if(gen)return [...out,...pwGen(D,per)];
   if(!D)return [...out,el('div',{class:'card empty'},el('span',{class:'uk-ic big',style:'--c1:'+UKS.power.c1+';--c2:'+UKS.power.c2},svg(UKS.power.ic)),el('h2',{text:'За '+perLabel(per).toLowerCase()+' даних ще немає'}),el('p',{class:'muted',text:'Енергетик веде свою таблицю Excel, а сюди її завантажують раз на місяць або після виправлень.'}),canW()?pwBtn('',IC_UP,'Імпорт таблиці енергетика',()=>pwImport()):null)];
   return [...out,...({home:pwHome,ten:pwTenants,net:pwNet,dq:pwQuality}[tab](D))];}
-/* колір тексту на кольорових клітинках рахує ink() під час малювання, тому після зміни теми малюємо ще раз */
-{const f=()=>{if(document.querySelector('.pwv'))render();};new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',f);}
 /* ===== pw-dashboard:end ===== */
 /* ---------- Дебіторська заборгованість ---------- */
 const DZ_SHEETS=[{id:'opex',name:'OPEX',xl:'ДЗ OPEX',charge:'Платежі OPEX',c:['#2a78d6','#3987e5']},{id:'util',name:'Комунальні',xl:'ДЗ Комунальні',charge:'Нараховано за комунальні послуги',c:['#eb6834','#d95926']},
