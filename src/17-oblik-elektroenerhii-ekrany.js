@@ -49,7 +49,7 @@ function pwHomeSet(){const H=PWS.home,D=PWS.D,b=S.pwBld||'',dk=isDarkNow();if(!D
     const nm=q=>q.slice().sort((x,y)=>y.net-x.net).slice(0,3).map(o=>o.s).join(', ')+(q.length>3?' і ще '+(q.length-3):''),R=[];const row=(c,ic,t,s,f)=>R.push(el('button',{type:'button',onclick:f,style:'--c:var('+c+')'},el('i',{},svg(ic)),el('span',{},el('b',{text:t}),el('small',{text:s})),svg('<path d="m9 6 6 6-6 6"/>')));
     if(no.n)row('--pwv-no','<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>','Не сплатили: '+pwRez(no.n),nm(no.L)+'. '+N(no.k)+' кВт·год',()=>pwGo('ten',{pwPay:'no'}));
     if(nb.n){const w=[...new Set(nb.L.map(o=>pwTx((pwE(o.c)||{}).why)))];row('--pwv-warn','<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/>','Без рахунку: '+pwRez(nb.n),(w.length===1&&w[0]?w[0][0].toUpperCase()+w[0].slice(1).replace(/\.$/,'')+'. ':'')+nm(nb.L)+'. '+N(nb.k)+' кВт·год',()=>pwGo('ten',{pwPay:'none'}));}
-    const q=D.open.filter(w=>!b||!w.b.length||w.b.includes(b));if(q.length)row('--pwv-b4','<path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/>','Відкриті питання: '+q.length,q.map(w=>w.sh).join(', '),()=>pwGo('dq'));
+    const q=D.open.filter(w=>!b||!w.b.length||w.b.includes(b));if(q.length)row('--muted','<path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/>','Відкриті питання: '+q.length,q.map(w=>w.sh).join(', '),()=>pwGo('dq'));
     H.att.replaceChildren(...(R.length?R:[el('p',{class:'pwv-note',text:'Усе гаразд: нічого не потребує уваги.'})]));}}
 
 /* ---- Орендарі: розріз будинку й список за номерами приміщень ---- */
