@@ -13,13 +13,26 @@ def copy(n):
     z=json.loads(json.dumps({**n,'x':0,'y':0}))
     for k in('k','m','abs','grow'):z.pop(k,None)
     return z
+COL=json.loads((R.parent/'design/tokens.json').read_text('utf-8'))['Кольори']
+def rgb(k):return tuple(bytes.fromhex(COL[k][0][1:]))
 def fill(n):
     f=n.get('f')
     if not f:return 'Прозора'
     f=f[-1]
     if isinstance(f,dict):
-        c=tuple(f['st'][0][0][:3]);return {(147,179,193):'Головна',(185,206,216):'Вибрана'}.get(c,'Кольорова')
+        c=tuple(f['st'][0][0][:3]);return {rgb('main-1'):'Головна',rgb('sel-1'):'Вибрана'}.get(c,'Кольорова')
     return {(233,239,242):'Звичайна',(255,255,255):'Біла',(230,237,240):'Поле'}.get(tuple(f[:3]),'Кольорова')
+def menu(n):
+    """меню: пам'ятаємо вибраний розділ (для кожного свій вид), підписам на телефоні даємо місце"""
+    n['sel']='Нічого'
+    for q in [q for q in walk(n) if q.get('k')=='Пункт меню']:
+        t=first(q)
+        if t and max(t['s'][0][1][2][:3])<50:n['sel']=t['s'][0][0]
+        if q['w']<120 and q.get('a'):
+            q['a']=['V',3,[6,4,6,4],'CENTER','CENTER'];q['c'][0].update(w=23,h=23)
+            for c in q['c'][1:]:
+                c.pop('clip',None)
+                if c.get('a'):c['a'][3]='CENTER'
 def walk(n):
     yield n
     for c in n.get('c',[]):yield from walk(c)
@@ -28,6 +41,7 @@ def first(n):
     t=texts(n);return t[0] if t else None
 def sig(n,loose=False,top=True):
     if not top and n.get('k'):return '<'+n['k']+'>'
+    if 'sel' in n and n.get('k'):return json.dumps([n['sel'],n['h']>200])
     t=n['t']
     if t=='T':return 'T%s/%s'%(n['s'][0][1][0],n['s'][0][1][1])
     if t=='V':return 'i' if n.get('ic') else 'V'+str(hash(n['svg']))
@@ -41,7 +55,7 @@ def props(k,n,comps):
     if k=='Кнопка':return {'Вид':fill(n),'Вміст':('Іконка і напис' if ic else 'Напис') if T else 'Іконка','Розмір':'Велика' if size>=15 else 'Мала' if 0<size<14 else 'Середня','Форма':'Пігулка' if n.get('rad')==999 else 'Плитка'}
     if k=='Вкладка':return {'Стан':'Вибрана' if fill(n)!='Прозора' else 'Звичайна','Вміст':'Іконка і напис' if ic else 'Напис і число' if len(texts(n))>1 else 'Напис','Розмір':'%g'%size}
     if k=='Пункт меню':return {'Екран':"Комп'ютер" if pc>120 else 'Телефон','Стан':'Вибраний' if T and T['s'][0][1][1]>=750 else 'Звичайний','Лічильник':yes(has('Лічильник'))}
-    if k=='Меню':return {'Екран':"Комп'ютер" if n['h']>200 else 'Телефон'}
+    if k=='Меню':return {'Екран':"Комп'ютер" if n['h']>200 else 'Телефон','Вибрано':n['sel']}
     if k=='Шапка':return {'Екран':"Комп'ютер" if pc>500 else 'Телефон','Кнопка назад':yes('m' in n['c'][0])}
     if k=='Кругла кнопка':return {'Вид':fill(n),'Позначка':yes(len(n.get('c',[]))>1)}
     if k=='Аватар':return {'Розмір':str(round(n['w']))}
@@ -74,7 +88,9 @@ def pack(files):
     for D in data:
         for d in D:
             for r in d['c']:
-                for n in walk(r):face(n)
+                for n in walk(r):
+                    face(n)
+                    if n.get('k')=='Меню':menu(n)
                 for n in walk(r):
                     if n.get('k'):cnt[n['k'],sig(n,n['k'] in LOOSE)]+=1
     def icon(n,label):
@@ -93,7 +109,7 @@ def pack(files):
         if not k:return
         form[key][json.dumps([n['w'],n['h'],n.get('a')])].append(n)
         if key in by and k in TIGHT and n['w']<comps[by[key]]['n']['w']:comps[by[key]]['n']=copy(n)
-        if cnt[key]<2 and k!='Плитка розділу':n.pop('k');return
+        if cnt[key]<2 and k not in('Плитка розділу','Меню'):n.pop('k');return
         if key not in by:
             p=props(k,n,comps);z=(k,tuple(p.items()));used[z]+=1
             by[key]=len(comps);comps.append({'set':k,'p':p,'v':used[z],'n':copy(n)})

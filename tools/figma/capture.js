@@ -50,6 +50,7 @@ window.figKeys=window.figKeys||[];const keyOf=e=>{for(const[q,k]of window.figKey
 const radOf=(s,w,h)=>{const q=['TopLeft','TopRight','BottomRight','BottomLeft'].map(k=>{const v=s['border'+k+'Radius'];return R(Math.min(/%/.test(v)?num(v)/100*Math.min(w,h):num(v),999));});return q.every(x=>x===q[0])?(q[0]>0&&q[0]>=Math.min(w,h)/2-.6?999:q[0]):q;};
 function pseudo(e,w,r){const s=getComputedStyle(e,w);if(s.content==='none'||s.display==='none'||num(s.opacity)<.02||s.visibility==='hidden'||s.position!=='absolute')return null;const f=fills(s),W=num(s.width),H=num(s.height);if(!f.length||W<1||H<1||W>r.width*1.5)return null;
   let x=s.left!=='auto'?num(s.left):r.width-num(s.right)-W,y=s.top!=='auto'?num(s.top):r.height-num(s.bottom)-H;const m=/^matrix\(([^)]+)\)/.exec(s.transform);if(m){const v=m[1].split(',').map(Number);x+=v[4];y+=v[5];if(Math.abs(v[0])<.05)return null;}
+  if(s.translate&&s.translate!=='none')s.translate.split(' ').forEach((v,i)=>{const d=/%/.test(v)?num(v)/100*(i?H:W):num(v);if(i===0)x+=d;else if(i===1)y+=d;});
   return{t:'F',x,y,w:W,h:H,f,rad:radOf(s,W,H),abs:1,z:+s.zIndex||0,nm:'Позначка'};}
 const ord=e=>{const s=getComputedStyle(e),z=+s.zIndex;return s.position==='static'||s.position==='relative'&&!z?0:z<0?-1:z>0?2+z:1;};
 function walk(e,o){const s=getComputedStyle(e);if(!shown(e,s))return null;
