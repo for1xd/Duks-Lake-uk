@@ -4564,7 +4564,7 @@ html.gg.gg.gg.gg.gg .sc-day[aria-pressed=true] :is(small,b,i){color:inherit}
 html.gg.gg.gg.gg.gg .sc-day.now:not([aria-pressed=true]) b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 html.gg.gg.gg.gg .sc-day.now:not([aria-pressed=true]){box-shadow:var(--lg-c-sh)!important}
 html.gg.gg.gg :is(.seg,.shp .shp-row .seg.pw-tabs) button[aria-pressed=true] small{background:color-mix(in srgb,var(--ds-card) 50%,transparent)!important;color:inherit!important}
-/* позначка вибраного, не лише кольором: коротка риска біля краю, як у лівому меню */
+/* позначка вибраного, не лише кольором: коротка риска біля краю */
 html.gg.gg.gg :is(.dz-chip,.pwv-chip,.pwv-f,.sc-day,.pm-rem,.pm-wb,.sos-wq)[aria-pressed=true],html.gg.gg.gg .qc.on{position:relative}
 html.gg.gg.gg :is(.dz-chip,.pwv-chip,.pwv-f,.sc-day,.pm-rem,.pm-wb,.sos-wq)[aria-pressed=true]::after,html.gg.gg.gg .qc.on::after{content:"";position:absolute;left:50%;bottom:0;width:18px;height:3px;translate:-50% 0;border-radius:3px 3px 0 0;background:color-mix(in srgb,var(--ds-mark-2) 72%,var(--ds-ink));pointer-events:none}
 html.gg.gg.gg .sc-day[aria-pressed=true]::after{bottom:auto;top:0;border-radius:0 0 3px 3px}
@@ -4579,12 +4579,16 @@ html.gg.gg.gg.gg.gg :is(.btn.ghost,.iconbtn).tysk{--f1:var(--lg-q-h);--f2:var(--
   html.gg.gg.gg nav.tabs button.nb:not([aria-current=page]){color:var(--nav-i)!important;font-weight:550!important}
   html.gg.gg.gg nav.tabs button.nb{transition:color var(--ds-t-hover) ease-out,scale var(--ds-t-free) var(--ds-e)!important}
   html.gg.gg.gg nav.tabs button.nb :is(svg,.lbl,span:not(.badge)){transition:translate var(--ds-t-hover) var(--ds-e)}
-  html.gg.gg.gg nav.tabs button.nb[aria-current=page]{font-weight:750!important}
+  html.gg.gg.gg nav.tabs button.nb[aria-current=page]{font-weight:750!important;background:none!important}
   html.gg.gg.gg nav.tabs button.nb[aria-current=page] svg{transform:none;stroke-width:2}
-  html.gg.gg.gg nav.tabs .tab-ind{background:none!important;box-shadow:none!important;border-radius:0!important}
-  html.gg.gg.gg nav.tabs .tab-ind::before{content:"";position:absolute;left:-12px;top:50%;width:5px;height:26px;translate:0 -50%;border-radius:0 5px 5px 0;background:linear-gradient(180deg,var(--ds-mark-1),var(--ds-mark-2))}
+  /* скло власника: профіль, «Що нового» і вибраний пункт однакові. Плашка вибраного лежить на .tab-ind, тож переїжджає разом із рискою */
+  html.gg.gg.gg nav.tabs .tab-ind{background:var(--lg-q1)!important;box-shadow:var(--lg-rim,0 0 transparent)!important;border-radius:var(--ds-r-ctl)!important}
+  html.gg.gg.gg.gg nav.tabs :is(.side-me,.nc-side){background:var(--lg-q1)!important;box-shadow:var(--lg-rim,0 0 transparent)!important;border-radius:var(--ds-r-ctl)!important}
+  html.gg.gg.gg.gg nav.tabs .side-me[aria-current=page]{background:var(--lg-q-h)!important;box-shadow:var(--lg-rim,0 0 transparent)!important}
+  html.gg.gg.gg nav.tabs .tab-ind::before{content:"";position:absolute;left:-12px;top:50%;width:5px;height:26px;translate:0 -50%;border-radius:0 5px 5px 0;background:var(--lg-q-h)}
 }
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
+  html.gg.gg.gg.gg body nav.tabs :is(.side-me,.nc-side):hover{background:var(--lg-q-h)!important}
   html.gg.gg.gg body nav.tabs button.nb:not([aria-current=page]):hover{color:var(--fg)!important}
   html.gg.gg.gg body nav.tabs button.nb:not([aria-current=page]):hover svg{translate:3px 0;stroke-width:2}
   html.gg.gg.gg body nav.tabs button.nb:not([aria-current=page]):hover svg~*{translate:3px 0}
@@ -4659,7 +4663,7 @@ html.gg .sheet .flabel{text-transform:none;letter-spacing:0;font-size:var(--ds-f
 /* шапка над карткою електроенергії має власний тон і тінь, смуга над нею закрита */
 html.gg:has(.pwv) header.top{background:var(--ds-well)!important;box-shadow:0 -24px 0 0 var(--bg),var(--ds-sh-card)!important}
 @media (min-width:900px){
-  html.gg.gg.gg body nav.tabs button.nb:not([aria-current=page]):hover{background:var(--ds-quiet-h)!important;border-radius:var(--ds-r-ctl)!important}
+  html.gg.gg.gg body nav.tabs button.nb:not([aria-current=page]):hover{background:var(--ds-quiet)!important;border-radius:var(--ds-r-ctl)!important}
   html.gg .sos-per{display:grid;grid-template-columns:1fr auto;align-items:end}html.gg .sos-per>:not(.sos-perl,.sos-rep){grid-column:1/-1}html.gg .sos-per .sos-rep{align-self:end;margin:0}html.gg .sos-perl{flex-wrap:wrap;overflow:visible}
   html.gg.gg :is(#app>.res-seg,#app>.seg.full,.shp-row .shp-seg,.shp-row .seg.full,.shp-row [role=tablist]){display:inline-flex;width:max-content;max-width:100%}html.gg.gg :is(#app>.res-seg,#app>.seg.full,.shp-row .seg.full,.shp-row [role=tablist])>button{flex:none;padding-inline:24px}
   html.gg :is(.cs-bar,.mt-doc) .btn{min-height:44px}
