@@ -9,7 +9,7 @@ const n2=x=>String(Math.round(x*1000)/1000).replace(/^(-?)0\./,'$1.');
 function rgb(s){let m=/^#([0-9a-f]{6})$/i.exec(s);if(m){const n=parseInt(m[1],16);return{r:(n>>16)/255,g:(n>>8&255)/255,b:(n&255)/255,a:1};}
   m=/^rgba?\(([^)]+)\)$/.exec(s);const p=m[1].split(',').map(Number);return{r:p[0]/255,g:p[1]/255,b:p[2]/255,a:p[3]==null?1:p[3]};}
 function txt(c){const v=[c.r,c.g,c.b].map(x=>Math.round(x*255)),a=c.a==null?1:c.a;return a>.999?'#'+v.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase():'rgba('+v.join(',')+','+n2(a)+')';}
-function shIn(s){return s.split(/,(?![^(]*\))/).map(x=>{const m=/^\s*(.*?)\s+((?:rgba?\(.*\))|#[0-9a-f]{6})\s*$/i.exec(x),p=m[1].split(/\s+/).map(parseFloat);return{type:'DROP_SHADOW',visible:true,blendMode:'NORMAL',offset:{x:p[0],y:p[1]},radius:p[2]||0,spread:p[3]||0,color:rgb(m[2]),showShadowBehindNode:false};});}
+function shIn(s){return s.split(/,(?![^(]*\))/).map(x=>{const m=/^\s*(.*?)\s+((?:rgba?\(.*\))|#[0-9a-f]{6})\s*$/i.exec(x),p=m[1].split(/\s+/).map(parseFloat);return{type:'DROP_SHADOW',visible:true,blendMode:'NORMAL',offset:{x:p[0],y:p[1]},radius:p[2]||0,spread:p[3]||0,color:rgb(m[2])};});}
 function shOut(L){const px=v=>v?n2(v)+'px':'0';return L.filter(e=>e.type==='DROP_SHADOW'&&e.visible).map(e=>[px(e.offset.x),px(e.offset.y),px(e.radius),...(e.spread?[px(e.spread)]:[]),txt(e.color).replace(/^#(..)(..)(..)$/,(m,a,b,c)=>'rgba('+[a,b,c].map(x=>parseInt(x,16))+',1)')].join(' ')).join(',');}
 const kind=v=>typeof v==='number'||/^[\d.]+ms$/.test(v)?'FLOAT':/^(#|rgb)/.test(v)?'COLOR':'STRING';
 async function vars(){const c=(await figma.variables.getLocalVariableCollectionsAsync()).find(x=>x.name===COL),M={};if(c)for(const v of await figma.variables.getLocalVariablesAsync())if(v.variableCollectionId===c.id)M[v.name]=v;return{c,M};}
@@ -46,5 +46,16 @@ async function read(){const{c,M}=await vars();if(!c)return{text:'Тут ще н�
   for(const s of TL){const k=s.name.slice(6).split(' · ')[0],w=(R['Текст']||{})[k],z=await size(s);if(s.name.includes(' · ')&&w!=null&&z!==w)(R['Поза токенами']=R['Поза токенами']||{})[s.name]=[w,z];}
   await one('Тіні',await figma.getLocalEffectStylesAsync(),s=>shOut(s.effects));
   return{json:JSON.stringify(R,null,1),text:'Збережено в «Завантаження».'+(miss.length?' Не знайдено: '+miss.join(', ')+' — вони лишаться як були.':'')};}
-figma.showUI(__html__,{width:320,height:330});
-figma.ui.onmessage=async m=>{try{figma.ui.postMessage({...await(m==='draw'?draw():read()),done:1});}catch(e){figma.ui.postMessage({done:1,text:'Не вийшло: '+(e&&e.message||e)});}};
+/* меню комп'ютера: вигляд виду «Сьогодні» переходить на решту видів. Написи, іконки й місце позначки в кожного свої */
+const LOOK=['fills','strokes','strokeWeight','opacity','blendMode','topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius'];
+/* ефекти першими: щойно додане скло Figma робить напівпрозорим, тож заливку ставимо після нього */
+async function dressAs(a,b){if('effects'in a){if(a.effectStyleId){if(a.effectStyleId!==b.effectStyleId)await b.setEffectStyleIdAsync(a.effectStyleId);}else if(b.effectStyleId||JSON.stringify(a.effects)!==JSON.stringify(b.effects)){if(b.effectStyleId)await b.setEffectStyleIdAsync('');b.effects=a.effects;}}
+  for(const k of LOOK)if(k in a&&k in b&&a[k]!==figma.mixed&&JSON.stringify(a[k])!==JSON.stringify(b[k]))b[k]=a[k];}
+async function menuSet(){for(const p of figma.root.children){await p.loadAsync();const s=p.findAllWithCriteria({types:['COMPONENT_SET']}).find(x=>x.name==='Меню');if(s)return s;}return null;}
+const pick=v=>(v.name.match(/Вибрано=(.*)$/)||[])[1],items=v=>v.findAll(n=>n.name==='Пункт меню'),label=n=>(n.findAllWithCriteria({types:['TEXT']})[0]||{}).characters;
+async function menus(){const set=await menuSet(),L=set?set.children.filter(v=>/Комп'ютер/.test(v.name)):[],A=L.find(v=>pick(v)==='Сьогодні');if(!A)return{text:'Не знайшов майстра «Меню».'};
+  const I=items(A),on=I.find(n=>label(n)==='Сьогодні'),off=I.find(n=>n!==on);let n=0;const miss=[];
+  for(const v of L){if(v===A)continue;const go=async(a,b)=>{if(b.name==='Пункт меню'){await dressAs(label(b)===pick(v)?on:off,b);return;}await dressAs(a,b);const x=a.children||[],y=b.children||[];if(x.length!==y.length){miss.push(pick(v));return;}for(let i=0;i<x.length;i++)if(y[i].type!=='TEXT'&&y[i].type!=='VECTOR')await go(x[i],y[i]);};await go(A,v);n++;}
+  return{text:'Готово. Вигляд меню «Сьогодні» перейшов на решту: '+n+'.'+(miss.length?' Інша будова, пропущено частину: '+[...new Set(miss)].join(', ')+'.':'')};}
+figma.showUI(__html__,{width:320,height:430});
+figma.ui.onmessage=async m=>{try{figma.ui.postMessage({...await(m==='draw'?draw():m==='menu'?menus():read()),done:1});}catch(e){figma.ui.postMessage({done:1,text:'Не вийшло: '+(e&&e.message||e)});}};
